@@ -130,6 +130,7 @@ a.red{color:#A32A22}
 <p aria-live="off" style="margin: 0; font-size: clamp(48px, 8vw, 84px); line-height: 1; font-variant-numeric: tabular-nums" id="clock">45:00</p>
 <p id="next" style="margin: 0; font-size: 14px; color: #55534E">Press start to begin the round.</p>
 <p id="sound" hidden style="margin: 0; font-size: 14px; color: #A32A22">Tap or click anywhere on the page to turn the bell back on.</p>
+<p id="t-note" role="status" hidden style="margin: 0; font-size: 14px; color: #55534E"></p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <button type="button" class="btn primary" id="t-toggle">Start</button>
@@ -137,6 +138,7 @@ a.red{color:#A32A22}
 <button type="button" class="btn" id="t-reset">Reset</button>
 <button type="button" class="btn" id="t-fast" aria-pressed="false">Preview at 60×</button>
 <button type="button" class="btn" id="t-mute" aria-pressed="false">Mute bell</button>
+<button type="button" class="btn" id="t-notify" aria-pressed="false" hidden>Notify me</button>
 </div>
 </div>
 </div>
@@ -190,10 +192,14 @@ a.red{color:#A32A22}
   var bell = null, bellLead = 0, bellLoad = null, tryout = null;
   var plan = [];                            // bells booked on the audio clock: { at (wall-clock ms), when (audio time), out, nodes, bell }
   var cueTimer = null, cueLate = false;
+  // Desktop notifications. Phone browsers either lack them or only allow them from installed apps.
+  var N = window.Notification;
+  var canNotify = !!N && !(navigator.userAgentData && navigator.userAgentData.mobile);
+  var note = null, noteIcon = null, say = "", sayTimer = null;
 
   // s.endsAt is the wall-clock time the current part ends while running, null while paused.
   // s.left is the seconds left while paused. In preview a second of real time is a minute.
-  function fresh(fast, muted) { return { phase: 0, round: 1, started: false, endsAt: null, left: DUR[0], fast: fast, muted: muted }; }
+  function fresh(fast, muted, notify) { return { phase: 0, round: 1, started: false, endsAt: null, left: DUR[0], fast: fast, muted: muted, notify: notify }; }
   function speed() { return s.fast ? 60 : 1; }
   function running() { return s.endsAt != null; }
   function left(now) { return running() ? Math.max(0, (s.endsAt - now) / 1000 * speed()) : s.left; }
@@ -204,13 +210,13 @@ a.red{color:#A32A22}
     try {
       var o = JSON.parse(localStorage.getItem(KEY)), now = Date.now();
       if (!o || (o.phase !== 0 && o.phase !== 1) || !(o.round >= 1)) return null;
-      var t = { phase: o.phase, round: Math.floor(o.round), started: !!o.started, fast: !!o.fast, muted: !!o.muted,
+      var t = { phase: o.phase, round: Math.floor(o.round), started: !!o.started, fast: !!o.fast, muted: !!o.muted, notify: !!o.notify,
         endsAt: typeof o.endsAt === "number" && isFinite(o.endsAt) ? o.endsAt : null,
         left: Math.min(DUR[o.phase], Math.max(0, +o.left || 0)) };
       var k = t.fast ? 60 : 1;
       if (t.endsAt != null && (t.endsAt - now) / 1000 * k > DUR[t.phase]) t.endsAt = now + DUR[t.phase] * 1000 / k;
-      // A timer left running for more than 12 hours was forgotten: start again, but keep the mute choice.
-      if (t.endsAt != null && now - t.endsAt > 12 * 3600e3) return fresh(false, t.muted);
+      // A timer left running for more than 12 hours was forgotten: start again, but keep the bell and notification choices.
+      if (t.endsAt != null && now - t.endsAt > 12 * 3600e3) return fresh(false, t.muted, t.notify);
       return t;
     } catch (e) { return null; }
   }
@@ -231,6 +237,53 @@ a.red{color:#A32A22}
     var booked = plan.some(function (c) { return Math.abs(c.at - at) < 5; });
     if (!booked && now - at < 3000 && !s.muted && audioReady()) ring(ctx.currentTime + 0.02, ended === 1);
     cue(ended === 0 ? "Time's up. 10 minutes to talk." : "Back to work. Round " + s.round + ".");
+    // A notification too, if it's turned on and the page isn't in front of you (not after a long sleep, when it'd be stale).
+    if (s.notify && now - at < 60e3 && (document.hidden || !document.hasFocus())) {
+      var until = s.fast ? "." : ", until " + clockAt(s.endsAt) + ".";
+      note = notify(ended === 0 ? "Time's up" : "Back to work",
+        (ended === 0 ? "10 minutes to talk" : "Round " + s.round + ": 45 minutes of deep work") + until) || note;
+    }
+  }
+
+  // Show a notification. Tagged, so a new one replaces the last instead of piling up; silent when the bell rings anyway.
+  function notify(heading, body) {
+    if (!canNotify || N.permission !== "granted") return null;
+    try {
+      if (note) note.close();
+      var n = new N(heading, { body: body, tag: "sundays-timer", renotify: true, silent: !s.muted && audioReady(), icon: iconUrl() });
+      n.onclick = function () { window.focus(); n.close(); };
+      return n;
+    } catch (e) {
+      // Some browsers (Chrome on Android) have the API but only let installed apps use it.
+      canNotify = false; s.notify = false; save();
+      tell("This browser can't show notifications from a web page.");
+      return null;
+    }
+  }
+  // The 时 mark as a picture for the notification (they don't take the page's SVG icon everywhere).
+  function iconUrl() {
+    if (noteIcon == null) try {
+      var c = document.createElement("canvas"), g = c.getContext("2d");
+      c.width = c.height = 128;
+      g.fillStyle = "#B5332A"; g.beginPath();
+      if (g.roundRect) g.roundRect(0, 0, 128, 128, 28); else g.rect(0, 0, 128, 128);
+      g.fill();
+      g.fillStyle = "#F6F1E7"; g.font = "900 80px serif"; g.textAlign = "center";
+      g.fillText("时", 64, 94);
+      noteIcon = c.toDataURL("image/png");
+    } catch (e) { noteIcon = ""; }
+    return noteIcon || undefined;
+  }
+  // A short line under the clock about notifications.
+  function tell(text) {
+    say = text; clearTimeout(sayTimer);
+    if (text) sayTimer = setTimeout(function () { say = ""; render(Date.now()); }, 15000);
+    render(Date.now());
+  }
+  function unnote() { if (note) { note.close(); note = null; } }
+  function clockAt(ms) {
+    var d = new Date(ms);
+    return (d.getHours() % 12 || 12) + ":" + pad(d.getMinutes()) + " " + (d.getHours() < 12 ? "AM" : "PM");
   }
 
   // The sound. Web Audio can only start during a click or key press, so this runs from those.
@@ -369,14 +422,12 @@ a.red{color:#A32A22}
     $("work-arc").setAttribute("stroke-dashoffset", s.phase === 0 ? (1 - p).toFixed(4) : 0);
     $("talk-arc").setAttribute("stroke-dashoffset", s.phase === 1 ? (1 - p).toFixed(4) : 1);
     var secs = Math.ceil(l), m = Math.floor(secs / 60), sec = secs % 60;
-    var ends = new Date(running() ? s.endsAt : now);
-    var hh = ends.getHours() % 12 || 12, mm = pad(ends.getMinutes()), ap = ends.getHours() < 12 ? "AM" : "PM";
     var nextName = s.phase === 0 ? "10 minutes to talk" : "round " + (s.round + 1);
     var phase = $("phase");
     phase.textContent = "Round " + s.round + ". " + (s.phase === 0 ? "45 minutes of deep work" : "10 minutes to talk");
     phase.style.color = s.phase === 0 ? "#55534E" : "#A32A22";
     $("clock").textContent = pad(m) + ":" + pad(sec);
-    $("next").textContent = running() ? "Then " + nextName + (s.fast ? ", in preview." : ", at " + hh + ":" + mm + " " + ap + ".")
+    $("next").textContent = running() ? "Then " + nextName + (s.fast ? ", in preview." : ", at " + clockAt(s.endsAt) + ".")
       : (s.started ? "Paused." : "Press start to begin the round.");
     $("sound").hidden = !(running() && !s.muted && AC && !audioReady() && !waking);
     $("scene").setAttribute("aria-label", "The sun is " + Math.round(p * 100) + " percent of the way through " +
@@ -384,6 +435,10 @@ a.red{color:#A32A22}
     $("t-toggle").textContent = running() ? "Pause" : (s.started ? "Resume" : "Start");
     $("t-fast").setAttribute("aria-pressed", s.fast ? "true" : "false");
     $("t-mute").setAttribute("aria-pressed", s.muted ? "true" : "false");
+    $("t-notify").hidden = !canNotify;
+    $("t-notify").setAttribute("aria-pressed", canNotify && s.notify && N.permission === "granted" ? "true" : "false");
+    $("t-note").textContent = say;
+    $("t-note").hidden = !say;
   }
 
   function tick() { var now = Date.now(); advance(now, true); book(); render(now); }
@@ -405,7 +460,7 @@ a.red{color:#A32A22}
     s.left = DUR[s.phase];
     if (running()) s.endsAt = now + s.left * 1000 / speed();
   });
-  act("t-reset", function () { s = fresh(s.fast, s.muted); uncue(); });
+  act("t-reset", function () { s = fresh(s.fast, s.muted, s.notify); uncue(); unnote(); });
   act("t-fast", function (now) {
     var l = left(now);
     s.fast = !s.fast;
@@ -419,6 +474,23 @@ a.red{color:#A32A22}
       loadBell().then(function () { if (!s.muted && audioReady()) tryout = ring(ctx.currentTime + 0.05, true); });
     });
   });
+  // Notifications are off until you ask for them, and the browser asks your permission the first time.
+  act("t-notify", function () {
+    if (s.notify && N.permission === "granted") { s.notify = false; unnote(); tell(""); return; }
+    if (N.permission === "denied") return tell("Notifications are blocked for this page. Allow them in your browser's site settings, then try again.");
+    if (N.permission === "granted") return notifyOn();
+    N.requestPermission().then(function (p) {
+      if (p === "granted") notifyOn();
+      else if (p === "denied") tell("Notifications stay off: the browser is blocking them for this page.");
+    }, function () {});
+  });
+  // Turn them on and send one straight away, so you can see it works (like the bell ringing once when unmuted).
+  function notifyOn() {
+    s.notify = true; save();
+    if (notify("Notifications are on", "You'll get one like this when work or talk time is up."))
+      tell("If no notification just appeared, check that your computer allows notifications from this browser.");
+    render(Date.now());
+  }
 
   // After a reload the browser won't play sound until the next click or key press.
   ["click", "keydown"].forEach(function (type) {
@@ -426,8 +498,10 @@ a.red{color:#A32A22}
   });
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && cueLate) { cueLate = false; clearTimeout(cueTimer); cueTimer = setTimeout(uncue, 8000); }
+    if (!document.hidden) unnote();          // you're back, and the note on the page says the same
     tick();
   });
+  window.addEventListener("focus", unnote);
   // Another tab with this page open changed the timer.
   window.addEventListener("storage", function (e) {
     if (e.key !== KEY) return;
