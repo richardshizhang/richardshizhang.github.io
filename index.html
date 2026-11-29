@@ -363,6 +363,14 @@ html.dock-on footer { padding-bottom: 132px; }
 </svg>
 </div>
 <p style="position: relative; margin: 0; font-size: 17px; font-weight: 500">Richard Shi Zhang</p>
+<div id="loader-clock" aria-hidden="true" style="position: relative; margin-top: -16px; font-size: 15px; line-height: 1.55; color: #55534E; font-variant-numeric: tabular-nums; white-space: nowrap"><span><span class="cc-code" style="color: #A32A22; letter-spacing: .06em">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh" style="font-size: .95em">洛杉矶</span> · <span class="cc-time" style="color: #1B1B1A"></span></span></div>
+<script>
+// The hero's city clock, shown on the board too. leave() copies the hero clock's text in again and flies this up onto it.
+(function () {
+  var h = hourIn("America/Los_Angeles"), hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  document.querySelector("#loader-clock .cc-time").textContent = ((hh + 11) % 12 + 1) + ":" + (mm < 10 ? "0" : "") + mm + " " + (hh < 12 ? "AM" : "PM");
+})();
+</script>
 <p style="position: relative; margin: 0; font-size: 13px; letter-spacing: .14em; color: #55534E"><span class="zh">稍候</span>&#160;&#160;LOADING</p>
 <a href="#top" id="loader-enter" style="position: relative; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Enter →</a>
 </div>
@@ -1392,24 +1400,29 @@ var TRACKS = [
     leave(fast);
   }
 
-  // Leaving the board. The 稍候 LOADING line drops off letter by letter and the mullet dives, and 时 and the name
-  // sink into the paper. Then the board's own mist parts down the middle: the paper, the clouds and the hills on
-  // each side drift off to that side, taking on the sky's colour as they go, and the page rises in the gap.
-  // About 3.3 s, or 1.8 s after Enter →.
+  // Leaving the board. The 稍候 LOADING line drops off letter by letter, the mullet dives, and the grid and the name
+  // sink into the paper. Meanwhile the board takes on the page's time of day: paper, clouds, hills, 时 and clock turn
+  // to the day, dusk or night colours. Only then do the thin clouds part to the left and right and the paper
+  // dissolves into the page, while 时 flies up into the seal in the top bar and the clock glides onto the hero's
+  // clock. About 3.4 s, or 1.9 s after Enter →.
   function leave(fast) {
     var k = fast ? .55 : 1, anims = [];
     function A(el, frames, at, dur, easing) {
       anims.push(el.animate(frames, { delay: at * k, duration: dur * k, easing: easing || "ease", fill: "both" }));
     }
     var RISE = "cubic-bezier(.2,.7,.2,1)", FALL = "cubic-bezier(.5,0,.9,.45)";
-    var PART = "cubic-bezier(.45,0,.25,1)";
+    var PART = "cubic-bezier(.45,0,.25,1)", GLIDE = "cubic-bezier(.5,0,.2,1)";
     var ps = loader.querySelectorAll(":scope > p"), name = ps[0], line = ps[1];
     var enter = document.getElementById("loader-enter");
     var board = loader.querySelector(":scope > div");
     var water = fish.parentNode.querySelector("svg");
+    var clock = document.getElementById("loader-clock"), heroClock = document.getElementById("cityclock");
     var nav = [].slice.call(document.querySelectorAll(".topbar > *"));
-    var hero = [].slice.call(document.querySelectorAll(".herotext > :not(.cc-said), .graph"));
-    var cs = getComputedStyle(site), PAPER = cs.backgroundColor, MIST = cs.getPropertyValue("--mist").trim() || "#FFFFFF";
+    var hero = [].slice.call(document.querySelectorAll(".herotext > :not(.cc-said):not(.cityclock), .graph"));
+    var cs = getComputedStyle(site);
+    function css(n, d) { return cs.getPropertyValue(n).trim() || d; }
+    var PAPER = cs.backgroundColor, MIST = css("--mist", "#FFFFFF"), WASH = css("--wash", "#3A3B3A"), INK = css("--ink", "#1B1B1A");
+    var grid = board.children[0], glyph = board.children[1], seal = document.getElementById("seal");
 
     // 时 stays fully written. Enter → can come before the last stroke, or the loop may have begun to fade it.
     strokes.classList.add("go");
@@ -1446,45 +1459,93 @@ var TRACKS = [
              { transform: "translateY(" + h + "px)", clipPath: "inset(0 0 " + h + "px 0)" }], 120, 560, FALL);
     A(water, [{ transform: "none", opacity: 1 }, { transform: "scaleX(1.12)", opacity: 0 }], 500, 420, "ease-out");
 
-    // 3. 时, its grid and the name sink into the paper.
-    A(board, [{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(6px)" }], 300, 700, "ease-in");
+    // 3. The grid, the faint 时 under the strokes and the name sink into the paper. The written 时 stays, to fly up
+    //    to the seal in the top bar (step 6).
+    A(grid, [{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(6px)" }], 300, 700, "ease-in");
+    A(glyph.querySelector("g[opacity]"), [{ opacity: .05 }, { opacity: 0 }], 300, 700, "ease-in");
     A(name, [{ opacity: 1 }, { opacity: 0 }], 350, 600, "ease-in");
     loader.style.pointerEvents = "none";
 
-    // 4. The board parts. Its paper becomes two halves, feathered where they meet so the seam can't be seen, and
-    //    the halves, the clouds and the hills drift off to their own sides, slowly at first. The paper's cream turns
-    //    into the sky's colour as it goes, and the clouds thin out once they're past the edges.
-    var PART_AT = 900, PART_MS = 2100;
-    A(loader, [{ backgroundColor: "#F3EFE6" }, { backgroundColor: "rgba(0,0,0,0)" }], PART_AT, 1, "step-end");
-    var vw = innerWidth;
-    [-1, 1].forEach(function (side) {
-      var half = document.createElement("div"), mask = "linear-gradient(" + (side < 0 ? "to right" : "to left") + ",#000 56%,transparent)";
-      half.setAttribute("aria-hidden", "true");
-      half.style.cssText = "position:absolute;top:0;bottom:0;width:78%;" + (side < 0 ? "left:0" : "right:0") +
-        ";background:#F3EFE6;-webkit-mask-image:" + mask + ";mask-image:" + mask;
-      loader.insertBefore(half, loader.firstChild);
-      A(half, [{ transform: "none" }, { transform: "translateX(" + side * 82 + "vw)" }], PART_AT, PART_MS, PART);
-      // The colour starts just ahead of the parting and arrives as the halves leave, so the gap opens in tinted mist.
-      A(half, [{ backgroundColor: "#F3EFE6" }, { backgroundColor: PAPER }], PART_AT - 150, 1750, "ease-in-out");
+    // 4. The board turns to the page's time of day: the paper to --paper, the clouds to --mist, the hills to --wash
+    //    and the clock to the hero clock's colours. In daytime that's hardly a change.
+    var TINT_AT = 200, TINT_MS = 1000, PART_AT = 1250, PART_MS = 2000, FADE_MS = 1000;
+    var span = TINT_MS + (PART_AT - TINT_AT - TINT_MS) + FADE_MS;
+    // One animation for the paper, so the tint and the fade into the page don't fight: cream, the page's paper, gone.
+    A(loader, [{ backgroundColor: "#F3EFE6", easing: "ease-in-out" },
+               { backgroundColor: PAPER, offset: TINT_MS / span },
+               { backgroundColor: PAPER, offset: (PART_AT - TINT_AT) / span, easing: "ease-in-out" },
+               { backgroundColor: "rgba(0,0,0,0)" }], TINT_AT, span, "linear");
+    [].forEach.call(loader.querySelectorAll(":scope > svg ellipse"), function (el) {
+      A(el, [{ fill: "#FFFFFF" }, { fill: MIST }], TINT_AT, TINT_MS, "ease-in-out");
     });
-    // Each cloud and hill goes the way of the side its middle is on; translate leaves their own drift running.
+    [].forEach.call(loader.querySelectorAll("#ld-hill stop"), function (el) {
+      A(el, [{ stopColor: "#3A3B3A" }, { stopColor: WASH }], TINT_AT, TINT_MS, "ease-in-out");
+    });
+    var hcs = function (sel) { return getComputedStyle(heroClock.querySelector(sel)).color; };
+    A(clock, [{ color: "#55534E" }, { color: getComputedStyle(heroClock).color }], TINT_AT, TINT_MS, "ease-in-out");
+    A(clock.querySelector(".cc-code"), [{ color: "#A32A22" }, { color: hcs(".cc-code") }], TINT_AT, TINT_MS, "ease-in-out");
+    A(clock.querySelector(".cc-time"), [{ color: "#1B1B1A" }, { color: hcs(".cc-time") }], TINT_AT, TINT_MS, "ease-in-out");
+    // 时's ink turns to the page's ink too, so it stays readable on the night paper.
+    [].forEach.call(strokes.querySelectorAll("path"), function (el) {
+      A(el, [{ stroke: "#1B1B1A" }, { stroke: INK }], TINT_AT, TINT_MS, "ease-in-out");
+    });
+
+    // 5. Then only the thin clouds part, each to the side its middle is on (translate leaves their own drift running),
+    //    and thin out past the edges. The hills just fade where they are.
+    var vw = innerWidth;
     [].forEach.call(loader.querySelectorAll(":scope > svg"), function (svg) {
-      [].forEach.call(svg.querySelectorAll("ellipse, path"), function (el) {
+      [].forEach.call(svg.querySelectorAll("ellipse"), function (el) {
         var r = el.getBoundingClientRect(), side = r.left + r.width / 2 < vw / 2 ? -1 : 1;
         A(el, [{ translate: "0px 0px" }, { translate: side * (1100 + Math.random() * 300) + "px 0px" }],
           PART_AT + Math.random() * 160, PART_MS, PART);
-        // The white clouds take the sky's own mist colour along with the paper (the hills keep their gradient).
-        if (el.tagName.toLowerCase() === "ellipse") A(el, [{ fill: "#FFFFFF" }, { fill: MIST }], PART_AT - 150, 1750, "ease-in-out");
+      });
+      [].forEach.call(svg.querySelectorAll("path"), function (el) {
+        A(el, [{ opacity: 1 }, { opacity: 0 }], PART_AT, 900, "ease-in");
       });
       A(svg, [{ opacity: 1 }, { opacity: 0 }], PART_AT + 300, PART_MS * .8, "ease-in");
     });
 
-    // 5. The top bar and the hero come up in the gap.
+    // 6. 时 flies up into the red seal in the top bar, shrinking to the seal's own 时, and the seal stamps down as it
+    //    arrives (as in the A prototype). At the same moment the clock glides onto the hero's clock.
+    var FLY_AT = PART_AT + 100, FLY_MS = 1000;
+    var g = glyph.getBoundingClientRect(), sb = seal.firstElementChild.getBoundingClientRect();
+    if (sb.width && sb.bottom > 0) {
+      var sc = sb.width / g.width;
+      var gx = sb.left + sb.width / 2 - (g.left + g.width / 2), gy = sb.top + sb.height / 2 - (g.top + g.height / 2);
+      A(glyph, [{ transform: "none" }, { transform: "translate(" + gx + "px," + gy + "px) scale(" + sc + ")" }], FLY_AT, FLY_MS, GLIDE);
+      // It lands on the seal's own 时 as the seal comes down over it.
+      A(glyph, [{ opacity: 1 }, { opacity: 0 }], FLY_AT + FLY_MS - 120, 220, "ease-in");
+      A(seal, [{ opacity: 0, transform: "scale(1.55) rotate(-6deg)" },
+               { opacity: 1, transform: "scale(.88) rotate(0)", offset: .45 },
+               { opacity: 1, transform: "none" }], FLY_AT + FLY_MS - 170, 380, "cubic-bezier(.3,0,.3,1)");
+    } else {
+      A(glyph, [{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(6px)" }], 300, 700, "ease-in");
+    }
+
+    // The clock glides up onto the hero's clock and hands over to it as it lands. If the hero clock is off the
+    //    screen (a short window), the board's copy fades and the hero clock rises with the rest.
+    [].forEach.call(heroClock.querySelectorAll("[class^=cc-]"), function (el) {
+      var twin = clock.querySelector("." + el.className.split(" ")[0]);
+      if (twin) twin.textContent = el.textContent;
+    });
+    var from = clock.firstElementChild.getBoundingClientRect(), to = heroClock.firstElementChild.getBoundingClientRect();
+    if (to.top >= 0 && to.bottom <= innerHeight && to.width) {
+      var LAND = FLY_AT + FLY_MS;
+      A(clock, [{ transform: "none" }, { transform: "translate(" + (to.left - from.left) + "px," + (to.top - from.top) + "px)" }],
+        FLY_AT, FLY_MS, GLIDE);
+      A(clock, [{ opacity: 1 }, { opacity: 0 }], LAND, 1, "step-end");
+      A(heroClock, [{ opacity: 0 }, { opacity: 1 }], LAND, 1, "step-end");
+    } else {
+      A(clock, [{ opacity: 1 }, { opacity: 0 }], PART_AT, 500, "ease-in");
+      hero.push(heroClock);
+    }
+
+    // 7. The top bar and the hero come up as the paper dissolves.
     nav.forEach(function (el, i) {
-      A(el, [{ transform: "translateY(-6px)", opacity: 0 }, { transform: "none", opacity: 1 }], 1350 + i * 90, 700, RISE);
+      A(el, [{ transform: "translateY(-6px)", opacity: 0 }, { transform: "none", opacity: 1 }], PART_AT + 250 + i * 90, 700, RISE);
     });
     hero.forEach(function (el, i) {
-      A(el, [{ transform: "translateY(18px)", opacity: 0 }, { transform: "none", opacity: 1 }], 1150 + i * 90, 900, RISE);
+      A(el, [{ transform: "translateY(18px)", opacity: 0 }, { transform: "none", opacity: 1 }], PART_AT + 100 + i * 90, 900, RISE);
     });
 
     Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
