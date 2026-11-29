@@ -246,22 +246,22 @@ html:not(.js) .loader { display: none !important; }
 html.loading { overflow: hidden; }
 .loader a { color: #A32A22; }
 .loader a:hover { color: #1B1B1A; }
-/* 时 is written in time with the mullet loop (6.08 s): 日 across the first hop, the long horizontal ends as the
-   second leap leaves the water, the hook flicks as it back-flops, and the dot lands last. Starts when the fish loads. */
-@keyframes w0{0%,7.50%{stroke-dashoffset:1;opacity:0}7.52%{stroke-dashoffset:1;opacity:1}13.56%,85.82%{stroke-dashoffset:0;opacity:1}95.25%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w0{animation:w0 6.08s linear infinite}
-@keyframes w1{0%,14.67%{stroke-dashoffset:1;opacity:0}14.69%{stroke-dashoffset:1;opacity:1}20.73%,85.82%{stroke-dashoffset:0;opacity:1}95.25%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w1{animation:w1 6.08s linear infinite}
-@keyframes w2{0%,21.84%{stroke-dashoffset:1;opacity:0}21.86%{stroke-dashoffset:1;opacity:1}24.88%,85.82%{stroke-dashoffset:0;opacity:1}95.25%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w2{animation:w2 6.08s linear infinite}
-@keyframes w3{0%,25.99%{stroke-dashoffset:1;opacity:0}26.01%{stroke-dashoffset:1;opacity:1}29.03%,85.82%{stroke-dashoffset:0;opacity:1}95.25%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w3{animation:w3 6.08s linear infinite}
-@keyframes w4{0%,30.14%{stroke-dashoffset:1;opacity:0}30.16%{stroke-dashoffset:1;opacity:1}35.44%,85.82%{stroke-dashoffset:0;opacity:1}95.25%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w4{animation:w4 6.08s linear infinite}
-@keyframes w5{0%,36.56%{stroke-dashoffset:1;opacity:0}36.58%{stroke-dashoffset:1;opacity:1}50.16%,85.82%{stroke-dashoffset:0;opacity:1}95.25%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w5{animation:w5 6.08s linear infinite}
-@keyframes w6{0%,52.78%{stroke-dashoffset:1;opacity:0}52.80%{stroke-dashoffset:1;opacity:1}56.20%,85.82%{stroke-dashoffset:0;opacity:1}95.25%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w6{animation:w6 6.08s linear infinite}
+/* 时 is written in time with the mullet loop (5.96 s): 日 across the first, upright belly-flop hop, the long horizontal ends as the
+   second leap leaves the water, the hook flicks as it lands on its side, and the dot lands last. Starts when the fish loads. */
+@keyframes w0{0%,7.70%{stroke-dashoffset:1;opacity:0}7.72%{stroke-dashoffset:1;opacity:1}13.09%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w0{animation:w0 5.96s linear infinite}
+@keyframes w1{0%,14.07%{stroke-dashoffset:1;opacity:0}14.09%{stroke-dashoffset:1;opacity:1}19.97%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w1{animation:w1 5.96s linear infinite}
+@keyframes w2{0%,20.95%{stroke-dashoffset:1;opacity:0}20.97%{stroke-dashoffset:1;opacity:1}23.99%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w2{animation:w2 5.96s linear infinite}
+@keyframes w3{0%,24.98%{stroke-dashoffset:1;opacity:0}25.00%{stroke-dashoffset:1;opacity:1}28.02%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w3{animation:w3 5.96s linear infinite}
+@keyframes w4{0%,29.01%{stroke-dashoffset:1;opacity:0}29.03%{stroke-dashoffset:1;opacity:1}36.07%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w4{animation:w4 5.96s linear infinite}
+@keyframes w5{0%,37.06%{stroke-dashoffset:1;opacity:0}37.08%{stroke-dashoffset:1;opacity:1}49.50%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w5{animation:w5 5.96s linear infinite}
+@keyframes w6{0%,51.99%{stroke-dashoffset:1;opacity:0}52.01%{stroke-dashoffset:1;opacity:1}55.37%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w6{animation:w6 5.96s linear infinite}
 @media (prefers-reduced-motion: reduce) {
   .w0, .w1, .w2, .w3, .w4, .w5, .w6, .go .w0, .go .w1, .go .w2, .go .w3, .go .w4, .go .w5, .go .w6 { animation: none; stroke-dashoffset: 0; opacity: 1; }
   .loader { transition: none; }
@@ -357,8 +357,8 @@ html.dock-on footer { padding-bottom: 132px; }
 </svg>
 </div>
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 0">
-<img src="assets/img/mullet-loader.webp" id="loader-fish" alt="" style="width: min(397px, 86vw); height: auto; display: block">
-<svg viewBox="0 0 300 10" aria-hidden="true" style="width: min(450px, 94vw); height: 10px; display: block; margin-top: -24px">
+<img src="assets/img/mullet-loader.webp" id="loader-fish" alt="" style="width: min(486px, 92vw); height: auto; display: block">
+<svg viewBox="0 0 300 10" aria-hidden="true" style="width: min(540px, 96vw); height: 10px; display: block; margin-top: -24px">
 <path d="M6 5 C 60 3.6, 120 6.2, 180 4.6 S 260 5.6, 294 4.8" fill="none" stroke="#1B1B1A" stroke-width="1.2" stroke-linecap="round" opacity=".22"></path>
 </svg>
 </div>
@@ -1363,10 +1363,10 @@ var TRACKS = [
   if (!loader) return;
 
   // The 时 strokes start when the mullet animation loads, so the two stay in step; the last stroke lands
-  // about 3.4 s after that. MIN_MS (from that start) gives the finished character a beat before the fade.
+  // about 3.3 s after that. MIN_MS (from that start) gives the finished character a beat before the fade.
   // MAX_MS (from the first painted frame) stops a slow image from holding the page.
   // A tab opened in the background waits until it's shown.
-  var MIN_MS = 3900, MAX_MS = 6000, closed = false, loaded = false, startedAt = null;
+  var MIN_MS = 3800, MAX_MS = 6000, closed = false, loaded = false, startedAt = null;
   var fish = document.getElementById("loader-fish"), strokes = document.getElementById("loader-strokes");
   function startStrokes() {
     if (startedAt !== null) return;
