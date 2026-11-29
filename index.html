@@ -239,7 +239,7 @@ html:has(.site.night) { background: #141618; color-scheme: dark; }
 .tk-pause, .track.sing .tk-play { display: none; }
 .track.sing .tk-pause { display: flex; }
 
-/* Preloader: the 时 stroke-order board. Only with JS, on every page load. */
+/* Preloader: the 时 stroke-order board. Only with JS, on every page load. Its exit is leave() in the loader script; .done is only the reduced-motion fallback. */
 .loader { position: fixed; inset: 0; z-index: 100; transition: opacity .5s ease, visibility .5s; }
 html:not(.js) .loader { display: none !important; }
 .loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -372,7 +372,8 @@ html.dock-on footer { padding-bottom: 132px; }
 
 <header class="topbar" style="position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: 12px clamp(20px, 5.5vw, 80px)">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; min-height: 44px">
-<span class="zh" aria-hidden="true" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--red); color: #F6F1E7; font-weight: 900; font-size: 24px; border-radius: 8px 11px 7px 12px">时</span>
+<!-- The seal's 时 uses the same outlines as the loader's, so the loader's character can land on it exactly. -->
+<span id="seal" aria-hidden="true" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--red); border-radius: 8px 11px 7px 12px"><svg viewBox="0 0 1024 1024" style="width: 28px; height: 28px; display: block"><g transform="translate(0 900) scale(1 -1)" fill="#F6F1E7"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g></svg></span>
 <span style="font-weight: 500; font-size: 17px">Richard Shi Zhang</span>
 </a>
 <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px">
@@ -1377,14 +1378,122 @@ var TRACKS = [
   root.classList.add("loading");
   site.inert = true;
 
-  function close() {
+  function close(fast) {
     if (closed) return;
     closed = true;
-    loader.classList.add("done");
-    root.classList.remove("loading");
     site.inert = false;
-    setTimeout(function () { loader.remove(); }, 600);
+    loader.setAttribute("aria-hidden", "true");
+    if (!loader.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      loader.classList.add("done");
+      root.classList.remove("loading");
+      setTimeout(function () { loader.remove(); }, 600);
+      return;
+    }
+    leave(fast);
   }
+
+  // Leaving the board. The 稍候 LOADING line drops off letter by letter and the mullet dives, and 时 and the name
+  // sink into the paper. Then the board's own mist parts down the middle: the paper, the clouds and the hills on
+  // each side drift off to that side, taking on the sky's colour as they go, and the page rises in the gap.
+  // About 3.3 s, or 1.8 s after Enter →.
+  function leave(fast) {
+    var k = fast ? .55 : 1, anims = [];
+    function A(el, frames, at, dur, easing) {
+      anims.push(el.animate(frames, { delay: at * k, duration: dur * k, easing: easing || "ease", fill: "both" }));
+    }
+    var RISE = "cubic-bezier(.2,.7,.2,1)", FALL = "cubic-bezier(.5,0,.9,.45)";
+    var PART = "cubic-bezier(.45,0,.25,1)";
+    var ps = loader.querySelectorAll(":scope > p"), name = ps[0], line = ps[1];
+    var enter = document.getElementById("loader-enter");
+    var board = loader.querySelector(":scope > div");
+    var water = fish.parentNode.querySelector("svg");
+    var nav = [].slice.call(document.querySelectorAll(".topbar > *"));
+    var hero = [].slice.call(document.querySelectorAll(".herotext > :not(.cc-said), .graph"));
+    var cs = getComputedStyle(site), PAPER = cs.backgroundColor, MIST = cs.getPropertyValue("--mist").trim() || "#FFFFFF";
+
+    // 时 stays fully written. Enter → can come before the last stroke, or the loop may have begun to fade it.
+    strokes.classList.add("go");
+    strokes.getAnimations({ subtree: true }).forEach(function (a) { a.currentTime = 5960 * .8; a.pause(); });
+
+    // 1. Each letter of 稍候 LOADING falls on its own, like ink off a brush; Enter → goes with them.
+    var letters = [];
+    (function split(el) {
+      [].slice.call(el.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) return split(n);
+        var frag = document.createDocumentFragment();
+        n.textContent.split("").forEach(function (ch) {
+          if (/\s/.test(ch)) return frag.appendChild(document.createTextNode(ch));
+          var sp = document.createElement("span");
+          sp.textContent = ch;
+          sp.style.cssText = "display:inline-block;white-space:pre";
+          frag.appendChild(sp);
+          letters.push(sp);
+        });
+        el.replaceChild(frag, n);
+      });
+    })(line);
+    letters.forEach(function (sp, i) {
+      var y = 30 + Math.random() * 16, r = (Math.random() - .5) * 18;
+      A(sp, [{ transform: "none", opacity: 1 },
+             { transform: "translateY(" + y * .35 + "px) rotate(" + r * .4 + "deg)", opacity: 1, offset: .45 },
+             { transform: "translateY(" + y + "px) rotate(" + r + "deg)", opacity: 0 }], i * 30, 480, FALL);
+    });
+    A(enter, [{ transform: "none", opacity: 1 }, { transform: "translateY(26px)", opacity: 0 }], 90, 440, FALL);
+
+    // 2. The mullet dives below its line in the water, and the line ripples out.
+    var h = fish.offsetHeight;
+    A(fish, [{ transform: "none", clipPath: "inset(0 0 0 0)" },
+             { transform: "translateY(" + h + "px)", clipPath: "inset(0 0 " + h + "px 0)" }], 120, 560, FALL);
+    A(water, [{ transform: "none", opacity: 1 }, { transform: "scaleX(1.12)", opacity: 0 }], 500, 420, "ease-out");
+
+    // 3. 时, its grid and the name sink into the paper.
+    A(board, [{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(6px)" }], 300, 700, "ease-in");
+    A(name, [{ opacity: 1 }, { opacity: 0 }], 350, 600, "ease-in");
+    loader.style.pointerEvents = "none";
+
+    // 4. The board parts. Its paper becomes two halves, feathered where they meet so the seam can't be seen, and
+    //    the halves, the clouds and the hills drift off to their own sides, slowly at first. The paper's cream turns
+    //    into the sky's colour as it goes, and the clouds thin out once they're past the edges.
+    var PART_AT = 900, PART_MS = 2100;
+    A(loader, [{ backgroundColor: "#F3EFE6" }, { backgroundColor: "rgba(0,0,0,0)" }], PART_AT, 1, "step-end");
+    var vw = innerWidth;
+    [-1, 1].forEach(function (side) {
+      var half = document.createElement("div"), mask = "linear-gradient(" + (side < 0 ? "to right" : "to left") + ",#000 56%,transparent)";
+      half.setAttribute("aria-hidden", "true");
+      half.style.cssText = "position:absolute;top:0;bottom:0;width:78%;" + (side < 0 ? "left:0" : "right:0") +
+        ";background:#F3EFE6;-webkit-mask-image:" + mask + ";mask-image:" + mask;
+      loader.insertBefore(half, loader.firstChild);
+      A(half, [{ transform: "none" }, { transform: "translateX(" + side * 82 + "vw)" }], PART_AT, PART_MS, PART);
+      // The colour starts just ahead of the parting and arrives as the halves leave, so the gap opens in tinted mist.
+      A(half, [{ backgroundColor: "#F3EFE6" }, { backgroundColor: PAPER }], PART_AT - 150, 1750, "ease-in-out");
+    });
+    // Each cloud and hill goes the way of the side its middle is on; translate leaves their own drift running.
+    [].forEach.call(loader.querySelectorAll(":scope > svg"), function (svg) {
+      [].forEach.call(svg.querySelectorAll("ellipse, path"), function (el) {
+        var r = el.getBoundingClientRect(), side = r.left + r.width / 2 < vw / 2 ? -1 : 1;
+        A(el, [{ translate: "0px 0px" }, { translate: side * (1100 + Math.random() * 300) + "px 0px" }],
+          PART_AT + Math.random() * 160, PART_MS, PART);
+        // The white clouds take the sky's own mist colour along with the paper (the hills keep their gradient).
+        if (el.tagName.toLowerCase() === "ellipse") A(el, [{ fill: "#FFFFFF" }, { fill: MIST }], PART_AT - 150, 1750, "ease-in-out");
+      });
+      A(svg, [{ opacity: 1 }, { opacity: 0 }], PART_AT + 300, PART_MS * .8, "ease-in");
+    });
+
+    // 5. The top bar and the hero come up in the gap.
+    nav.forEach(function (el, i) {
+      A(el, [{ transform: "translateY(-6px)", opacity: 0 }, { transform: "none", opacity: 1 }], 1350 + i * 90, 700, RISE);
+    });
+    hero.forEach(function (el, i) {
+      A(el, [{ transform: "translateY(18px)", opacity: 0 }, { transform: "none", opacity: 1 }], 1150 + i * 90, 900, RISE);
+    });
+
+    Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
+      loader.remove();
+      anims.forEach(function (a) { a.cancel(); });
+      root.classList.remove("loading");
+    });
+  }
+
   function maybeClose() {
     if (loaded && startedAt !== null) setTimeout(close, Math.max(0, startedAt + MIN_MS - performance.now()));
   }
@@ -1399,7 +1508,7 @@ var TRACKS = [
   else window.addEventListener("load", function () { loaded = true; maybeClose(); });
   document.getElementById("loader-enter").addEventListener("click", function (e) {
     e.preventDefault();
-    close();
+    close(true);
   });
 })();
 </script>
