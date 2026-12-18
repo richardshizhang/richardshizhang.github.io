@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F3EFE6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;900&display=swap">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B5332A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2240%22%20font-weight%3D%22900%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F6F1E7%22%3E%E6%97%B6%3C%2Ftext%3E%3C%2Fsvg%3E">
 <script>
 // Here in the head so the preloader and the time-of-day palette are right on first paint.
@@ -49,20 +49,43 @@ function setSceneTime(site) {
 <!-- Cookie-free visit counts: https://richardshizhang.goatcounter.com -->
 <script data-goatcounter="https://richardshizhang.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-/* Ink-wash palette. Day is the default; .dusk and .night swap the tokens on .site.
-   --paper page, --card raised surfaces, --pond footer water, --wash mountains and fog shadow,
-   --mist fog highlights, --ink text, --ink2 secondary text, --line hairlines,
-   --red the seal colour (fills), --redtext red that passes contrast as text. */
-.site{--mist:#FFFFFF;--paper:#F3EFE6;--ink:#1B1B1A;--ink2:#55534E;--line:rgba(27,27,26,.16);--wash:#3A3B3A;--pond:#E2DFD5;--red:#B5332A;--redtext:#A32A22;--card:#F8F5EE}
-.site.dusk{--mist:#FFF7EE;--paper:#EFE4D8;--ink:#201C1E;--ink2:#5A5053;--line:rgba(32,28,30,.18);--wash:#4A3F4A;--pond:#DDD0C6;--card:#F5ECE2}
-.site.night{--mist:#8E8C86;--paper:#141618;--ink:#ECE8DE;--ink2:#ABA79D;--line:rgba(236,232,222,.2);--wash:#C9C6BC;--pond:#0D0F10;--redtext:#E67A6E;--card:#1B1E20}
-.site a{color:var(--ink);text-decoration:none}
-.site a:hover{color:var(--redtext)}
-.site a.red{color:var(--redtext)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html { background: #F3EFE6; }
+html:has(.site.dusk) { background: #EFE4D8; }
+html:has(.site.night) { background: #141618; color-scheme: dark; }
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
 .zh{font-family:'Noto Serif SC',serif}
-.hero{position:relative;min-height:720px;overflow:hidden}
-.scene{position:absolute;inset:0;width:100%;height:100%}
-.drift{animation:drift 38s ease-in-out infinite alternate}
+
+/* Palette. Day is the default; .dusk and .night swap the tokens on .site.
+   --paper page, --card raised surfaces, --pond footer water, --wash hills and --mist clouds on the loading screen,
+   --ink text, --ink2 and --ink3 quieter text, --line hairlines, --red seal and fills, --redtext red for text. */
+.site{--mist:#FFFFFF;--wash:#3A3B3A;--pond:#E2DFD5;--paper:#F3EFE6;--card:#F8F5EE;--ink:#1B1B1A;--ink2:#55534E;--ink3:#6C6860;--line:rgba(27,27,26,.14);--red:#B5332A;--redtext:#A32A22;--cream:#F6F1E7;--glass:rgba(243,239,230,.72);
+  position:relative;background:var(--paper);color:var(--ink);min-height:100vh}
+.site.dusk{--mist:#FFF7EE;--wash:#4A3F4A;--pond:#DDD0C6;--paper:#EFE4D8;--card:#F5ECE2;--ink:#201C1E;--ink2:#5A5053;--ink3:#685D60;--line:rgba(32,28,30,.18);--glass:rgba(239,228,216,.72)}
+.site.night{--mist:#8E8C86;--wash:#C9C6BC;--pond:#0D0F10;--paper:#141618;--card:#1B1E20;--ink:#ECE8DE;--ink2:#ABA79D;--ink3:#8F8C83;--line:rgba(236,232,222,.14);--redtext:#E67A6E;--glass:rgba(20,22,24,.72)}
+.night .ink{filter:invert(.88)}
+.site{transition:background-color .6s,color .6s}
+.red-link{color:var(--redtext);text-decoration:none;font-weight:500}
+.red-link:hover{text-decoration:underline;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line);background:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--cream)}
+.btn.ghost:hover{background:var(--card)}
+.play-ico{width:10px;height:10px;flex:none;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[aria-pressed=true] .play-ico{clip-path:none;width:9px;background:linear-gradient(90deg,currentColor 0 35%,transparent 35% 65%,currentColor 65%)}
+:focus-visible{outline:2px solid var(--redtext,#A32A22);outline-offset:3px;border-radius:4px}
+
+/* Scroll reveal: CSS scroll-driven animation where supported; elsewhere everything just shows. */
+@keyframes reveal{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .rv{animation:reveal both cubic-bezier(.2,.7,.2,1);animation-timeline:view();animation-range:entry 0% entry 30%}
+}}
+
+/* ---------- Pond, map and loading screen ---------- */
 @keyframes bankA{0%{transform:translateX(-160px)}50%{transform:translateX(140px)}100%{transform:translateX(-160px)}}
 @keyframes bankB{0%{transform:translateX(150px)}50%{transform:translateX(-170px)}100%{transform:translateX(150px)}}
 @keyframes wisp{0%{transform:translateX(-520px);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateX(520px);opacity:0}}
@@ -71,177 +94,16 @@ function setSceneTime(site) {
 .bankB{animation:bankB 34s ease-in-out infinite}
 .wisp{animation:wisp linear infinite}
 .wispR{animation:wispR linear infinite}
-.site{position:relative}
-.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-.fly{position:absolute;left:0;top:0;height:auto;offset-rotate:auto;offset-distance:100%;animation:pass linear infinite}
-.fly.back{transform:scaleY(-1)}
 .swim{position:absolute;left:0;top:0;offset-rotate:auto;offset-distance:40%;animation-name:along,dive;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite}
 .swim.rise{animation-name:along,rise}
 .swim img{display:block;height:auto}
 .swim img.back{transform:scaleY(-1)}
 .route{stroke-dasharray:3 8;animation:flow 6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-110}}
-.voyage{transform:translate(520px,668px);animation:voyage 84s infinite}
-@keyframes voyage{0%{transform:translate(400px,678px) scale(1.05);opacity:0;animation-timing-function:cubic-bezier(.3,.55,.55,1)}6%{opacity:1}68%{opacity:.85}88%{transform:translate(706px,588px) scale(.24);opacity:0}100%{transform:translate(706px,588px) scale(.24);opacity:0}}
-.bob{animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(1.2px) rotate(-1.2deg)}}
-.oar{transform-origin:-10px -15px;animation:oar 2.6s ease-in-out infinite}
-@keyframes oar{0%{transform:rotate(-8deg)}48%{transform:rotate(34deg)}58%{transform:translateY(-5px) rotate(30deg)}90%{transform:translateY(-4px) rotate(-10deg)}100%{transform:rotate(-8deg)}}
-.rip{transform-box:fill-box;transform-origin:center;animation:rip 2.6s ease-out infinite}
-@keyframes rip{0%{transform:scale(.25);opacity:0}12%{opacity:.6}100%{transform:scale(1.7);opacity:0}}
-.fnref{color:var(--redtext);font-size:.68em;margin-left:2px;vertical-align:super;line-height:0;text-decoration:none}
-.fn{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
-.fn b{color:var(--redtext);font-weight:500;margin-right:8px}
-.band{margin:0;display:flex;flex-direction:column;gap:8px}
-.band img{width:100%;height:clamp(150px,21vw,290px);object-fit:cover;display:block;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
-@media (max-width:820px){.about-grid{grid-template-columns:minmax(0,1fr) !important}}
-.band.tall img{height:clamp(300px,42vw,620px)}
-.band figcaption{align-self:flex-end;margin-right:clamp(20px,5.5vw,80px);font-size:13px;letter-spacing:.06em;color:var(--ink2)}
-.night .band img,.night .polaroid img,.night .photo{filter:brightness(.7)}
-.polaroid{margin:0;background:#FBF9F4;padding:9px 9px 0;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.08);display:flex;flex-direction:column}
-.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
-.polaroid figcaption{font-family:'Noto Serif SC',serif;font-size:13px;color:#3d3b37;padding:9px 2px 12px;text-align:center}
-.bird{position:absolute;width:3.3%;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 90%;-webkit-tap-highlight-color:transparent}
-.bird:hover,.bird:focus-visible,.bird.sing{filter:drop-shadow(0 0 6px rgba(181,51,42,.45))}
-/* On phones a swallow is about 12px wide, so each gets an invisible tap area almost three swallows wide
-   (it stops short of the next one) and at least 44px tall. */
-@media (max-width:820px),(pointer:coarse){.bird::before{content:"";position:absolute;left:-90%;right:-90%;top:50%;height:max(44px,180%);transform:translateY(-50%)}}
-.track{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.track:hover .tk-title,.track.sing .tk-title{color:var(--redtext)}
-.tk-icon{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--redtext)}
-.track.sing .tk-icon{background:var(--red);border-color:var(--red);color:#F6F1E7}
-.tk-title{display:flex;flex-direction:column;gap:2px}
-.tk-note{font-size:13px;color:var(--ink2)}
-.tk-time{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.night .inkdark{filter:invert(1) hue-rotate(180deg)}
-@keyframes pass{0%{offset-distance:0%}14%{offset-distance:100%}100%{offset-distance:100%}}
 @keyframes along{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes dive{0%,30%{opacity:1;filter:blur(0);transform:scale(1)}42%,56%{opacity:.1;filter:blur(6px);transform:scale(.8)}68%,100%{opacity:1;filter:blur(0);transform:scale(1)}}
 @keyframes rise{0%{opacity:0;filter:blur(7px);transform:scale(.78)}22%,72%{opacity:1;filter:blur(0);transform:scale(1)}100%{opacity:0;filter:blur(7px);transform:scale(.78)}}
-@media (max-width:820px){
-.hero{min-height:0}
-.scene{position:relative;height:340px;display:block}
-}
-@media (prefers-reduced-motion:reduce){
-.drift,.swim,.route,.bankA,.bankB,.wisp,.wispR,.voyage,.bob,.oar,.rip{animation:none}
-.rip{opacity:0}
-.mullet{display:none}
-.sky{display:none}
-}
-
-/* ---------- Version 2 of the design ---------- */
-.site{transition:background-color .6s,color .6s}
-.topbar{background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.site [id]{scroll-margin-top:84px}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#F6F1E7 !important;font-size:15px}
-.pill:hover{background:#9E2A22}
-.track{box-sizing:border-box}
-.map-asia,.map-list{display:none}
-/* City clock in the hero: hovering or tapping flips it to the next place, and the sky follows. */
-.cityclock{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:-2px 0 0;padding:0;border:0;background:none;font:inherit;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap;cursor:pointer}
-.cityclock .cc-code{color:var(--redtext);letter-spacing:.06em}
-.cityclock .cc-zh{font-size:.95em}
-.cityclock .cc-time{color:var(--ink)}
-.cityclock:hover .cc-city,.cityclock:hover .cc-zh{color:var(--ink)}
-.cityclock:focus-visible{outline:2px solid var(--redtext);outline-offset:4px;border-radius:4px}
-html:not(.js) .cityclock{display:none}
-.cc-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:820px){
-.hero{display:flex;flex-direction:column}
-.herotext{order:1}
-.scene{order:2}
-.foot-grid{grid-template-columns:minmax(0,1fr) !important}
-.topbar{position:static !important}
-.map-wide{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.map-asia{display:block}
-.map-list{display:flex}
-}
-
-/* Hero graph: the polaroids pinned in a graph, joined by threads. Hovering or focusing one, or its phrase in the bio, straightens it. */
-.cue{cursor:pointer;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--ink2) 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:5px;
- border-radius:2px;transition:background-size .5s ease,color .3s;background-image:linear-gradient(color-mix(in srgb,var(--red) 22%,transparent),color-mix(in srgb,var(--red) 22%,transparent));
- background-repeat:no-repeat;background-position:0 88%;background-size:0 42%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.cue.on{color:var(--ink);background-size:100% 42%;text-decoration-color:transparent}
-html:not(.js) .cue{cursor:auto;text-decoration:none}
-.graph{position:absolute;z-index:1;right:clamp(28px,5vw,96px);top:clamp(40px,6vh,72px);width:min(42vw,620px);height:520px}
-.graph .edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.edge{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.26;transition:opacity .5s}
-.edge.hot{opacity:.8;stroke-dasharray:3 8;animation:flow 6s linear infinite}
-.graph .pin{position:absolute;z-index:3;left:var(--x);top:var(--y);width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;
- border:1.4px solid var(--ink);background:var(--paper);transition:background-color .4s,border-color .4s,transform .4s;pointer-events:none}
-.graph .pin.on{background:var(--red);border-color:var(--red);transform:translate(-50%,-50%) scale(1.25)}
-.graph .node{position:absolute;left:var(--x);top:var(--y);width:164px;margin-top:3px;box-sizing:border-box;padding:9px 9px 0;display:flex;flex-direction:column;
- background:#FBF9F4;color:#3d3b37;text-decoration:none;transform-origin:50% 0;transform:translateX(-50%) rotate(var(--r));
- box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.08);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
-.graph .node img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;filter:grayscale(1) sepia(.12) contrast(.96);transition:filter .6s}
-.graph .cap{font-family:'Noto Serif SC',serif;font-size:13px;padding:9px 2px 12px;text-align:center}
-.graph .node.on{z-index:2;transform:translateX(-50%) rotate(0deg) scale(1.06);box-shadow:0 2px 4px rgba(0,0,0,.1),0 18px 36px rgba(0,0,0,.16)}
-.graph .node.on img{filter:none}
-.night .graph .node img{filter:grayscale(1) brightness(.7)}
-.night .graph .node.on img{filter:brightness(.8)}
-.graph .node:focus-visible{outline:2px solid var(--redtext);outline-offset:4px}
-@media (max-width:1279px) and (min-width:821px){.graph{width:40vw}.graph .node{width:132px;padding:7px 7px 0}.graph .cap{font-size:12px;padding:7px 1px 10px}}
-/* Tablet widths: the name runs on one line, so the polaroids hang in a row beside the button instead. */
-@media (max-width:1099px) and (min-width:821px){
- .graph{top:auto;bottom:24px;right:20px;width:calc(100% - 340px);max-width:640px;height:250px}
- .graph .pin,.graph .node{left:var(--mx);top:var(--my)}
- .graph .node{width:118px}
- .graph .cap{padding:7px 1px 9px}
-}
-@media (max-width:820px){
- .graph{position:relative;order:2;right:auto;top:auto;width:auto;height:322px;margin:4px 20px 0}
- .graph .pin,.graph .node{left:var(--px);top:var(--py)}
- .graph .node{width:118px;padding:7px 7px 0}
- .graph .cap{font-size:12px;padding:7px 1px 9px}
- .scene{order:3;height:150px}
-}
-
-/* Nav scrolls: hovering a section link with a mouse, or reaching it with the keyboard, unrolls a small hanging scroll under the top bar. */
-.topbar nav a{position:relative}
-.topbar nav a.ns-open{text-decoration:underline;text-decoration-color:var(--redtext);text-decoration-thickness:1.5px;text-underline-offset:6px}
-.ns{--w:216px;--ph:232px;position:absolute;top:100%;left:0;margin-top:var(--dy,0px);transform:translateX(var(--dx,0px));width:var(--w);
- display:flex;flex-direction:column;align-items:center;pointer-events:none;visibility:hidden;opacity:0;
- transition:opacity .25s .4s,visibility 0s .65s;color:var(--ink);cursor:pointer}
-.ns.on{pointer-events:auto;visibility:visible;opacity:1;transition:opacity .15s,visibility 0s}
-.ns-cord{display:block;width:100%;height:20px;overflow:visible}
-.ns-cord path{fill:none;stroke:var(--ink);stroke-width:1;opacity:.5}
-.ns-cord circle{fill:var(--ink);opacity:.7}
-.ns-rod{position:relative;z-index:1;width:calc(100% + 10px);height:8px;border-radius:4px;background:linear-gradient(#6a584a,#2e241d 65%,#41342b);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.ns-rod.bot{width:calc(100% + 20px);height:11px;border-radius:6px;box-shadow:0 3px 6px rgba(0,0,0,.18)}
-.night .ns-rod{background:linear-gradient(#7a6f66,#3a332e 65%,#4d453f)}
-.ns-roll{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .45s cubic-bezier(.5,0,.75,0)}
-.ns.on .ns-roll{grid-template-rows:1fr;transition:grid-template-rows .7s cubic-bezier(.25,.8,.25,1) .08s}
-.ns-silk{--silk:#E3DAC5;--mount:#F1ECE1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;
- background:var(--silk);padding:0 14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),0 14px 28px rgba(0,0,0,.12)}
-.dusk .ns-silk{--silk:#E2D3C3;--mount:#F0E6DA}
-.night .ns-silk{--silk:#2A2D30;--mount:#1E2123;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 14px 28px rgba(0,0,0,.4)}
-.ns-head{display:flex;align-items:baseline;justify-content:center;gap:8px;padding-top:12px;white-space:nowrap}
-.ns-head .zh{font-size:16px;font-weight:600;letter-spacing:.2em;color:var(--ink)}
-.ns-lbl{font-size:11px;letter-spacing:.12em;color:var(--ink2)}
-.ns-paint{position:relative;display:block;height:var(--ph);background:var(--mount);box-shadow:0 0 0 3px color-mix(in srgb,var(--silk) 70%,#8a7d64),0 0 0 4px rgba(0,0,0,.08)}
-.ns-paint img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.3) sepia(.14)}
-.night .ns-paint img{filter:grayscale(.35) brightness(.8)}
-.ns-seal{position:absolute;right:6px;bottom:6px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;
- background:var(--red);color:#F6F1E7;font-size:11px;font-weight:900;border-radius:2px 3px 2px 3px;opacity:.92}
-.ns-cap{font-family:'Noto Serif SC',serif;font-size:13px;line-height:1.45;color:var(--ink);text-align:center;padding:2px 2px 14px;white-space:normal}
-html:not(.js) .ns{display:none}
-@media (max-width:820px){.topbar{position:relative !important;z-index:7}.ns{--w:184px;--ph:176px}}
-@media (prefers-reduced-motion:reduce){.graph .node,.graph .pin,.edge{transition:none}.edge.hot{animation:none}.ns-roll,.ns.on .ns-roll{transition:none}}
-
-/* ---------- Additions for the static port ---------- */
-body { margin: 0; }
-html { background: #F3EFE6; }
-html:has(.site.dusk) { background: #EFE4D8; }
-html:has(.site.night) { background: #141618; color-scheme: dark; }
-
-/* Track icon swaps play/pause with the playing state. */
-.tk-play, .tk-pause { display: flex; }
-.tk-pause, .track.sing .tk-play { display: none; }
-.track.sing .tk-pause { display: flex; }
-
-/* Preloader: the 时 stroke-order board. Only with JS, on every page load. Its exit is leave() in the loader script; .done is only the reduced-motion fallback. */
 .loader { position: fixed; inset: 0; z-index: 100; transition: opacity .5s ease, visibility .5s; }
-html:not(.js) .loader { display: none !important; }
 .loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
 html.loading { overflow: hidden; }
 .loader a { color: #A32A22; }
@@ -265,6 +127,215 @@ html.loading { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .w0, .w1, .w2, .w3, .w4, .w5, .w6, .go .w0, .go .w1, .go .w2, .go .w3, .go .w4, .go .w5, .go .w6 { animation: none; stroke-dashoffset: 0; opacity: 1; }
   .loader { transition: none; }
+}
+.map-asia,.map-list{display:none}
+@media (prefers-reduced-motion:reduce){.route,.bankA,.bankB{animation:none}.wisp,.wispR{animation:none}.swim,.swim.rise{animation:none}}
+
+/* ---------- Swallows that fly over the page ---------- */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.fly{position:absolute;left:0;top:0;height:auto;offset-rotate:auto;offset-distance:100%;animation:pass linear infinite}
+.fly.back{transform:scaleY(-1)}
+.night .inkdark{filter:invert(1) hue-rotate(180deg)}
+@keyframes pass{0%{offset-distance:0%}14%{offset-distance:100%}100%{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.sky{display:none}}
+
+/* ---------- Page layout, in page order (a- is for the Editorial design) ---------- */
+.site{--pad:clamp(20px,5.5vw,88px);font-size:17px;line-height:1.6}
+.site .serif{font-family:'Instrument Serif',serif;font-weight:400}
+.a-top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:12px var(--pad);
+  background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+.a-brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;min-height:44px}
+#seal{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--red);border-radius:8px 11px 7px 12px}
+#seal svg{width:70%;height:70%;display:block}
+.q{display:none}
+.a-top nav{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:15px}
+.a-top nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;gap:6px}
+.a-top nav a i{font:normal 11px 'JetBrains Mono',monospace;color:var(--redtext)}
+.a-top nav a:hover{color:var(--redtext)}
+.site section,.site footer{scroll-margin-top:72px}
+.a-hero{position:relative;padding:clamp(32px,4vw,56px) var(--pad) 72px;overflow:hidden}
+.site .eyebrow .sp{margin-left:1.6em;white-space:nowrap}
+.site .eyebrow{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0}
+.a-hero h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(58px,min(8.6vw,15vh),140px);line-height:.88;letter-spacing:-.025em;margin:14px 0 24px}
+.a-hero h1 .zh{font-size:.3em;font-weight:600;color:var(--redtext);letter-spacing:0;vertical-align:.35em;margin-left:.15em}
+.a-hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,min(300px,32vh));gap:40px 64px;align-items:end}
+.a-bio{font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin:0;max-width:38ch;color:var(--ink)}
+.a-bio a{text-decoration:underline;text-decoration-color:var(--redtext);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.a-bio a:hover{color:var(--redtext)}
+.a-portrait{margin:0}
+.a-portrait img{aspect-ratio:4/5;object-fit:cover;border-radius:18px;width:100%}
+.a-avatar{display:none}
+.a-cta .clock{margin-left:8px}
+.a-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.a-index .it{padding:18px 24px 4px 0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.a-index .it+.it{padding-left:24px;border-left:1px solid var(--line)}
+.a-index a{display:grid;gap:4px;text-decoration:none}
+.a-index .n{font:12px 'JetBrains Mono',monospace;color:var(--redtext)}
+.a-index .k{font-family:'Instrument Serif',serif;font-size:30px;line-height:1.05;transition:color .2s}
+.a-index .d{font-size:14px;line-height:1.45;color:var(--ink2)}
+.a-index a:hover .k{color:var(--redtext)}
+.a-mini{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;transition:border-color .2s}
+.a-mini:hover,.a-mini[aria-pressed=true]{border-color:var(--redtext);color:var(--redtext)}
+.a-mini .dur{font:12px 'JetBrains Mono',monospace;color:var(--ink3)}
+.clock{border:0;background:none;padding:0;cursor:pointer;text-align:left;font:13px/1.4 'JetBrains Mono',monospace;color:var(--ink2);min-height:32px;white-space:nowrap}
+.cc-time{margin-left:.45em}
+.clock .cc-code{color:var(--redtext);letter-spacing:.06em}
+.clock .cc-time{color:var(--ink)}
+/* Same type as the loading screen's clock, which glides onto this one. */
+.site .clock{font:15px/1.55 'Instrument Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:44px}
+.site .clock .cc-zh{font-size:.95em}
+.a-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
+/* clip, not hidden: a hidden box counts as a scroller, and the .rv fade-ins would follow it instead of the page. */
+.a-sec{position:relative;padding:96px var(--pad);border-top:1px solid var(--line);overflow:clip}
+.a-head{position:relative;display:grid;gap:10px;margin-bottom:56px;max-width:46rem}
+.a-head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,6.4vw,92px);line-height:.95;letter-spacing:-.02em;margin:0}
+.a-head p{margin:6px 0 0;color:var(--ink2);font-size:18px}
+.a-glyph{position:absolute;right:calc(var(--pad) - .08em);top:40px;font-size:clamp(160px,24vw,340px);line-height:1;color:var(--red);opacity:.07;pointer-events:none;font-weight:900}
+/* sized to finish above what follows the heading: the photos, the map, the writing card */
+#community .a-glyph,#places .a-glyph{top:32px;font-size:clamp(140px,112px + 6.1vw,200px)}
+#writing .a-glyph{font-size:clamp(160px,24vw,285px)}
+.a-proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;align-items:center;padding:28px 0}
+.a-proj+.a-proj{border-top:1px solid var(--line)}
+.a-proj:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.a-proj:nth-of-type(even) .a-proj-img{order:2}
+.a-proj-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.a-proj-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.a-proj:hover .a-proj-img img{transform:scale(1.03)}
+.a-proj h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1;margin:12px 0 14px;letter-spacing:-.01em}
+.a-proj p{margin:0 0 18px;color:var(--ink2)}
+.a-lede{font-family:'Instrument Serif',serif;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;margin:0;max-width:24ch}
+.a-player{margin:0 0 64px}
+.a-staff{position:relative;height:150px;margin:56px calc(var(--pad) * -1);background:repeating-linear-gradient(to bottom,transparent 0 22px,var(--line) 22px 23px);background-size:100% 115px;background-repeat:no-repeat;background-position:0 20px}
+.a-staff .bird{position:absolute;bottom:calc(var(--y) * 1px + 22px);left:var(--x);width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer;transform:translateX(-50%);transition:transform .3s}
+.a-staff .bird img{width:46px}
+.a-staff .bird:hover,.a-staff .bird[aria-pressed=true]{transform:translateX(-50%) translateY(-8px) rotate(-6deg)}
+.a-staff .bird[aria-pressed=true] img{filter:drop-shadow(0 0 0 var(--red)) sepia(1) saturate(6) hue-rotate(-20deg)}
+.night .a-staff .bird[aria-pressed=true] img{filter:invert(.88) sepia(1) saturate(6) hue-rotate(-20deg)}
+.a-music-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 72px;align-items:start}
+.a-music-grid img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:380px}
+.a-music-grid .side p{color:var(--ink2);margin:0 0 28px;max-width:36ch}
+.a-films{list-style:none;margin:0 0 32px;padding:0;font-size:15px}
+.a-films li{display:grid;grid-template-columns:52px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--line)}
+.a-films p{margin:0 0 2px !important;max-width:none !important;color:var(--ink) !important}
+.a-films li:last-child{border-bottom:1px solid var(--line)}
+.a-films span{font:12px/1.9 'JetBrains Mono',monospace;color:var(--ink3)}
+.a-films b{font-weight:400;white-space:nowrap}
+.a-films em{color:var(--ink3);font-style:normal;font-size:13px}
+.tracks{list-style:none;margin:0;padding:0;counter-reset:t}
+.tracks li{border-top:1px solid var(--line)}
+.tracks li:last-child{border-bottom:1px solid var(--line)}
+.tracks button{display:grid;grid-template-columns:32px minmax(0,1fr) auto 18px;gap:14px;align-items:center;width:100%;padding:16px 4px;border:0;background:none;text-align:left;cursor:pointer;min-height:56px}
+.tracks .n{font:12px 'JetBrains Mono',monospace;color:var(--ink3)}
+.tracks .t{font-size:19px}
+.tracks .note{font:12px 'JetBrains Mono',monospace;color:var(--ink3);text-align:right}
+.tracks button:hover .t,.tracks button[aria-pressed=true] .t{color:var(--redtext)}
+.tracks button[aria-pressed=true] .play-ico{color:var(--redtext)}
+.a-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.a-photos figure{margin:0}
+.a-photos img{aspect-ratio:4/5;object-fit:cover;border-radius:16px;width:100%}
+.a-photos figcaption{font:12px 'JetBrains Mono',monospace;color:var(--ink3);margin-top:10px}
+.a-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;color:var(--ink2)}
+.a-cols p{margin:0}
+.a-start{display:block;text-decoration:none;padding:36px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:24px;transition:border-color .2s}
+.a-start:hover{border-color:var(--redtext)}
+.a-start .serif{display:block;font-size:clamp(30px,3.6vw,50px);line-height:1.05;margin:14px 0 12px;letter-spacing:-.01em}
+.a-start .meta{color:var(--ink2)}
+.a-posts{list-style:none;margin:0;padding:0}
+.a-posts a{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s}
+.a-posts .t{font-size:clamp(19px,2vw,24px)}
+.a-posts .d{font:13px 'JetBrains Mono',monospace;color:var(--ink3)}
+.a-posts .ar{color:var(--redtext);opacity:0;transition:opacity .2s,transform .25s;transform:translateX(-6px)}
+.a-posts a:hover{padding-left:10px}
+.a-posts a:hover .ar{opacity:1;transform:none}
+.a-about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px 72px}
+.a-about .side p{color:var(--ink2);margin:0 0 18px}
+.a-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.a-pair figure{margin:0}
+.a-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.a-pair figcaption{font:12px/1.5 'JetBrains Mono',monospace;color:var(--ink3);margin-top:10px}
+.a-quote{margin:32px 0;padding:0}
+.a-quote .zh{font-size:34px;color:var(--redtext);letter-spacing:.06em;margin:0}
+.a-quote p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.a-map{margin:0 calc(var(--pad) * -1)}
+.a-map svg{display:block;width:100%;height:auto}
+.a-map .map-asia{display:none}
+.a-key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:14px;color:var(--ink2)}
+.a-key span{display:inline-flex;align-items:center;gap:8px}
+.a-foot{position:relative;padding:112px 0 0;border-top:1px solid var(--line);overflow:hidden;background:var(--pond)}
+.a-foot .in{padding:0 var(--pad)}
+.a-pond{position:relative;height:300px;margin-top:48px}
+.a-pond>svg{position:absolute;inset:0;width:100%;height:100%}
+.a-end{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:0;padding:0 var(--pad) 28px;font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+.a-hello{display:inline-block;font-family:'Instrument Serif',serif;font-size:clamp(64px,11vw,176px);line-height:.95;letter-spacing:-.025em;text-decoration:none;margin:20px 0 32px}
+.a-hello span{display:inline-block;color:var(--redtext);transition:transform .3s}
+.a-hello:hover span{transform:translateX(16px)}
+.a-say{color:var(--ink2);max-width:38ch;margin:0 0 20px}
+.a-links{display:flex;flex-wrap:wrap;gap:8px}
+.a-links small{font-size:13px;font-weight:400;color:var(--ink2)}
+.a-foot .times{display:flex;flex-wrap:wrap;gap:4px 32px;margin:48px 0 0;font:13px/1.8 'JetBrains Mono',monospace;color:var(--ink2)}
+.a-foot .times b{color:var(--ink);font-weight:500}
+@media (max-width:820px){
+  .a-top nav a i{display:none}
+  .a-top{position:relative}
+  .a-top nav{gap:0 12px;font-size:14px}
+  .site section,.site footer{scroll-margin-top:0}
+  .map-wide{display:none !important}
+  .a-map .map-asia{display:block}
+  .map-list{display:block;margin:24px 0 0;padding:0;list-style:none}
+  .map-list b{font-weight:400}
+  .map-list li:not(.q){display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+  .a-foot{padding-top:80px}
+  .a-pond{height:240px}
+  .a-hero-row,.a-proj,.a-music-grid,.a-about,.a-cols{grid-template-columns:1fr}
+  .a-portrait{display:none}
+  .a-avatar{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 25%;margin-bottom:20px}
+  .a-cta .clock{margin-left:0;flex-basis:100%}
+  .a-index{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+  .a-index .it:nth-child(3){padding-left:0;border-left:0}
+  .a-index .it:nth-child(n+3){border-top:1px solid var(--line)}
+  .a-proj:nth-of-type(even){grid-template-columns:1fr}
+  .a-proj:nth-of-type(even) .a-proj-img{order:0}
+  .a-photos{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1);padding-right:var(--pad)}
+  .a-photos figure{scroll-snap-align:start}
+  .a-sec{padding:72px var(--pad)}
+  .a-staff .bird img{width:34px}
+  .a-pair{grid-template-columns:minmax(0,1fr)}
+  .tracks button{grid-template-columns:32px minmax(0,1fr) 18px;gap:2px 14px}
+  .tracks .note{grid-column:2;grid-row:2;text-align:left}
+  .tracks .play-ico{grid-column:3;grid-row:1}
+}
+
+@media (max-width:520px){
+  .a-index{grid-template-columns:minmax(0,1fr)}
+  .a-index .it,.a-index .it+.it{padding:16px 0 4px;border-left:0}
+  .a-index .it+.it{border-top:1px solid var(--line)}
+  .a-index .k{font-size:26px}
+}
+html:not(.js) .cityclock{display:none}
+.cc-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Featured score ---------- */
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer;flex:none}
+.prog{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red)}
+.film{border-radius:20px;margin-top:48px;position:relative;isolation:isolate;overflow:hidden;background:#0D0A08;color:#F3EFE6;padding:clamp(24px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
+.film::before{content:"";position:absolute;inset:-60px;z-index:-2;background:url(assets/img/poster-all-the-time.webp) 50% 42%/cover;filter:blur(44px) saturate(1.15)}
+.film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,10,8,.82),rgba(13,10,8,.5))}
+.film .poster{display:block;width:clamp(230px,25vw,340px);height:auto;border-radius:8px;box-shadow:0 24px 60px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.site .film .eyebrow{color:rgba(243,239,230,.72)}
+.film .ttl{font-size:clamp(52px,7vw,108px);line-height:.92;letter-spacing:-.02em;margin:12px 0 12px;color:#F9C478}
+.film .by{margin:0 0 2px;font-size:clamp(18px,1.6vw,22px);font-weight:500;color:#F3EFE6}
+.film .sub{margin:0 0 26px;color:rgba(243,239,230,.75)}
+.film .ctrl{display:flex;align-items:center;gap:14px;max-width:440px}
+.film .pbtn{background:#F9C478;color:#0D0A08;width:52px;height:52px}
+.film .prog{background:rgba(243,239,230,.24)}
+.film .prog i{background:#F9C478}
+.film .dur b{font-weight:400;margin-left:10px}
+.film .dur{white-space:nowrap;font:12px 'JetBrains Mono',monospace;color:rgba(243,239,230,.75)}
+@media (max-width:640px){
+  .film{grid-template-columns:minmax(0,1fr);padding:22px}
+  .film .poster{order:-1;width:min(100%,260px)}
+  .film::after{background:linear-gradient(180deg,rgba(13,10,8,.5),rgba(13,10,8,.82))}
 }
 
 /* ---------- Music player ----------
@@ -308,9 +379,117 @@ html.dock-on footer { padding-bottom: 132px; }
 @media (prefers-reduced-motion: reduce) {
   .dock, .dock.on { transition: none; transform: none; }
 }
+
+/* ---------- Phones: the Quiet layout ----------
+   Same markup, restyled as one narrow column of text. .q parts show only here and .ed parts only on bigger screens.
+   The second condition is a phone held sideways. */
+@media (max-width:640px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
+  .site{--pad:24px;line-height:1.7}
+  .site .ed,.a-top nav,.a-avatar,.a-portrait,.a-index,.a-cta .btn,.a-glyph,.a-head .eyebrow,.a-head p,.a-proj-img,
+  .film,.a-staff,#player,.a-films,.a-music-grid img,.a-map,.a-key,.a-foot .eyebrow,.a-hello,.a-pond>svg{display:none !important}
+  .site .q{display:inline}
+  .a-top,.a-hero,.a-sec,.a-foot .in,.a-pond,.a-end{max-width:688px;margin-left:auto;margin-right:auto}
+
+  .a-top{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:48px var(--pad) 0}
+  .a-brand{font-weight:600;letter-spacing:-.01em}
+  .a-brand .zh{font-weight:400;color:var(--redtext)}
+  #seal{width:32px;height:32px}
+  .site .a-hero{padding:0 var(--pad);overflow:visible}
+  .a-hero-row{display:block}
+  .a-hero-row>div{display:flex;flex-direction:column}
+  .a-hero .eyebrow,.a-hero h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .a-cta{order:-1;margin:0 0 28px;justify-content:flex-end}
+  .site .a-cta .clock{flex:none}
+  .a-bio{font-size:20px;line-height:1.55;letter-spacing:-.01em;max-width:none;color:var(--ink2)}
+  .a-bio a{text-decoration-color:var(--ink3)}
+  .site .q-nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:20px;font-size:15px}
+  .q-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none}
+
+  .site .a-sec{padding:88px var(--pad) 0;border:0}
+  .site section,.site footer{scroll-margin-top:0}
+  .site .a-sec{scroll-margin-top:-48px}
+  .a-head{display:block;margin:0 0 20px;max-width:none}
+  .a-head h2{display:flex;align-items:center;gap:10px;font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+  .a-head h2 .zh{font-size:14px;letter-spacing:0;color:var(--redtext)}
+  .a-head h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .a-lede{font:inherit;letter-spacing:0;max-width:none;margin:0 0 16px;color:var(--ink2)}
+
+  /* Work: the whole row is the link. */
+  .site .a-proj,.site .a-proj:nth-of-type(even){position:relative;display:block;padding:16px 0;border:0;border-bottom:1px solid var(--line)}
+  .a-proj>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+  .a-proj h3{grid-area:1/1;margin:0;font:500 17px/1.5 'Instrument Sans',system-ui,sans-serif;letter-spacing:0}
+  .a-proj .eyebrow{grid-area:1/2;margin:0;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .a-proj h3::after,.a-start .serif::after,.a-posts .t::after{content:" ↗";color:var(--ink3)}
+  .a-proj p:not(.eyebrow){grid-column:1/-1;margin:0;font-size:15px;line-height:1.55}
+  .a-proj .red-link{position:absolute;inset:0;overflow:hidden;color:transparent}
+
+  .site .q-swallow{display:block;width:40px;margin:0 0 18px auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
+  html:has(.dock.sing) .q-swallow{transform:translate(160px,-60px) rotate(-12deg);opacity:0}
+  .a-music-grid{display:block}
+  .a-music-grid .side p{margin:0 0 20px;max-width:none}
+  .tracks button{grid-template-columns:28px minmax(0,1fr) 18px;gap:0 14px;padding:12px 2px;min-height:52px}
+  .tracks .t{font-size:16px;line-height:1.5}
+  .tracks .note{grid-column:2;grid-row:2;text-align:left;line-height:1.5}
+  .tracks .play-ico{grid-column:3;grid-row:1}
+
+  #community{display:flex;flex-direction:column}
+  #community .a-cols{display:contents}
+  #community .a-photos{order:2}
+  #community .a-cols p:first-child{order:3}
+  .a-photos,.a-pair{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;gap:12px;margin:20px 0 18px;padding:0 0 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+  .a-photos figure,.a-pair figure{scroll-snap-align:start}
+  .a-photos img,.a-pair img{aspect-ratio:4/3;border-radius:12px}
+  .a-photos figcaption,.a-pair figcaption{margin-top:8px;line-height:1.5}
+
+  .a-start{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin:0;padding:16px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+  .site .a-start .serif{grid-area:1/1;margin:0;font:500 17px/1.5 'Instrument Sans',system-ui,sans-serif;letter-spacing:0}
+  .site .a-start .eyebrow{grid-area:1/2;font-weight:400;letter-spacing:0;text-transform:none}
+  .a-start .meta{grid-column:1/-1;font-size:15px;line-height:1.55}
+  .a-posts a{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:16px 0}
+  .a-posts a:hover{padding-left:0}
+  .a-posts .t{font-size:17px;font-weight:500;line-height:1.5}
+  .a-posts .d{font-size:12px}
+  .a-posts .ar{display:none}
+
+  .a-about{display:block}
+  .a-about .side p{margin:0 0 16px}
+  .a-quote{margin:28px 0;padding-left:18px;border-left:2px solid var(--red)}
+  .a-quote .zh{font-size:24px;color:var(--ink)}
+  .a-quote p{font-size:14px;margin-top:4px}
+  .map-list{display:block;margin:0;padding:0;list-style:none}
+  .site .map-list li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border:0;border-bottom:1px solid var(--line);font-size:15px}
+  .map-list b{font-weight:400}
+  .map-list .zh{color:var(--redtext);margin-right:8px}
+  .map-list li>span{font:13px/1.9 'JetBrains Mono',monospace;color:var(--ink3);text-align:right}
+
+  .site .a-foot{margin-top:104px;padding:0;border:0;background:none}
+  .a-foot .in::before{content:"";display:block;height:1px;margin-bottom:28px;background:var(--line)}
+  .a-say{font-size:22px;line-height:1.5;letter-spacing:-.01em;color:var(--ink);margin:0 0 10px}
+  .a-links{gap:0 16px}
+  .a-links .btn{border:0;border-radius:0;padding:0;font-weight:400;text-decoration:underline;text-decoration-color:var(--ink3);text-underline-offset:4px}
+  .a-links .btn:hover{transform:none;background:none}
+  .a-foot .times{margin-top:18px;gap:0 18px;font-size:12px}
+  /* The pond: two koi that cross the column, whatever its width. The big pond's paths are sized for a computer. */
+  .a-pond{height:120px;margin-top:40px;overflow:hidden}
+  .a-pond .swim{display:none}
+  .a-pond .swim:nth-of-type(2),.a-pond .swim:nth-of-type(4){display:block;offset-path:none !important;top:24px;animation:cross 26s linear infinite !important;animation-delay:-8s !important}
+  .a-pond .swim:nth-of-type(4){top:62px;animation-duration:34s !important;animation-delay:-24s !important}
+  .a-pond .swim img{width:96px !important;transform:none}
+  .a-pond .swim:nth-of-type(4) img{width:70px !important}
+  .a-end{padding-top:12px}
+}
+@keyframes cross{from{left:-110px}to{left:100%}}
+@media (prefers-reduced-motion:reduce){
+  .q-swallow{transition:none !important}
+  .a-pond .swim{animation:none !important;left:30%}
+  .a-pond .swim:nth-of-type(4){left:62%}
+}
 </style>
 </head>
 <body>
+<!-- Loading screen: first visit only (localStorage "loader-seen"), or any time with ?loader=1. It waits in a template,
+     so returning visitors don't download the fish. -->
+<template id="loader-tpl">
 <div class="loader" id="loader" role="status" aria-label="Loading" style="overflow: hidden; min-height: 100vh; box-sizing: border-box; background: #F3EFE6; color: #1B1B1A; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px">
 <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <defs><filter id="ld-haze" filterUnits="userSpaceOnUse" x="-600" y="-400" width="2800" height="1800"><feGaussianBlur stdDeviation="34"></feGaussianBlur></filter></defs>
@@ -363,273 +542,159 @@ html.dock-on footer { padding-bottom: 132px; }
 </svg>
 </div>
 <p style="position: relative; margin: 0; font-size: 17px; font-weight: 500">Richard Shi Zhang</p>
-<div id="loader-clock" aria-hidden="true" style="position: relative; margin-top: -16px; font-size: 15px; line-height: 1.55; color: #55534E; font-variant-numeric: tabular-nums; white-space: nowrap"><span><span class="cc-code" style="color: #A32A22; letter-spacing: .06em">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh" style="font-size: .95em">洛杉矶</span> · <span class="cc-time" style="color: #1B1B1A"></span></span></div>
+<div id="loader-clock" aria-hidden="true" style="position: relative; margin-top: -16px; font-size: 15px; line-height: 1.55; color: #55534E; font-variant-numeric: tabular-nums; white-space: nowrap"><span><span class="cc-code" style="color: #A32A22; letter-spacing: .06em">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh" style="font-size: .95em">洛杉矶</span> <span class="cc-time" style="color: #1B1B1A"></span></span></div>
+<p style="position: relative; margin: 0; font-size: 13px; letter-spacing: .14em; color: #55534E"><span class="zh">稍候</span>&#160;&#160;LOADING</p>
+<a href="#top" id="loader-enter" style="position: relative; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Enter →</a>
+</div>
+</template>
 <script>
-// The hero's city clock, shown on the board too. leave() copies the hero clock's text in again and flies this up onto it.
 (function () {
+  var show = /[?&]loader=1\b/.test(location.search);
+  try { if (!localStorage.getItem("loader-seen")) show = true; } catch (e) {}
+  if (!show) return;
+  document.body.insertBefore(document.getElementById("loader-tpl").content.cloneNode(true), document.body.firstChild);
+  // The hero's city clock, shown on the board too. leave() copies the hero clock's text in again and flies this up onto it.
   var h = hourIn("America/Los_Angeles"), hh = Math.floor(h), mm = Math.round((h - hh) * 60);
   document.querySelector("#loader-clock .cc-time").textContent = ((hh + 11) % 12 + 1) + ":" + (mm < 10 ? "0" : "") + mm + " " + (hh < 12 ? "AM" : "PM");
 })();
 </script>
-<p style="position: relative; margin: 0; font-size: 13px; letter-spacing: .14em; color: #55534E"><span class="zh">稍候</span>&#160;&#160;LOADING</p>
-<a href="#top" id="loader-enter" style="position: relative; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Enter →</a>
-</div>
 
-<div class="site" id="site" style="background: var(--paper); color: var(--ink); font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<div class="site" id="site">
 <script>setSceneTime(document.getElementById("site"));</script>
-
-<header class="topbar" style="position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: 12px clamp(20px, 5.5vw, 80px)">
-<a href="#top" style="display: flex; align-items: center; gap: 12px; min-height: 44px">
-<!-- The seal's 时 uses the same outlines as the loader's, so the loader's character can land on it exactly. -->
-<span id="seal" aria-hidden="true" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--red); border-radius: 8px 11px 7px 12px"><svg viewBox="0 0 1024 1024" style="width: 28px; height: 28px; display: block"><g transform="translate(0 900) scale(1 -1)" fill="#F6F1E7"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g></svg></span>
-<span style="font-weight: 500; font-size: 17px">Richard Shi Zhang</span>
-</a>
-<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px">
-<a href="#work" data-ns="work" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Work <span class="zh" style="color: var(--redtext)">作</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">工具</span><span class="ns-lbl">QBA tools</span></span><span class="ns-paint"><img data-src="assets/img/work-course-map.jpg" alt="" style="object-position: 30% 50%"><span class="ns-seal zh">作</span></span><span class="ns-cap">A course map and a faculty map, built for QBA</span></span></span><span class="ns-rod bot"></span></span></a>
-<a href="#music" data-ns="music" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Music <span class="zh" style="color: var(--redtext)">乐</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">配乐</span><span class="ns-lbl">Film scoring</span></span><span class="ns-paint"><img data-src="assets/img/small/performing.jpg" alt="" style="object-position: 50% 25%"><span class="ns-seal zh">乐</span></span><span class="ns-cap">Scoring short films since 2023</span></span></span><span class="ns-rod bot"></span></span></a>
-<a href="#community" data-ns="community" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Community <span class="zh" style="color: var(--redtext)">聚</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">周日</span><span class="ns-lbl">Sundays in LA</span></span><span class="ns-paint"><img data-src="assets/img/small/polaroid-1.jpg" alt="" style="object-position: 50% 50%"><span class="ns-seal zh">聚</span></span><span class="ns-cap">Creative coworking for students at USC and UCLA</span></span></span><span class="ns-rod bot"></span></span></a>
-<a href="#writing" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Writing <span class="zh" style="color: var(--redtext)">文</span></a>
-<a href="#about" data-ns="about" style="min-height: 44px; display: flex; align-items: center; gap: 6px">About <span class="zh" style="color: var(--redtext)">我</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">生物</span><span class="ns-lbl">Biology</span></span><span class="ns-paint"><img data-src="assets/img/small/about-paludarium.jpg" alt="" style="object-position: 50% 50%"><span class="ns-seal zh">我</span></span><span class="ns-cap">Keeping fish got me into biology</span></span></span><span class="ns-rod bot"></span></span></a>
-<a href="#places" data-ns="places" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Places <span class="zh" style="color: var(--redtext)">地</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">吐露港</span><span class="ns-lbl">Tolo Harbour</span></span><span class="ns-paint"><img data-src="assets/img/small/band-tolo-harbour.jpg" alt="" style="object-position: 50% 50%"><span class="ns-seal zh">地</span></span><span class="ns-cap">The view from my dorm in Hong Kong</span></span></span><span class="ns-rod bot"></span></span></a>
-</nav>
+<header class="a-top">
+  <a class="a-brand" href="#top"><span id="seal" aria-hidden="true"><svg viewBox="0 0 1024 1024"><g transform="translate(0 900) scale(1 -1)" fill="#F6F1E7"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g></svg></span>Richard Shi Zhang<span class="q zh">张时</span></a>
+  <nav aria-label="Sections"><a href="#work"><i>01</i>Work</a><a href="#music"><i>02</i>Music</a><a href="#community"><i>03</i>Community</a><a href="#writing"><i>04</i>Writing</a><a href="#about"><i>05</i>About</a><a href="#places"><i>06</i>Places</a></nav>
 </header>
 
-<section id="top" class="hero">
-<svg class="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" style="stop-color: var(--wash); stop-opacity: .50"></stop>
-<stop offset="1" style="stop-color: var(--wash); stop-opacity: 0"></stop>
-</linearGradient>
-<radialGradient id="isle" cx=".5" cy=".9" r=".7">
-<stop offset="0" style="stop-color: var(--ink); stop-opacity: .95"></stop>
-<stop offset="1" style="stop-color: var(--ink); stop-opacity: .35"></stop>
-</radialGradient>
-<filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
-<filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="7"></feDisplacementMap></filter>
-<filter id="fog" filterUnits="userSpaceOnUse" x="-600" y="-400" width="2800" height="1800"><feGaussianBlur stdDeviation="28"></feGaussianBlur></filter>
-</defs>
-<ellipse class="bankA" cx="520" cy="560" rx="440" ry="46" filter="url(#fog)" style="fill: var(--mist); opacity: .9"></ellipse>
-<ellipse class="wisp" cx="900" cy="470" rx="420" ry="24" filter="url(#fog)" style="fill: var(--mist); opacity: .75; animation-duration: 36s; animation-delay: -8s"></ellipse>
-<ellipse class="wispR" cx="1100" cy="380" rx="360" ry="20" filter="url(#fog)" style="fill: var(--mist); opacity: .75; animation-duration: 48s; animation-delay: -26s"></ellipse>
-<ellipse class="bankB" cx="1240" cy="590" rx="380" ry="40" filter="url(#fog)" style="fill: var(--mist); opacity: .88"></ellipse>
-<ellipse class="wisp" cx="1000" cy="610" rx="460" ry="20" filter="url(#fog)" style="fill: var(--mist); opacity: .75; animation-duration: 42s; animation-delay: -30s"></ellipse>
-<g class="voyage">
-<g class="bob" filter="url(#brush)" style="fill: var(--ink); stroke: var(--ink)">
-<ellipse class="rip" cx="6" cy="4" rx="10" ry="2" fill="none" stroke-width="1"></ellipse>
-<ellipse class="rip" cx="6" cy="4" rx="10" ry="2" fill="none" stroke-width="1" style="animation-delay: -1.3s"></ellipse>
-<path d="M-38 -2 C -22 9, 22 9, 38 -5 C 20 1, -18 1, -38 -2 Z" stroke="none"></path>
-<path d="M-12 -3 L-11 -20" stroke-width="3.6" stroke-linecap="round"></path>
-<path d="M-20 -20 L-11 -27 L-2 -20 Z" stroke="none"></path>
-<g class="oar">
-<path d="M-17 -30 L4 3" stroke-width="1.3" fill="none" stroke-linecap="round"></path>
-<ellipse cx="3" cy="2" rx="1.8" ry="4.2" transform="rotate(-32 3 2)" stroke="none"></ellipse>
-</g>
-</g>
-</g>
-</g>
-<image class="mullet inkdark" href="assets/img/mullet-gulp-a.webp" x="597.1" y="651.2" width="44" height="18"></image>
-<image class="mullet inkdark" href="assets/img/mullet-flop.webp" x="734" y="636" width="37" height="19"></image>
-<image class="mullet inkdark" href="assets/img/mullet-gulp-b.webp" x="855.7" y="629.8" width="34" height="15"></image>
-<image class="mullet inkdark" href="assets/img/mullet-sip.webp" x="983.6" y="653.1" width="28" height="8"></image>
-<image class="mullet inkdark" href="assets/img/mullet-school.webp" x="1235.9" y="622.6" width="95" height="9"></image>
-</svg>
-
-
-<div class="herotext" style="position: relative; max-width: 620px; padding: clamp(40px, 7vw, 96px) clamp(20px, 5.5vw, 80px) 48px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; align-items: center; gap: 14px"><img src="assets/img/about-beach.jpg" alt="Richard, smiling, on an overcast beach" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 28%"><p style="margin: 0; font-size: 15px; letter-spacing: .08em; color: var(--ink2)">bay, hk &amp; la</p></div>
-<h1 style="margin: 0; font-weight: 400; font-size: clamp(44px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -.02em">Richard Shi Zhang <span class="zh" style="font-size: .5em; font-weight: 600; letter-spacing: .06em; white-space: nowrap">张时</span></h1>
-<p style="margin: 0; font-size: 19px; max-width: 30em; color: var(--ink2)">I study quantitative biology at USC, with finance and <span class="cue" data-node="music">music production</span> on the side. These days I'm in Xiaojiang Chen's structural biology lab, building <span class="cue" data-node="work">tools for my major's student club</span>, hosting <span class="cue" data-node="community">Sundays in LA</span>, and keeping <a href="https://richardshizhang.substack.com" style="text-decoration: underline; text-underline-offset: 3px">a very long journal</a>.</p>
-<p style="margin: 4px 0 0"><a class="pill" href="#work">See the work ↓</a></p>
-<button type="button" class="cityclock" id="cityclock"><span aria-hidden="true"><span class="cc-code">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh">洛杉矶</span> · <span class="cc-time"></span></span></button>
-<span class="cc-said" id="cityclock-said" aria-live="polite"></span>
-</div>
-<div class="graph" data-edges="community-music community-work music-work">
-<svg class="edges" aria-hidden="true"></svg>
-<span class="pin" data-node="community" style="--x:22%;--y:4%;--mx:17%;--my:0%;--px:26%;--py:2%;--r:-4deg" aria-hidden="true"></span>
-<a class="node" data-node="community" href="sundays.html" style="--x:22%;--y:4%;--mx:17%;--my:0%;--px:26%;--py:2%;--r:-4deg"><img src="assets/img/small/polaroid-2.jpg" alt="" decoding="async" style="object-position: 50% 45%"><span class="cap">Sundays in LA</span></a>
-<span class="pin" data-node="music" style="--x:76%;--y:0%;--mx:83%;--my:3%;--px:74%;--py:0%;--r:3.5deg" aria-hidden="true"></span>
-<a class="node" data-node="music" href="#music" style="--x:76%;--y:0%;--mx:83%;--my:3%;--px:74%;--py:0%;--r:3.5deg"><img src="assets/img/small/performing.jpg" alt="" decoding="async" style="object-position: 50% 22%"><span class="cap">Scoring short films</span></a>
-<span class="pin" data-node="work" style="--x:52%;--y:50%;--mx:50%;--my:30%;--px:50%;--py:49%;--r:2.5deg" aria-hidden="true"></span>
-<a class="node" data-node="work" href="#work" style="--x:52%;--y:50%;--mx:50%;--my:30%;--px:50%;--py:49%;--r:2.5deg"><img src="assets/img/work-faculty-map.jpg" alt="" decoding="async" style="object-position: 42% 50%"><span class="cap">Tools for QBA</span></a>
-</div>
+<section class="a-hero" id="top">
+  <div class="a-hero-row">
+    <div>
+      <img class="a-avatar" loading="lazy" src="assets/img/about-beach.jpg" alt="Richard, smiling, on an overcast beach">
+      <p class="eyebrow">Quantitative biology at USC<span class="sp">Bay, HK &amp; LA</span></p>
+      <h1>Richard<br>Shi Zhang<span class="zh">张时</span></h1>
+      <p class="a-bio">I study quantitative biology at USC, with finance and <a href="#music">music production</a> on the side. These days I'm in Xiaojiang Chen's structural biology lab, building <a href="#work">tools for my major's student club</a>, hosting <a href="#community">Sundays in LA</a>, and keeping <a href="https://richardshizhang.substack.com">a very long journal</a>.</p>
+      <nav class="q q-nav" aria-label="Sections"><a href="#work">Work</a><a href="#music">Music</a><a href="#community">Community</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#places">Places</a><a href="#hello">Say hello</a></nav>
+      <div class="a-cta"><a class="btn red" href="#work">See the work ↓</a><a class="btn ghost" href="#hello">Say hello</a><button type="button" class="clock cityclock" id="cityclock"><span aria-hidden="true"><span class="cc-code">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh">洛杉矶</span> <span class="cc-time"></span></span></button><span class="cc-said" id="cityclock-said" aria-live="polite"></span></div>
+    </div>
+    <figure class="a-portrait"><img loading="lazy" src="assets/img/about-beach.jpg" alt="Richard, smiling, on an overcast beach"></figure>
+  </div>
+  <!-- A table of contents, magazine style: every side of the site, and a track to play, before any scrolling. -->
+  <nav class="a-index" aria-label="On this page">
+    <div class="it"><a href="#work"><span class="n">01</span><span class="k">Work</span><span class="d">A course map and a faculty map for QBA, and the Sundays portal</span></a></div>
+    <div class="it"><a href="#music"><span class="n">02</span><span class="k">Music</span><span class="d">Scores for short films since 2023</span></a>
+      <button type="button" class="a-mini" data-track="0" aria-pressed="false" aria-label="Play All the Time, main theme"><span class="play-ico"></span>All the Time <span class="dur">0:42</span></button></div>
+    <div class="it"><a href="#community"><span class="n">03</span><span class="k">Community</span><span class="d">Sundays in LA, a weekly coworking session across USC and UCLA</span></a></div>
+    <div class="it"><a href="#writing"><span class="n">04</span><span class="k">Writing</span><span class="d">302,356 words in 570 days, on timestamped</span></a></div>
+  </nav>
 </section>
 
-<section id="work" style="padding: 72px clamp(20px, 5.5vw, 80px) 56px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; align-items: baseline; gap: 14px">
-<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">作</span>
-<h2 style="margin: 0; font-weight: 500; font-size: 28px">Selected work</h2>
-</div>
-<p style="margin: -12px 0 0; color: var(--ink2)">Mostly tools for groups I'm part of.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px">
-<article style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<img loading="lazy" decoding="async" src="assets/img/work-course-map.jpg" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows, with a requirements panel" style="width: 100%; height: 240px; object-fit: cover; object-position: left top; border-radius: 8px; border: 1px solid var(--line); display: block">
-<p style="margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2)">QBA</p>
-<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25">QBIO Course Map</h3>
-<p style="margin: 0; color: var(--ink2)">An interactive prerequisite map of the Quantitative Biology major. Tick what you have taken and it shows what you can take next, with AP credit, advisor waivers and when each course actually runs.</p>
-<a class="red" href="https://richardshizhang.github.io/QBA/course-dependency-graph/" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px">Open the map →</a>
-</article>
-<article style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<img loading="lazy" decoding="async" src="assets/img/work-faculty-map.jpg" alt="The QCB research map: faculty placed by research similarity, joined by co-authorship lines" style="width: 100%; height: 240px; object-fit: cover; object-position: left top; border-radius: 8px; border: 1px solid var(--line); display: block">
-<p style="margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2)">QBA</p>
-<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25">QCB Faculty Research Map</h3>
-<p style="margin: 0; color: var(--ink2)">All 48 QCB faculty placed by what their 10,435 papers are about, with lines between people who publish together. Describe your interests and a dot lands near your closest labs.</p>
-<a class="red" href="https://richardshizhang.github.io/QBA/faculty-map/" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px">Open the map →</a>
-</article>
-<article style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<img loading="lazy" decoding="async" src="assets/img/sundays-cover.jpg" alt="The Sundays carpool board: a map with a route beside a list of riders" style="width: 100%; height: 240px; object-fit: cover; object-position: left top; border-radius: 8px; border: 1px solid var(--line); display: block">
-<p style="margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2)">Sundays in LA</p>
-<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25">The Sundays portal</h3>
-<p style="margin: 0; color: var(--ink2)">A membership portal for Sundays in LA: one-click RSVP, a check-in list for hosts, a "who did you meet?" page after each Sunday, and carpools that route riders to drivers.</p>
-<a class="red" href="sundays.html" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px">More about Sundays →</a>
-</article>
-</div>
+<section class="a-sec" id="work">
+  <span class="a-glyph zh" aria-hidden="true">作</span>
+  <div class="a-head rv"><p class="eyebrow">01 — Work</p><h2><span class="ed">Selected work</span><span class="q">Work</span><span class="q zh" aria-hidden="true">作</span></h2><p>Mostly tools for groups I'm part of.</p></div>
+  <article class="a-proj rv">
+    <a class="a-proj-img" href="https://richardshizhang.github.io/QBA/course-dependency-graph/"><img loading="lazy" src="assets/img/work-course-map.jpg" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows"></a>
+    <div><p class="eyebrow">QBA</p><h3>QBIO Course Map</h3><p>An interactive prerequisite map of the Quantitative Biology major. Tick what you have taken and it shows what you can take next<span class="ed">, with AP credit, advisor waivers and when each course actually runs</span>.</p><a class="red-link" href="https://richardshizhang.github.io/QBA/course-dependency-graph/">Open the map →</a></div>
+  </article>
+  <article class="a-proj rv">
+    <a class="a-proj-img" href="https://richardshizhang.github.io/QBA/faculty-map/"><img loading="lazy" src="assets/img/work-faculty-map.jpg" alt="The QCB research map: faculty placed by research similarity"></a>
+    <div><p class="eyebrow">QBA</p><h3>QCB Faculty Research Map</h3><p>All 48 QCB faculty placed by what their 10,435 papers are about<span class="ed">, with lines between people who publish together</span>. Describe your interests and a dot lands near your closest labs.</p><a class="red-link" href="https://richardshizhang.github.io/QBA/faculty-map/">Open the map →</a></div>
+  </article>
+  <article class="a-proj rv">
+    <a class="a-proj-img" href="sundays.html"><img loading="lazy" src="assets/img/sundays-cover.jpg" alt="The Sundays carpool board: a map with a route beside a list of riders"></a>
+    <div><p class="eyebrow">Sundays in LA</p><h3>The Sundays portal</h3><p><span class="ed">A membership portal for Sundays in LA: one-click</span><span class="q">One-click</span> RSVP, a check-in list for hosts, a "who did you meet?" page after each Sunday, and carpools that route riders to drivers.</p><a class="red-link" href="sundays.html">More about Sundays →</a></div>
+  </article>
 </section>
 
-<figure class="band tall"><img loading="lazy" decoding="async" src="assets/img/band-tolo-harbour.jpg" alt="Tolo Harbour in haze, hills across still water"><figcaption><span class="zh">吐露港</span> Tolo Harbour</figcaption></figure>
-
-<section id="music" style="padding: 56px clamp(20px, 5.5vw, 80px); display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; align-items: baseline; gap: 14px">
-<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">乐</span>
-<h2 style="margin: 0; font-weight: 500; font-size: 28px">Music</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 56px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 40em">
-<p style="margin: 0; font-size: 18px">I'm a film composer and music producer. Since 2023 I've scored short films that range from action to drama.</p>
-<p style="margin: 0; color: var(--ink2)">Most of my inspiration comes from video game soundtracks like Mario Kart, Pokémon and Terraria, which is probably why I keep reaching for music that feels nostalgic and cinematic.</p>
-</div>
-<img loading="lazy" decoding="async" class="photo" src="assets/img/performing.jpg" alt="Richard performing with a microphone at a night event in Hong Kong" style="width: min(100%, 300px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; justify-self: center">
-</div>
-<div style="position: relative">
-<svg viewBox="0 0 1280 210" role="img" aria-label="Eight swallows perched on five wires, placed like notes on a staff" style="width: 100%; height: auto; display: block">
-<g fill="none" stroke-width="1.4" filter="url(#brush)" style="stroke: var(--ink); opacity: .6">
-<path d="M0 50 C 320 60, 960 60, 1280 50"></path>
-<path d="M0 80 C 320 90, 960 90, 1280 80"></path>
-<path d="M0 110 C 320 120, 960 120, 1280 110"></path>
-<path d="M0 140 C 320 150, 960 150, 1280 140"></path>
-<path d="M0 170 C 320 180, 960 180, 1280 170"></path>
-</g>
-</svg>
-
-<button type="button" class="bird" data-track="0" aria-label="Play All the Time" aria-pressed="false" style="left: 10.77%; top: 65.1%"><img loading="lazy" decoding="async" src="assets/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
-
-<button type="button" class="bird" data-track="1" aria-label="Play Where the River Flows" aria-pressed="false" style="left: 21.71%; top: 51.8%"><img loading="lazy" decoding="async" src="assets/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
-
-<button type="button" class="bird" data-track="2" aria-label="Play Weight of the World" aria-pressed="false" style="left: 32.65%; top: 38.5%"><img loading="lazy" decoding="async" src="assets/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
-
-<button type="button" class="bird" data-track="3" aria-label="Play A Center" aria-pressed="false" style="left: 42.02%; top: 52.8%"><img loading="lazy" decoding="async" src="assets/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: scaleX(-1)"></button>
-
-<button type="button" class="bird" data-track="4" aria-label="Play Fun and Games" aria-pressed="false" style="left: 54.52%; top: 24.2%"><img loading="lazy" decoding="async" src="assets/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
-
-<button type="button" class="bird" data-track="5" aria-label="Play Adventure Fantasy Game Theme" aria-pressed="false" style="left: 65.46%; top: 38.5%"><img loading="lazy" decoding="async" src="assets/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
-
-<button type="button" class="bird" data-track="6" aria-label="Play Sorcerer Smackdown" aria-pressed="false" style="left: 76.4%; top: 8.9%"><img loading="lazy" decoding="async" src="assets/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: scaleX(-1)"></button>
-
-<button type="button" class="bird" data-track="7" aria-label="Play Networking" aria-pressed="false" style="left: 85.77%; top: 22.3%"><img loading="lazy" decoding="async" src="assets/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
-
-</div>
-<div class="player" id="player"></div>
-<p style="margin: 0; color: var(--ink2)">Tap a swallow on the staff, or press play on a piece below.</p>
-<p id="now-playing" class="vh" aria-live="polite"></p>
-<h3 style="margin: 8px 0 0; font-weight: 500; font-size: 18px">Scoring projects</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 32px">
-<div><p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--redtext)">2023</p><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 10px 0; border-top: 1px solid var(--line)">Called Shot</li></ul></div>
-<div><p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--redtext)">2024</p><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 10px 0; border-top: 1px solid var(--line)">Left Behind</li><li style="padding: 10px 0; border-top: 1px solid var(--line)">We Were Strangers</li></ul></div>
-<div><p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--redtext)">2025</p><ul style="margin: 0; padding: 0; list-style: none"><li><button type="button" class="track" data-track="1" aria-label="Play Where the River Flows" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title"><span>Where the River Flows <span class="zh" lang="zh-Hant" style="color: var(--ink2)">搜查瑠公圳</span></span><span class="tk-note">Cue 5m4. Composer's assistant to Alexander Wong, Taipei</span></span><span class="tk-time">1:24</span></button></li><li style="padding: 10px 0; border-top: 1px solid var(--line)">You're Dead to Me</li><li><button type="button" class="track" data-track="0" aria-label="Play All the Time" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">All the Time<span class="tk-note">Main theme</span></span><span class="tk-time">0:42</span></button></li></ul></div>
-<div><p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--redtext)">2026</p><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 10px 0; border-top: 1px solid var(--line)">Continue?</li><li style="padding: 10px 0; border-top: 1px solid var(--line)">Our Friend Steve</li></ul></div>
-</div>
-<h3 style="margin: 8px 0 0; font-weight: 500; font-size: 18px">Other pieces</h3>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px">
-
-<button type="button" class="track" data-track="2" aria-label="Play Weight of the World" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Weight of the World<span class="tk-note">featuring Sinchana Nama</span></span><span class="tk-time">2:28</span></button>
-
-<button type="button" class="track" data-track="3" aria-label="Play A Center" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">A Center<span class="tk-note">Based on the Ha Jin poem</span></span><span class="tk-time">1:39</span></button>
-
-<button type="button" class="track" data-track="4" aria-label="Play Fun and Games" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Fun and Games<span class="tk-note">Harker Orchestra Senior Piece</span></span><span class="tk-time">4:41</span></button>
-
-<button type="button" class="track" data-track="5" aria-label="Play Adventure Fantasy Game Theme" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Adventure Fantasy Game Theme<span class="tk-note">With the forest day and night loop</span></span><span class="tk-time">2:41</span></button>
-
-<button type="button" class="track" data-track="6" aria-label="Play Sorcerer Smackdown" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Sorcerer Smackdown<span class="tk-note">Character select</span></span><span class="tk-time">1:09</span></button>
-
-<button type="button" class="track" data-track="7" aria-label="Play Networking" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Networking<span class="tk-note">A joke song</span></span><span class="tk-time">3:38</span></button>
-
-</div>
+<section class="a-sec" id="music">
+  <span class="a-glyph zh" aria-hidden="true">乐</span>
+  <div class="a-head rv"><p class="eyebrow">02 — Music</p><h2>Music<span class="q zh" aria-hidden="true">乐</span></h2></div>
+  <img class="q q-swallow ink" loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="">
+  <p class="a-lede rv">I'm a film composer and music producer. Since 2023 I've scored short films that range from action to drama.</p>
+  <article class="film rv">
+    <div class="body">
+      <p class="eyebrow">Featured score, 2025</p>
+      <p class="ttl serif">All the Time</p>
+      <p class="by">Music by Richard Shi Zhang</p>
+      <p class="sub">Written and directed by Joshua Oh</p>
+      <div class="ctrl"><button type="button" class="pbtn" data-track="0" aria-pressed="false" aria-label="Play All the Time"><span class="play-ico"></span></button><span class="prog"><i data-prog-for="0"></i></span><span class="dur">Main theme<b>0:42</b></span></div>
+    </div>
+    <img class="poster" loading="lazy" width="900" height="1333" src="assets/img/poster-all-the-time.webp" alt="Poster for All the Time: a woman and a man face each other in profile at night, lit in amber">
+  </article>
+  <div class="a-staff rv">
+    <button type="button" class="bird" data-track="0" aria-pressed="false" aria-label="Play All the Time" style="--x:8%;--y:46"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="1" aria-pressed="false" aria-label="Play Where the River Flows" style="--x:20%;--y:23"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="2" aria-pressed="false" aria-label="Play Weight of the World" style="--x:32%;--y:69"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="3" aria-pressed="false" aria-label="Play A Center" style="--x:44%;--y:0"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="4" aria-pressed="false" aria-label="Play Fun and Games" style="--x:56%;--y:46"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="5" aria-pressed="false" aria-label="Play Adventure Fantasy Game Theme" style="--x:68%;--y:92"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="6" aria-pressed="false" aria-label="Play Sorcerer Smackdown" style="--x:80%;--y:23"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="7" aria-pressed="false" aria-label="Play Networking" style="--x:92%;--y:69"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+  </div>
+  <div class="player a-player" id="player"></div>
+  <p id="now-playing" class="vh" aria-live="polite"></p>
+  <div class="a-music-grid">
+    <div class="side rv"><p>Most of my inspiration comes from video game soundtracks like Mario Kart, Pokémon and Terraria, which is probably why I keep reaching for music that feels nostalgic and cinematic.</p>
+      <ul class="a-films"><li><span>2023</span><div><p>Called Shot</p></div></li><li><span>2024</span><div><p>Left Behind</p><p>We Were Strangers</p></div></li><li><span>2025</span><div><p>All the Time</p><p>You're Dead to Me</p><p><b class="zh" lang="zh-Hant">搜查瑠公圳</b> <em>composer's assistant to Alexander Wong</em></p></div></li><li><span>2026</span><div><p>Continue?</p><p>Our Friend Steve</p></div></li></ul><img loading="lazy" src="assets/img/performing.jpg" alt="Richard performing with a microphone at a night event in Hong Kong"></div>
+    <ol class="tracks rv">
+      <li><button type="button" data-track="0" aria-pressed="false" aria-label="Play All the Time"><span class="n">01</span><span class="t">All the Time</span><span class="note">film main theme, 2025</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="1" aria-pressed="false" aria-label="Play Where the River Flows"><span class="n">02</span><span class="t">Where the River Flows</span><span class="note">搜查瑠公圳, cue 5m4</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="2" aria-pressed="false" aria-label="Play Weight of the World"><span class="n">03</span><span class="t">Weight of the World</span><span class="note">featuring Sinchana Nama</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="3" aria-pressed="false" aria-label="Play A Center"><span class="n">04</span><span class="t">A Center</span><span class="note">based on the Ha Jin poem</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="4" aria-pressed="false" aria-label="Play Fun and Games"><span class="n">05</span><span class="t">Fun and Games</span><span class="note">Harker Orchestra senior piece</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="5" aria-pressed="false" aria-label="Play Adventure Fantasy Game Theme"><span class="n">06</span><span class="t">Adventure Fantasy Game Theme</span><span class="note">with the forest day and night loop</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="6" aria-pressed="false" aria-label="Play Sorcerer Smackdown"><span class="n">07</span><span class="t">Sorcerer Smackdown</span><span class="note">character select</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="7" aria-pressed="false" aria-label="Play Networking"><span class="n">08</span><span class="t">Networking</span><span class="note">a joke song</span><span class="play-ico"></span></button></li>
+    </ol>
+  </div>
 </section>
 
-<section style="padding: 56px clamp(20px, 5.5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px 64px">
-<div id="community" style="display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; align-items: baseline; gap: 14px">
-<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">聚</span>
-<h2 style="margin: 0; font-weight: 500; font-size: 28px">Community</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 6px 4px 10px">
-<figure class="polaroid" style="transform: rotate(-3deg); margin-top: 10px"><img loading="lazy" decoding="async" src="assets/img/polaroid-1.jpg" alt="A Sundays group gathered on couches around a coffee table"><figcaption>Sundays Retreat</figcaption></figure>
-<figure class="polaroid" style="transform: rotate(2deg); margin-top: 0px"><img loading="lazy" decoding="async" src="assets/img/polaroid-2.jpg" alt="Sundays hosts in front of a screen showing the Sundays logo"><figcaption>Sundays in LA</figcaption></figure>
-<figure class="polaroid" style="transform: rotate(-1.5deg); margin-top: 14px"><img loading="lazy" decoding="async" src="assets/img/polaroid-3.jpg" alt="A long table of friends at a farewell dinner in Hong Kong"><figcaption>Bringing Strangers together in Hong Kong</figcaption></figure>
-</div>
-<p style="margin: 0; color: var(--ink2)">Bringing people together is one of my favorite things, and I love seeing the joy on people's faces when they make a real connection with someone new. When I studied abroad in Hong Kong, I hosted all the people I met for a dinner with an intentional seating arrangement, knowing their connections would last much longer than my time in the city.</p>
-<p style="margin: 0; color: var(--ink2)">I also host Sundays in LA, a weekly coworking session that bridges creatives and entrepreneurs across USC and UCLA. People bring whatever they're working on and share it with the group at the end.</p>
-<a class="red" href="sundays.html" style="min-height: 44px; display: inline-flex; align-items: center">More about Sundays →</a>
-</div>
-<div id="writing" style="display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; align-items: baseline; gap: 14px">
-<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">文</span>
-<h2 style="margin: 0; font-weight: 500; font-size: 28px">Writing</h2>
-</div>
-<p style="margin: 0; color: var(--ink2)">I write <em>timestamped</em>, mostly about semesters, study abroad and whatever I've been overthinking.</p>
-<a href="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days" style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card)">
-<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--redtext)">Start here</span>
-<span style="font-size: 20px; line-height: 1.3">I wrote 302,356 words in 570 days. This is what I learned.</span>
-<span style="color: var(--ink2); font-size: 14px">Journaling, self review, and documenting your life. March 2025</span>
-</a>
-<!-- The latest posts from the Substack feed replace these rows once the page loads (see "Writing: latest posts"); these are the fallback. -->
-<div id="posts" data-feed="https://richardshizhang.substack.com/feed" data-skip="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days" style="display: flex; flex-direction: column">
-<a href="https://richardshizhang.substack.com/p/hk-study-abroad-iii-weeks-3-6" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line)"><span>HK Study Abroad III: Weeks 3-6</span><span style="color: var(--ink2); font-size: 14px; white-space: nowrap">Nov 2026</span></a>
-<a href="https://richardshizhang.substack.com/p/hk-ii-change-of-scenery" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line)"><span>HK II: Change of Scenery</span><span style="color: var(--ink2); font-size: 14px; white-space: nowrap">Jan 2026</span></a>
-<a href="https://richardshizhang.substack.com/p/hk-i-why-i-chose-to-study-abroad" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line)"><span>HK I: Why I Chose to Study Abroad in Hong Kong</span><span style="color: var(--ink2); font-size: 14px; white-space: nowrap">Jan 2026</span></a>
-<a href="https://richardshizhang.substack.com/p/solo-traveling-east-asia" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><span>Solo Traveling East Asia</span><span style="color: var(--ink2); font-size: 14px; white-space: nowrap">Sep 2025</span></a>
-</div>
-<p style="margin: 0"><a class="red" href="https://richardshizhang.substack.com" style="min-height: 44px; display: inline-flex; align-items: center">All posts on Substack →</a></p>
-</div>
+<section class="a-sec" id="community">
+  <span class="a-glyph zh" aria-hidden="true">聚</span>
+  <div class="a-head rv"><p class="eyebrow">03 — Community</p><h2>Community<span class="q zh" aria-hidden="true">聚</span></h2></div>
+  <div class="a-photos rv">
+    <figure><img loading="lazy" src="assets/img/polaroid-1.jpg" alt="A Sundays group gathered on couches around a coffee table"><figcaption>Sundays Retreat</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/polaroid-2.jpg" alt="Sundays hosts in front of a screen showing the Sundays logo"><figcaption>Sundays in LA</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/polaroid-3.jpg" alt="A long table of friends at a farewell dinner in Hong Kong"><figcaption>Bringing strangers together in Hong Kong</figcaption></figure>
+  </div>
+  <div class="a-cols rv">
+    <p>Bringing people together is one of my favorite things, and I love seeing the joy on people's faces when they make a real connection with someone new. When I studied abroad in Hong Kong, I hosted all the people I met for a dinner with an intentional seating arrangement, knowing their connections would last much longer than my time in the city.</p>
+    <p>I<span class="ed"> also</span> host Sundays in LA, a weekly coworking session that bridges creatives and entrepreneurs across USC and UCLA. People bring whatever they're working on and share it with the group at the end.<br><br><a class="red-link" href="sundays.html">More about Sundays →</a></p>
+  </div>
 </section>
 
-<figure class="band tall"><img loading="lazy" decoding="async" src="assets/img/band-pavilion.jpg" alt="The Pavilion of Harmony at CUHK, its water edge meeting the harbour and hills"><figcaption><span class="zh">天人合一亭</span> Pavilion of Harmony, CUHK</figcaption></figure>
-
-<section id="about" class="about-grid" style="padding: 56px clamp(20px, 5.5vw, 80px) 88px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; align-items: start">
-<img loading="lazy" decoding="async" src="assets/img/about-beach.jpg" alt="Richard on an overcast beach, smiling at the camera" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; border-radius: 14px; display: block">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; align-items: baseline; gap: 14px">
-<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">我</span>
-<h2 style="margin: 0; font-weight: 500; font-size: 28px">About</h2>
-</div>
-<p style="margin: 0; font-size: 18px">I grew up in Cupertino keeping fish, which is how I got into biology.</p>
-<p style="margin: 0; color: var(--ink2)">My dorm in Hong Kong looked out over Tolo Harbour. My family is from Beijing and Changchun.</p>
-<blockquote style="margin: 8px 0; display: flex; flex-direction: column; gap: 6px">
-<p class="zh" lang="zh" style="margin: 0; font-size: 21px; line-height: 1.6">天<span style="color: var(--redtext)">时</span>，地利，人<span style="color: var(--redtext)">和</span></p>
-<p style="margin: 0; color: var(--ink2); font-size: 15px">"The right time, the right place, and people in accord." 《孟子》</p>
-</blockquote>
-<p style="margin: 0; color: var(--ink2)">The fish at the bottom are for the paludarium on my desk and the pond at CUHK.</p>
-</div>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img loading="lazy" decoding="async" class="photo" src="assets/img/about-sendoff.jpg" alt="Richard and three friends smiling at the airport, one holding instant photos" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block"><figcaption style="font-size: 13px; color: var(--ink2)">The send-off when I left Hong Kong.</figcaption></figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img loading="lazy" decoding="async" class="photo" src="assets/img/about-paludarium.jpg" alt="Richard's paludarium: plants on rocks above the water, with fog rolling across the surface" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block"><figcaption style="font-size: 13px; color: var(--ink2)">My paludarium, with the fogger on.</figcaption></figure>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; color: var(--ink2)">I spent spring 2026 on exchange at CUHK, living in S.H. Ho College, a residential college where everyone eats dinner together three nights a week.</p>
-<a class="red" href="https://richardshizhang.substack.com" style="min-height: 44px; display: inline-flex; align-items: center">Read the Hong Kong series on timestamped →</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><a class="red" href="#about" style="min-height: 44px; display: inline-flex; align-items: center">Longer bio →</a><a class="red" href="#about" style="min-height: 44px; display: inline-flex; align-items: center">Résumé →</a></p>
-</div>
+<section class="a-sec" id="writing">
+  <span class="a-glyph zh" aria-hidden="true">文</span>
+  <div class="a-head rv"><p class="eyebrow">04 — Writing</p><h2>Writing<span class="q zh" aria-hidden="true">文</span></h2><p>I write <em>timestamped</em>, mostly about semesters, study abroad and whatever I've been overthinking.</p></div>
+  <a class="a-start rv" href="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days"><span class="eyebrow" style="color:var(--redtext)">Start here</span><span class="serif">I wrote 302,356 words in 570 days. This is what I learned.</span><span class="meta">Journaling, self review, and documenting your life. March 2025</span></a>
+  <!-- The latest posts from the Substack feed replace these rows once the page loads (see "Writing: latest posts"); these are the fallback. -->
+  <ul class="a-posts rv" id="posts" data-feed="https://richardshizhang.substack.com/feed" data-skip="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days">
+    <li><a href="https://richardshizhang.substack.com/p/hk-study-abroad-iii-weeks-3-6"><span class="t">HK Study Abroad III: Weeks 3-6</span><span class="d">Nov 2026</span><span class="ar" aria-hidden="true">→</span></a></li>
+    <li><a href="https://richardshizhang.substack.com/p/hk-ii-change-of-scenery"><span class="t">HK II: Change of Scenery</span><span class="d">Jan 2026</span><span class="ar" aria-hidden="true">→</span></a></li>
+    <li><a href="https://richardshizhang.substack.com/p/hk-i-why-i-chose-to-study-abroad"><span class="t">HK I: Why I Chose to Study Abroad in Hong Kong</span><span class="d">Jan 2026</span><span class="ar" aria-hidden="true">→</span></a></li>
+    <li><a href="https://richardshizhang.substack.com/p/solo-traveling-east-asia"><span class="t">Solo Traveling East Asia</span><span class="d">Sep 2025</span><span class="ar" aria-hidden="true">→</span></a></li>
+  </ul>
+  <p style="margin-top:24px"><a class="red-link" href="https://richardshizhang.substack.com">All posts on Substack →</a></p>
 </section>
 
+<section class="a-sec" id="about">
+  <span class="a-glyph zh" aria-hidden="true">我</span>
+  <div class="a-head rv"><p class="eyebrow">05 — About</p><h2>About<span class="q zh" aria-hidden="true">我</span></h2></div>
+  <div class="a-about">
+    <div class="rv"><p class="a-lede">I grew up in Cupertino keeping fish, which is how I got into biology.</p>
+      <blockquote class="a-quote"><p class="zh" lang="zh">天时，地利，人和</p><p>"The right time, the right place, and people in accord." 《孟子》</p></blockquote></div>
+    <div class="side rv"><p>My dorm in Hong Kong looked out over Tolo Harbour. My family is from Beijing and Changchun.</p><p>I spent spring 2026 on exchange at CUHK, living in S.H. Ho College, a residential college where everyone eats dinner together three nights a week.</p><p><a class="red-link" href="https://richardshizhang.substack.com">Read the Hong Kong series on timestamped →</a></p><p>The fish at the bottom are for the paludarium on my desk and the pond at CUHK.</p></div>
+  </div>
+  <div class="a-pair rv">
+    <figure><img loading="lazy" decoding="async" src="assets/img/about-sendoff.jpg" alt="Richard and three friends smiling at the airport, one holding instant photos"><figcaption>The send-off when I left Hong Kong.</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="assets/img/about-paludarium.jpg" alt="Richard's paludarium: plants on rocks above the water, with fog rolling across the surface"><figcaption>My paludarium, with the fogger on.</figcaption></figure>
+  </div>
+</section>
 
-<figure class="band"><img loading="lazy" decoding="async" src="assets/img/band-lam-tsuen.jpg" alt="A river walk lined with trees, a bridge in the distance"><figcaption><span class="zh">林村河</span> Lam Tsuen River</figcaption></figure>
-
-<section id="places" style="position: relative; padding: 24px clamp(20px, 5.5vw, 80px) 72px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; align-items: baseline; gap: 14px">
-<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">地</span>
-<h2 style="margin: 0; font-weight: 500; font-size: 28px">Places</h2>
-</div>
-<svg class="map-wide" viewBox="0 0 1600 420" role="img" aria-label="Map of the Pacific. Routes run to Los Angeles from Changchun, Beijing, Taipei, Hong Kong, Cupertino, Boston and New York. Red lines run into Beijing from Henan and Sichuan. Harbin is marked, and Seoul, Kyoto and Tokyo are marked as places traveled." style="width: 100%; height: auto; display: block">
+<section class="a-sec" id="places">
+  <span class="a-glyph zh" aria-hidden="true">地</span>
+  <div class="a-head rv"><p class="eyebrow">06 — Places</p><h2>Places<span class="q zh" aria-hidden="true">地</span></h2></div>
+  <div class="a-map">
+<svg class="map-wide" viewBox="0 0 1600 420" role="img" aria-label="Map of the Pacific. Routes run to Los Angeles from Changchun, Beijing, Taipei, Hong Kong, Cupertino, Boston and New York. Red lines run into Beijing from Henan and Sichuan. Harbin is marked, and Seoul, Kyoto and Tokyo are marked as places traveled.">
 <defs><linearGradient id="mapfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".05" stop-color="#fff" stop-opacity="1"></stop><stop offset=".95" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
 <mask id="mapmask"><rect width="1600" height="420" fill="url(#mapfade)"></rect></mask></defs>
 <g id="mapall">
@@ -689,23 +754,21 @@ html.dock-on footer { padding-bottom: 132px; }
 <text x="1519.1" y="217.4" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">film scoring program</text>
 </g>
 </svg>
-<svg class="map-asia" viewBox="0 95 372 285" role="img" aria-label="Map of East Asia: Harbin, Changchun, Beijing, Henan, Sichuan, Seoul, Kyoto, Tokyo, Taipei and Hong Kong" style="width: 100%; height: auto"><use href="#mapall"></use></svg>
-<ul class="map-list" style="margin: 0; padding: 0; list-style: none; flex-direction: column">
-<li style="padding: 10px 0; border-top: 1px solid var(--line)">Cupertino <span style="color: var(--ink2)">grew up</span></li>
-<li style="padding: 10px 0; border-top: 1px solid var(--line)">Los Angeles <span style="color: var(--ink2)">here now</span></li>
-<li style="padding: 10px 0; border-top: 1px solid var(--line)">Boston <span style="color: var(--ink2)">neuroscience program</span></li>
-<li style="padding: 10px 0; border-top: 1px solid var(--line)">New York <span style="color: var(--ink2)">film scoring program</span></li>
-</ul>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; color: var(--ink2)">
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="28" height="8" aria-hidden="true"><path d="M1 4 H27" stroke-width="1.6" stroke-dasharray="3 5" style="stroke: var(--ink)"></path></svg>Routes to LA</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="28" height="8" aria-hidden="true"><path d="M1 4 H27" stroke-width="1.8" stroke-dasharray="3 5" style="stroke: var(--red)"></path></svg>My mom's family, from Henan and Sichuan to Beijing</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle></svg>Places I've traveled</span>
-</div>
+<svg class="map-asia" viewBox="0 95 372 285" role="img" aria-label="Map of East Asia: Harbin, Changchun, Beijing, Henan, Sichuan, Seoul, Kyoto, Tokyo, Taipei and Hong Kong"><use href="#mapall"></use></svg>
+  </div>
+  <ul class="map-list"><li><b><span class="q zh">洛杉矶</span>Los Angeles</b> <span>here now</span></li><li><b><span class="q zh">库比蒂诺</span>Cupertino</b> <span>grew up</span></li><li class="q"><b><span class="q zh">香港</span>Hong Kong</b> <span>studied abroad</span></li><li class="q"><b><span class="q zh">北京</span>Beijing</b> <span>family</span></li><li class="q"><b><span class="q zh">长春</span>Changchun</b> <span>family</span></li><li class="q"><b><span class="q zh">哈尔滨</span>Harbin</b> <span>parents' college</span></li><li class="q"><b><span class="q zh">台北</span>Taipei</b> <span>film scoring</span></li><li><b><span class="q zh">纽约</span>New York</b> <span>film scoring program</span></li><li><b><span class="q zh">波士顿</span>Boston</b> <span>neuroscience program</span></li></ul>
+  <div class="a-key"><span><svg width="28" height="8" aria-hidden="true"><path d="M1 4 H27" stroke-width="1.6" stroke-dasharray="3 5" style="stroke: var(--ink)"></path></svg>Routes to LA</span><span><svg width="28" height="8" aria-hidden="true"><path d="M1 4 H27" stroke-width="1.8" stroke-dasharray="3 5" style="stroke: var(--red)"></path></svg>My mom's family, from Henan and Sichuan to Beijing</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle></svg>Places I've traveled</span></div>
 </section>
 
-<footer style="position: relative; overflow: hidden; background: var(--pond); border-top: 1px solid var(--line)">
-<p style="position: absolute; left: clamp(20px, 5.5vw, 80px); top: 14px; margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--ink2); z-index: 1">After the pond at CUHK</p>
-<div aria-hidden="true" style="position: relative; height: 300px">
+<footer class="a-foot" id="hello">
+  <div class="in">
+    <p class="eyebrow">07 — <span class="zh">你好</span></p>
+    <a class="a-hello" href="https://www.linkedin.com/in/richardshizhang/" rel="me">Say hello <span>→</span></a>
+    <p class="a-say"><span class="q">Say hello.</span><span class="ed">Message me on LinkedIn or Instagram.</span> I'm always up for a coffee chat.</p>
+    <div class="a-links"><button type="button" class="btn ghost" id="email" data-u="gnahzihsdrahcir" data-d="moc.liamg">Email <small>tap to show</small></button><a class="btn ghost" rel="me" href="https://www.linkedin.com/in/richardshizhang/">LinkedIn</a><a class="btn ghost" rel="me" href="https://www.instagram.com/richardshizhang/">Instagram</a><a class="btn ghost" rel="me" href="https://github.com/richardshizhang">GitHub</a><a class="btn ghost" href="https://richardshizhang.substack.com">Substack</a></div>
+    <p class="times"><span>Los Angeles <b data-tz="America/Los_Angeles"></b></span><span>Hong Kong <b data-tz="Asia/Hong_Kong"></b></span><span>Beijing <b data-tz="Asia/Shanghai"></b></span></p>
+  </div>
+  <div class="a-pond" aria-hidden="true">
 <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <g fill="none" stroke-width="1" style="stroke: var(--ink); opacity: .14">
 <circle cx="300" cy="120" r="26"></circle><circle cx="300" cy="120" r="52"></circle><circle cx="300" cy="120" r="84"></circle>
@@ -719,44 +782,8 @@ html.dock-on footer { padding-bottom: 132px; }
 <div class="swim" style="offset-path: path('M -260 230 C 300 270, 700 180, 1000 230 S 1600 280, 2600 200'); animation-duration: 70s; animation-delay: -58s"><img loading="lazy" decoding="async" src="assets/img/koi-4.webp" alt="" style="width: 180px"></div>
 <div class="swim" style="offset-path: path('M 2600 60 C 2000 30, 1500 120, 1100 80 S 500 30, -300 90'); animation-duration: 92s; animation-delay: -20s"><img loading="lazy" decoding="async" class="back" src="assets/img/koi-5.webp" alt="" style="width: 196px"></div>
 <div class="swim rise" style="offset-path: path('M 1500 40 C 1300 90, 1100 160, 900 120 S 640 60, 520 110'); animation-duration: 36s; animation-delay: -22s"><img loading="lazy" decoding="async" class="back" src="assets/img/koi-6.webp" alt="" style="width: 150px"></div>
-</div>
-
-<div class="foot-grid" style="position: relative; padding: 8px clamp(20px, 5.5vw, 80px) 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.5fr); gap: 40px 56px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2)">Here</p>
-<p data-tz="America/Los_Angeles" style="margin: 0; font-size: 44px; font-weight: 400; line-height: 1.1; font-variant-numeric: tabular-nums">&nbsp;</p>
-<p style="margin: 0; color: var(--ink2)">Bay Area and Los Angeles</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2)">There</p>
-<p data-tz="Asia/Shanghai" style="margin: 0; font-size: 44px; font-weight: 400; line-height: 1.1; font-variant-numeric: tabular-nums">&nbsp;</p>
-<div style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
-
-<p style="margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap"><span class="zh" style="font-weight: 600">香港</span><span>Hong Kong</span><span data-sun="22.32,114.17" style="color: var(--ink2); font-variant-numeric: tabular-nums"></span></p>
-
-<p style="margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap"><span class="zh" style="font-weight: 600">北京</span><span>Beijing</span><span data-sun="39.9,116.41" style="color: var(--ink2); font-variant-numeric: tabular-nums"></span></p>
-
-<p style="margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap"><span class="zh" style="font-weight: 600">长春</span><span>Changchun</span><span data-sun="43.82,125.32" style="color: var(--ink2); font-variant-numeric: tabular-nums"></span></p>
-
-</div>
-</div>
-<div style="position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px 22px; box-shadow: 0 6px 18px rgba(0,0,0,.05)">
-<div style="display: flex; flex-direction: column; gap: 8px; padding-right: 4px">
-<p style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2)">Say hello</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.5">Message me on LinkedIn or Instagram. I'm always up for a coffee chat.</p>
-<p style="margin: auto 0 0; font-size: 13px; color: var(--ink2)">Richard</p>
-</div>
-<div style="display: flex; flex-direction: column; border-left: 1px solid var(--line); padding-left: 18px">
-<span class="zh" aria-hidden="true" style="align-self: flex-end; width: 38px; height: 46px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--red); color: var(--redtext); font-weight: 900; font-size: 22px; margin-bottom: 6px">时</span>
-<button type="button" id="email" data-u="gnahzihsdrahcir" data-d="moc.liamg" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); margin: 0; padding: 0; border-top: 0; border-left: 0; border-right: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer">Email <span style="margin-left: 8px; font-size: 13px; color: var(--ink2)">tap to show</span></button>
-<a href="https://richardshizhang.substack.com/" rel="me" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line)">Substack</a>
-<a href="https://www.instagram.com/richardshizhang/" rel="me" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line)">Instagram</a>
-<a href="https://github.com/richardshizhang" rel="me" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line)">GitHub</a>
-<a href="https://www.linkedin.com/in/richardshizhang/" rel="me" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line)">LinkedIn</a>
-</div>
-</div>
-</div>
-<p style="position: relative; margin: 0; padding: 16px clamp(20px, 5.5vw, 80px) 28px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink2)">Updated fall 2026, week 12</p>
+  </div>
+  <p class="a-end"><span>After the pond at CUHK</span><span>Updated fall 2026</span></p>
 </footer>
 <div class="player dock" id="dock" role="region" aria-label="Music player"></div>
 <div class="sky" aria-hidden="true">
@@ -766,6 +793,8 @@ html.dock-on footer { padding-bottom: 132px; }
 <img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 66px; offset-path: path('M 2600 940 C 1600 1040, 1100 1240, 700 1190 S 200 1040, -240 1140'); animation-duration: 58s; animation-delay: -26.4s">
 <img class="fly inkdark" src="assets/img/swallow-flying.webp" alt="" style="width: 92px; offset-path: path('M -160 2100 C 400 2000, 800 1700, 1200 1650 S 1900 1500, 2600 1400'); animation-duration: 71s; animation-delay: -52s">
 <img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 100px; offset-path: path('M 2600 2300 C 1800 2500, 1200 2800, 700 2700 S 100 2500, -240 2600'); animation-duration: 84s; animation-delay: -70s">
+<img class="fly inkdark" src="assets/img/swallow-flying.webp" alt="" style="width: 88px; offset-path: path('M -160 5400 C 400 5250, 900 5000, 1300 4950 S 1900 4800, 2600 4650'); animation-duration: 64s; animation-delay: -30s">
+<img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 96px; offset-path: path('M 2600 8100 C 1800 8300, 1200 8600, 700 8500 S 100 8300, -240 8400'); animation-duration: 76s; animation-delay: -12s">
 </div>
 </div>
 
@@ -798,6 +827,7 @@ var TRACKS = [
   var site = document.getElementById("site");
   var nowPlaying = document.getElementById("now-playing");
   var buttons = document.querySelectorAll("[data-track]");
+  var bars = document.querySelectorAll("[data-prog-for]");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var audio = null;
   var current = 0;      // the piece the players show; the first one is cued before anything plays
@@ -1159,12 +1189,16 @@ var TRACKS = [
       } else p.tip.hidden = true;
       if (p.shown) draw(p, pos, now);
     });
+    // The thin bar on the featured score.
+    bars.forEach(function (b) {
+      b.style.width = (Number(b.dataset.progFor) === current && pos.dur ? pos.at / pos.dur * 100 : 0) + "%";
+    });
     loop();
   }
 
   function loop() {
     if (raf) return;
-    var busy = players.some(function (p) { return p.shown && (p.reveal || p.drag != null || isPlaying()); });
+    var busy = players.some(function (p) { return p.shown && (p.reveal || p.drag != null || isPlaying()); }) || (bars.length > 0 && isPlaying());
     if (busy) raf = requestAnimationFrame(function () { raf = 0; paint(); });
   }
 
@@ -1316,50 +1350,13 @@ var TRACKS = [
   tick();
 })();
 
-// ---------- Footer clocks, and sunrise/sunset in China (approximate, to the minute) ----------
+// ---------- Footer clocks ----------
 (function () {
-  var site = document.getElementById("site");
-
-  function clock(tz) {
-    try {
-      return new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date());
-    } catch (e) {
-      return "";
-    }
-  }
-
-  // Solar declination + equation of time, reported in China Standard Time (UTC+8).
-  function sun(lat, lon) {
-    var now = new Date(Date.now() + 8 * 3600000);
-    var start = Date.UTC(now.getUTCFullYear(), 0, 0);
-    var n = Math.floor((now.getTime() - start) / 86400000);
-    var rad = Math.PI / 180;
-    var decl = -23.44 * Math.cos((2 * Math.PI / 365) * (n + 10));
-    var b = (2 * Math.PI * (n - 81)) / 364;
-    var eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
-    var cosH = (Math.cos(90.833 * rad) - Math.sin(lat * rad) * Math.sin(decl * rad)) / (Math.cos(lat * rad) * Math.cos(decl * rad));
-    var h = Math.acos(Math.max(-1, Math.min(1, cosH))) / rad;
-    var noon = 720 - 4 * lon - eot + 480;
-    function fmt(m) {
-      m = Math.round(m);
-      var hh = Math.floor(m / 60), mm = m % 60;
-      return hh + ":" + (mm < 10 ? "0" : "") + mm;
-    }
-    return { rise: fmt(noon - 4 * h), set: fmt(noon + 4 * h) };
-  }
-
   function tick() {
     document.querySelectorAll("[data-tz]").forEach(function (el) {
-      el.textContent = clock(el.dataset.tz) || " ";
+      el.textContent = new Intl.DateTimeFormat("en-US", { timeZone: el.dataset.tz, hour: "numeric", minute: "2-digit" }).format(new Date());
     });
-    document.querySelectorAll("[data-sun]").forEach(function (el) {
-      var ll = el.dataset.sun.split(",");
-      var s = sun(Number(ll[0]), Number(ll[1]));
-      el.textContent = "sunrise " + s.rise + ", sunset " + s.set;
-    });
-    setSceneTime(site);
   }
-
   tick();
   setInterval(tick, 30000);
 })();
@@ -1389,6 +1386,7 @@ var TRACKS = [
   function close(fast) {
     if (closed) return;
     closed = true;
+    try { localStorage.setItem("loader-seen", "1"); } catch (e) {}
     site.inert = false;
     loader.setAttribute("aria-hidden", "true");
     if (!loader.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -1417,8 +1415,8 @@ var TRACKS = [
     var board = loader.querySelector(":scope > div");
     var water = fish.parentNode.querySelector("svg");
     var clock = document.getElementById("loader-clock"), heroClock = document.getElementById("cityclock");
-    var nav = [].slice.call(document.querySelectorAll(".topbar > *"));
-    var hero = [].slice.call(document.querySelectorAll(".herotext > :not(.cc-said):not(.cityclock), .graph"));
+    var nav = [].slice.call(document.querySelectorAll(".a-top > *"));
+    var hero = [].slice.call(document.querySelectorAll(".a-hero-row > div > :not(.a-cta), .a-cta > .btn, .a-portrait, .a-index"));
     var cs = getComputedStyle(site);
     function css(n, d) { return cs.getPropertyValue(n).trim() || d; }
     var PAPER = cs.backgroundColor, MIST = css("--mist", "#FFFFFF"), WASH = css("--wash", "#3A3B3A"), INK = css("--ink", "#1B1B1A");
@@ -1574,127 +1572,6 @@ var TRACKS = [
 })();
 </script>
 <script>
-/* Hero graph: the threads are drawn between the pins; a polaroid straightens while it, or its phrase in the bio, is hovered, focused or tapped. ?node=music opens one. */
-(function () {
-  var graph = document.querySelector(".graph");
-  if (!graph) return;
-  var svg = graph.querySelector(".edges"), nodes = {}, pins = {}, cues = {}, cur = null, tOff = 0, touch = false;
-  function collect(sel, root, into) { [].forEach.call(root.querySelectorAll(sel), function (el) { into[el.dataset.node] = el; }); }
-  collect(".node", graph, nodes); collect(".pin", graph, pins); collect(".cue[data-node]", document, cues);
-  var edges = graph.dataset.edges.split(/\s+/).map(function (s) { return s.split("-"); })
-    .filter(function (e) { return pins[e[0]] && pins[e[1]]; })
-    .map(function (e) {
-      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      p.setAttribute("class", "edge"); svg.appendChild(p);
-      return { a: e[0], b: e[1], el: p };
-    });
-  function draw() {
-    svg.setAttribute("viewBox", "0 0 " + graph.clientWidth + " " + graph.clientHeight);
-    edges.forEach(function (e) {
-      var a = pins[e.a], b = pins[e.b], x1 = a.offsetLeft, y1 = a.offsetTop, x2 = b.offsetLeft, y2 = b.offsetTop;
-      var sag = Math.hypot(x2 - x1, y2 - y1) * .14; // threads sag a little, like string between pins
-      e.el.setAttribute("d", "M" + x1 + " " + y1 + " Q" + (x1 + x2) / 2 + " " + ((y1 + y2) / 2 + sag) + " " + x2 + " " + y2);
-    });
-  }
-  function show(k) {
-    clearTimeout(tOff);
-    if (k === cur) return;
-    cur = k;
-    Object.keys(nodes).forEach(function (n) {
-      var on = n === k;
-      nodes[n].classList.toggle("on", on); pins[n].classList.toggle("on", on);
-      if (cues[n]) cues[n].classList.toggle("on", on);
-    });
-    edges.forEach(function (e) { e.el.classList.toggle("hot", e.a === k || e.b === k); });
-  }
-  function off() { clearTimeout(tOff); tOff = setTimeout(function () { show(null); }, 140); }
-  function hover(el, k) {
-    el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(k); });
-    el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") off(); });
-  }
-  Object.keys(nodes).forEach(function (k) {
-    hover(nodes[k], k);
-    nodes[k].addEventListener("focus", function () { show(k); });
-    nodes[k].addEventListener("blur", off);
-  });
-  Object.keys(cues).forEach(function (k) {
-    var c = cues[k];
-    hover(c, k);
-    c.addEventListener("pointerdown", function (e) { touch = e.pointerType !== "mouse"; });
-    c.addEventListener("click", function (e) { e.stopPropagation(); if (touch) show(cur === k ? null : k); });
-  });
-  document.addEventListener("click", function (e) { if (cur && !e.target.closest(".graph .node")) show(null); });
-  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(graph); else addEventListener("resize", draw);
-  draw();
-  var q = new URLSearchParams(location.search).get("node");
-  if (q && nodes[q]) show(q);
-})();
-
-/* Nav scrolls: a mouse resting on a section link (or the keyboard reaching it) unrolls its scroll, hung 8px under the top bar.
-   The photos load after the page, and only where a mouse can hover. ?ns=music opens one. */
-(function () {
-  var bar = document.querySelector(".topbar");
-  if (!bar) return;
-  var links = {}, cur = null, tOpen = 0, tClose = 0, filled = false;
-  [].forEach.call(bar.querySelectorAll("nav a[data-ns]"), function (a) { links[a.dataset.ns] = a; });
-  function fill() {
-    if (filled) return;
-    filled = true;
-    [].forEach.call(bar.querySelectorAll(".ns img[data-src]"), function (i) { i.src = i.dataset.src; });
-  }
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    if (document.readyState === "complete") setTimeout(fill, 600);
-    else addEventListener("load", function () { setTimeout(fill, 600); });
-  }
-  function place(a) {
-    var s = a.querySelector(".ns"), w = s.offsetWidth, r = a.getBoundingClientRect();
-    var barBottom = bar.getBoundingClientRect().bottom, vw = document.documentElement.clientWidth;
-    var left = r.width / 2 - w / 2, pageLeft = r.left + left;
-    if (pageLeft < 22) left += 22 - pageLeft;
-    if (pageLeft + w > vw - 22) left -= pageLeft + w - (vw - 22);
-    s.style.setProperty("--dx", Math.round(left) + "px");
-    s.style.setProperty("--dy", Math.round(barBottom - r.bottom + 8 - 20) + "px");
-    // The cord runs from the link down to both ends of the top rod.
-    var ax = Math.max(10, Math.min(w - 10, r.width / 2 - left)), cord = s.querySelector(".ns-cord"), nail = cord.querySelector("circle");
-    cord.setAttribute("viewBox", "0 0 " + w + " 20");
-    cord.querySelector("path").setAttribute("d", "M" + w * .2 + " 20 L" + ax + " 2.5 L" + w * .8 + " 20");
-    nail.setAttribute("cx", ax); nail.setAttribute("cy", 2.5);
-  }
-  function show(k) {
-    clearTimeout(tOpen); clearTimeout(tClose);
-    if (k === cur) return;
-    if (k) fill();
-    Object.keys(links).forEach(function (n) {
-      var on = n === k, a = links[n];
-      if (on) place(a);
-      a.querySelector(".ns").classList.toggle("on", on);
-      a.classList.toggle("ns-open", on);
-    });
-    cur = k;
-  }
-  // A short pause before the first one opens, so sweeping across the nav doesn't flash every scroll.
-  function soon(k) { clearTimeout(tClose); clearTimeout(tOpen); if (cur) show(k); else tOpen = setTimeout(function () { show(k); }, 110); }
-  function later() { clearTimeout(tOpen); clearTimeout(tClose); tClose = setTimeout(function () { show(null); }, 160); }
-  Object.keys(links).forEach(function (k) {
-    var a = links[k];
-    a.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") soon(k); });
-    a.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") later(); });
-    a.addEventListener("focus", function () { if (a.matches(":focus-visible")) show(k); });
-    a.addEventListener("blur", later);
-  });
-  document.addEventListener("click", function (e) { if (cur && !e.target.closest(".ns")) show(null); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(null); });
-  // Closed scrolls are placed too, so the last ones never reach past the right edge of the page.
-  function placeAll() { Object.keys(links).forEach(function (n) { place(links[n]); }); }
-  placeAll();
-  addEventListener("load", placeAll);
-  if (document.fonts) document.fonts.ready.then(placeAll);
-  addEventListener("resize", placeAll);
-  var q = new URLSearchParams(location.search).get("ns");
-  if (q && links[q]) show(q);
-})();
-</script>
-<script>
 /* Writing: latest posts. Reads the Substack feed (through rss2json, since Substack's feed doesn't allow other sites to read it) and swaps in the newest four posts, skipping the "Start here" one. If the fetch fails or is slow, the rows written in the HTML stay. */
 (function () {
   var box = document.getElementById("posts");
@@ -1711,15 +1588,14 @@ var TRACKS = [
         return it.link && it.link.indexOf(home) === 0 && it.link.indexOf(box.dataset.skip) !== 0;
       }).slice(0, SHOW);
       if (!items.length) return;
-      var tpl = box.querySelector("a"), out = document.createDocumentFragment();
-      items.forEach(function (it, i) {
-        var a = tpl.cloneNode(true), spans = a.querySelectorAll("span");
+      var tpl = box.querySelector("li"), out = document.createDocumentFragment();
+      items.forEach(function (it) {
+        var li = tpl.cloneNode(true), a = li.querySelector("a"), spans = a.querySelectorAll("span");
         var m = /^(\d{4})-(\d{2})/.exec(it.pubDate || "");
         a.href = it.link;
         spans[0].textContent = it.title;
         spans[1].textContent = m ? months[+m[2] - 1] + " " + m[1] : "";
-        a.style.borderBottom = i === items.length - 1 ? "1px solid var(--line)" : "";
-        out.appendChild(a);
+        out.appendChild(li);
       });
       box.textContent = "";
       box.appendChild(out);
@@ -1738,8 +1614,7 @@ var TRACKS = [
     var a = document.createElement("a");
     a.href = "mailto:" + addr;
     a.textContent = addr;
-    a.className = "red";
-    a.style.cssText = "display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere";
+    a.className = "btn ghost";
     b.replaceWith(a);
     a.focus();
   });
