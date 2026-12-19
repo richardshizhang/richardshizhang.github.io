@@ -199,8 +199,11 @@ html.loading { overflow: hidden; }
 .a-proj:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .a-proj:nth-of-type(even) .a-proj-img{order:2}
 .a-proj-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.a-proj-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.a-proj:hover .a-proj-img img{transform:scale(1.03)}
+.a-proj-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .2s ease-out}
+/* on the image, not the row: rows touch, so leaving one would shrink it while the next one grew */
+.a-proj-img:hover img{transform:scale(1.03);transition:transform .6s .12s cubic-bezier(.2,.7,.2,1)}
+/* the QBA maps have a dark screenshot for night; being lazy, the hidden one never downloads */
+.site:not(.night) .by-night,.site.night .by-day{display:none}
 .a-proj h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1;margin:12px 0 14px;letter-spacing:-.01em}
 .a-proj p{margin:0 0 18px;color:var(--ink2)}
 .a-lede{font-family:'Instrument Serif',serif;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;margin:0;max-width:24ch}
@@ -594,11 +597,11 @@ html.dock-on footer { padding-bottom: 132px; }
   <span class="a-glyph zh" aria-hidden="true">作</span>
   <div class="a-head rv"><p class="eyebrow">01 — Work</p><h2><span class="ed">Selected work</span><span class="q">Work</span><span class="q zh" aria-hidden="true">作</span></h2><p>Mostly tools for groups I'm part of.</p></div>
   <article class="a-proj rv">
-    <a class="a-proj-img" href="https://qbausc.org/course-dependency-graph/"><img loading="lazy" src="assets/img/work-course-map.webp" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows"></a>
+    <a class="a-proj-img" href="https://qbausc.org/course-dependency-graph/"><img class="by-day" loading="lazy" src="assets/img/work-course-map.webp" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows"><img class="by-night" loading="lazy" src="assets/img/work-course-map-night.webp" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows"></a>
     <div><p class="eyebrow">QBA</p><h3>QBIO Course Map</h3><p>An interactive prerequisite map of the Quantitative Biology major. Tick what you have taken and it shows what you can take next<span class="ed">, with AP credit, advisor waivers and when each course actually runs</span>.</p><a class="red-link" href="https://qbausc.org/course-dependency-graph/">Open the map →</a></div>
   </article>
   <article class="a-proj rv">
-    <a class="a-proj-img" href="https://qbausc.org/faculty-map/"><img loading="lazy" src="assets/img/work-faculty-map.webp" alt="The QCB research map: faculty placed by research similarity"></a>
+    <a class="a-proj-img" href="https://qbausc.org/faculty-map/"><img class="by-day" loading="lazy" src="assets/img/work-faculty-map.webp" alt="The QCB research map: faculty placed by research similarity"><img class="by-night" loading="lazy" src="assets/img/work-faculty-map-night.webp" alt="The QCB research map: faculty placed by research similarity"></a>
     <div><p class="eyebrow">QBA</p><h3>QCB Faculty Research Map</h3><p>All 48 QCB faculty placed by what their 10,435 papers are about<span class="ed">, with lines between people who publish together</span>. Describe your interests and a dot lands near your closest labs.</p><a class="red-link" href="https://qbausc.org/faculty-map/">Open the map →</a></div>
   </article>
   <article class="a-proj rv">

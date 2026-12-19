@@ -16,6 +16,7 @@ Then open http://localhost:8642. This is Python's built-in file server plus byte
 
 | Part | What it does |
 | --- | --- |
+| Work screenshots | The QBA maps each have a day and a night image (`work-…-map.webp` and `work-…-map-night.webp`, classes `by-day` and `by-night`). Night shows the dark one; day and dusk show the light one. Retake both when the maps change. |
 | Two layouts | Computers and tablets get the Editorial layout. Phones (640 px wide or less, or a phone held sideways) get Quiet: one narrow column of text, with no film poster, staff, map or big headings. It's the same markup, restyled by "Phones: the Quiet layout" at the end of the styles, so most text only needs editing once. Parts with the class `q` show only on phones and parts with `ed` only on bigger screens. |
 | Sky colours | Follows the hour in the city shown on the hero clock (Los Angeles until someone flips it): day 7am–5pm, dusk 5–7am and 5–8pm, night otherwise. Add `?time=day`, `?time=dusk` or `?time=night` to the address to force one until the clock is first flipped. |
 | City clock | Beside the hero's buttons, as `LAX/Los Angeles 洛杉矶 10:36 PM`. Hovering with a mouse, tapping, or Enter/Space flips it departure-board style to the next stop (LAX, SJC, JFK, HKG, PEK, CGQ, then back to LAX) and repaints the sky for that city's hour. Edit the stops in the `CITIES` array in the "City clock in the hero" script. Reduced motion swaps the text without the flip. |

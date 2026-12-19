@@ -44,8 +44,8 @@ h1{font-size:clamp(46px,6.4vw,92px);line-height:.95}
 .lede{position:relative;margin:18px 0 56px;max-width:34rem;color:var(--ink2);font-size:18px}
 article{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:center;padding:36px 0;border-top:1px solid var(--line)}
 .shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.shot img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-article:hover .shot img{transform:scale(1.02)}
+.shot img{transition:transform .2s ease-out}
+.shot:hover img{transform:scale(1.02);transition:transform .6s .12s cubic-bezier(.2,.7,.2,1)}
 h2{font-size:clamp(32px,3.4vw,48px);line-height:1;margin:12px 0 14px}
 .date{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0}
 article p:not(.date){margin:0 0 14px;color:var(--ink2);max-width:34rem}
@@ -57,7 +57,7 @@ dd{margin:0 0 12px;color:var(--ink2)}
 footer{padding:0 var(--pad) 48px}
 @media (max-width:820px){main{padding-top:64px}.lede{margin-bottom:36px}article{grid-template-columns:1fr;padding:28px 0}.shot{border-radius:12px}}
 @media (max-width:640px){.glyph{display:none}}
-@media (prefers-reduced-motion:reduce){.shot img{transition:none}}
+@media (prefers-reduced-motion:reduce){.shot img,.shot:hover img{transition:none}}
 </style>
 </head>
 <body>
