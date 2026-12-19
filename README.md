@@ -1,6 +1,6 @@
 # Richard Shi Zhang 张时
 
-My personal website. Static pages with no build step: the home page is [index.html](index.html), the Sundays in LA page is [sundays.html](sundays.html), and the photos, video and music are in [assets/](assets/). Each page keeps its markup, styles and scripts in the one file.
+My personal website, live at [richardshizhang.com](https://richardshizhang.com/). Static pages with no build step: the home page is [index.html](index.html), the Sundays in LA page is [sundays.html](sundays.html), and the photos, video and music are in [assets/](assets/). Each page keeps its markup, styles and scripts in the one file.
 
 ## Preview it
 
