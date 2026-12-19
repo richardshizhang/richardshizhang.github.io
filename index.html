@@ -266,6 +266,8 @@ html.loading { overflow: hidden; }
 .a-pond{position:relative;height:300px;margin-top:48px}
 .a-pond>svg{position:absolute;inset:0;width:100%;height:100%}
 .a-end{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:0;padding:0 var(--pad) 28px;font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+.a-end a{margin:-10px 0;padding:10px 0;text-underline-offset:3px}
+.a-end a:hover{color:var(--redtext)}
 .a-hello{display:inline-block;font-family:'Instrument Serif',serif;font-size:clamp(64px,11vw,176px);line-height:.95;letter-spacing:-.025em;text-decoration:none;margin:20px 0 32px}
 .a-hello span{display:inline-block;color:var(--redtext);transition:transform .3s}
 .a-hello:hover span{transform:translateX(16px)}
@@ -783,7 +785,7 @@ html.dock-on footer { padding-bottom: 132px; }
 <div class="swim" style="offset-path: path('M 2600 60 C 2000 30, 1500 120, 1100 80 S 500 30, -300 90'); animation-duration: 92s; animation-delay: -20s"><img loading="lazy" decoding="async" class="back" src="assets/img/koi-5.webp" alt="" style="width: 196px"></div>
 <div class="swim rise" style="offset-path: path('M 1500 40 C 1300 90, 1100 160, 900 120 S 640 60, 520 110'); animation-duration: 36s; animation-delay: -22s"><img loading="lazy" decoding="async" class="back" src="assets/img/koi-6.webp" alt="" style="width: 150px"></div>
   </div>
-  <p class="a-end"><span>After the pond at CUHK</span><span>Updated fall 2026</span></p>
+  <p class="a-end"><span>After the pond at CUHK</span><a href="/archive/">Past versions</a><span>Updated fall 2026</span></p>
 </footer>
 <div class="player dock" id="dock" role="region" aria-label="Music player"></div>
 <div class="sky" aria-hidden="true">

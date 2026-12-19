@@ -34,4 +34,10 @@ Then open http://localhost:8642. This is Python's built-in file server plus byte
 - `[More to come: ...]` at the bottom of sundays.html
 - A longer bio and a résumé, to link from About
 
+## Past versions
+
+[archive/](archive/) keeps old homepages working, linked from the footer as "Past versions". Each one is a folder named by date, with its own `index.html`, its own copies of its images in `img/`, and a `preview.webp` for the list. They play the music and video in `assets/`, so don't rename or delete those files.
+
+To add one after a big redesign: copy the old `index.html` (from git) and its images into a new dated folder, point its paths at `/archive/<date>/img/` and `/assets/`, add the black bar and the `noindex` tag the others have, then add an entry to `archive/index.html`.
+
 `RawAssets/` holds the original exports and isn't published. The site uses the smaller copies in `assets/`.

@@ -1,0 +1,1755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive, 2026-11-28 | Richard Shi Zhang 张时</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Richard Shi Zhang (张时) studies quantitative biology at USC, scores short films, hosts Sundays in LA and builds tools for the QBIO student club.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;900&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B5332A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2240%22%20font-weight%3D%22900%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F6F1E7%22%3E%E6%97%B6%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>
+// Here in the head so the preloader and the time-of-day palette are right on first paint.
+document.documentElement.classList.add("js");
+
+// Sky follows the hour in the city on the hero clock: Los Angeles until someone flips it,
+// then window.sceneZone holds the city's time zone. Until then, ?time=day|dusk|night forces one.
+function timeAt(h) {
+  if (h >= 7 && h < 17) return "day";
+  if ((h >= 5 && h < 7) || (h >= 17 && h < 20)) return "dusk";
+  return "night";
+}
+// The hour in a time zone, with the minutes as a fraction: 22.6 is 10:36 PM.
+function hourIn(tz) {
+  var d = new Date();
+  try {
+    var p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(d);
+    var h = 0, m = 0;
+    p.forEach(function (x) { if (x.type === "hour") h = Number(x.value) % 24; if (x.type === "minute") m = Number(x.value); });
+    return h + m / 60;
+  } catch (e) {
+    return d.getHours() + d.getMinutes() / 60;
+  }
+}
+function sceneTime() {
+  if (!window.sceneZone) {
+    var forced = (location.search.match(/[?&]time=(day|dusk|night)\b/) || [])[1];
+    if (forced) return forced;
+  }
+  return timeAt(hourIn(window.sceneZone || "America/Los_Angeles"));
+}
+function setSceneTime(site) {
+  var t = sceneTime();
+  site.classList.toggle("dusk", t === "dusk");
+  site.classList.toggle("night", t === "night");
+}
+</script>
+<!-- Cookie-free visit counts: https://richardshizhang.goatcounter.com -->
+<script data-goatcounter="https://richardshizhang.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+/* Ink-wash palette. Day is the default; .dusk and .night swap the tokens on .site.
+   --paper page, --card raised surfaces, --pond footer water, --wash mountains and fog shadow,
+   --mist fog highlights, --ink text, --ink2 secondary text, --line hairlines,
+   --red the seal colour (fills), --redtext red that passes contrast as text. */
+.site{--mist:#FFFFFF;--paper:#F3EFE6;--ink:#1B1B1A;--ink2:#55534E;--line:rgba(27,27,26,.16);--wash:#3A3B3A;--pond:#E2DFD5;--red:#B5332A;--redtext:#A32A22;--card:#F8F5EE}
+.site.dusk{--mist:#FFF7EE;--paper:#EFE4D8;--ink:#201C1E;--ink2:#5A5053;--line:rgba(32,28,30,.18);--wash:#4A3F4A;--pond:#DDD0C6;--card:#F5ECE2}
+.site.night{--mist:#8E8C86;--paper:#141618;--ink:#ECE8DE;--ink2:#ABA79D;--line:rgba(236,232,222,.2);--wash:#C9C6BC;--pond:#0D0F10;--redtext:#E67A6E;--card:#1B1E20}
+.site a{color:var(--ink);text-decoration:none}
+.site a:hover{color:var(--redtext)}
+.site a.red{color:var(--redtext)}
+.zh{font-family:'Noto Serif SC',serif}
+.hero{position:relative;min-height:720px;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.drift{animation:drift 38s ease-in-out infinite alternate}
+@keyframes bankA{0%{transform:translateX(-160px)}50%{transform:translateX(140px)}100%{transform:translateX(-160px)}}
+@keyframes bankB{0%{transform:translateX(150px)}50%{transform:translateX(-170px)}100%{transform:translateX(150px)}}
+@keyframes wisp{0%{transform:translateX(-520px);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateX(520px);opacity:0}}
+@keyframes wispR{0%{transform:translateX(520px);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateX(-520px);opacity:0}}
+.bankA{animation:bankA 26s ease-in-out infinite}
+.bankB{animation:bankB 34s ease-in-out infinite}
+.wisp{animation:wisp linear infinite}
+.wispR{animation:wispR linear infinite}
+.site{position:relative}
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.fly{position:absolute;left:0;top:0;height:auto;offset-rotate:auto;offset-distance:100%;animation:pass linear infinite}
+.fly.back{transform:scaleY(-1)}
+.swim{position:absolute;left:0;top:0;offset-rotate:auto;offset-distance:40%;animation-name:along,dive;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite}
+.swim.rise{animation-name:along,rise}
+.swim img{display:block;height:auto}
+.swim img.back{transform:scaleY(-1)}
+.route{stroke-dasharray:3 8;animation:flow 6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-110}}
+.voyage{transform:translate(520px,668px);animation:voyage 84s infinite}
+@keyframes voyage{0%{transform:translate(400px,678px) scale(1.05);opacity:0;animation-timing-function:cubic-bezier(.3,.55,.55,1)}6%{opacity:1}68%{opacity:.85}88%{transform:translate(706px,588px) scale(.24);opacity:0}100%{transform:translate(706px,588px) scale(.24);opacity:0}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(1.2px) rotate(-1.2deg)}}
+.oar{transform-origin:-10px -15px;animation:oar 2.6s ease-in-out infinite}
+@keyframes oar{0%{transform:rotate(-8deg)}48%{transform:rotate(34deg)}58%{transform:translateY(-5px) rotate(30deg)}90%{transform:translateY(-4px) rotate(-10deg)}100%{transform:rotate(-8deg)}}
+.rip{transform-box:fill-box;transform-origin:center;animation:rip 2.6s ease-out infinite}
+@keyframes rip{0%{transform:scale(.25);opacity:0}12%{opacity:.6}100%{transform:scale(1.7);opacity:0}}
+.fnref{color:var(--redtext);font-size:.68em;margin-left:2px;vertical-align:super;line-height:0;text-decoration:none}
+.fn{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
+.fn b{color:var(--redtext);font-weight:500;margin-right:8px}
+.band{margin:0;display:flex;flex-direction:column;gap:8px}
+.band img{width:100%;height:clamp(150px,21vw,290px);object-fit:cover;display:block;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
+@media (max-width:820px){.about-grid{grid-template-columns:minmax(0,1fr) !important}}
+.band.tall img{height:clamp(300px,42vw,620px)}
+.band figcaption{align-self:flex-end;margin-right:clamp(20px,5.5vw,80px);font-size:13px;letter-spacing:.06em;color:var(--ink2)}
+.night .band img,.night .polaroid img,.night .photo{filter:brightness(.7)}
+.polaroid{margin:0;background:#FBF9F4;padding:9px 9px 0;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.polaroid figcaption{font-family:'Noto Serif SC',serif;font-size:13px;color:#3d3b37;padding:9px 2px 12px;text-align:center}
+.bird{position:absolute;width:3.3%;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 90%;-webkit-tap-highlight-color:transparent}
+.bird:hover,.bird:focus-visible,.bird.sing{filter:drop-shadow(0 0 6px rgba(181,51,42,.45))}
+/* On phones a swallow is about 12px wide, so each gets an invisible tap area almost three swallows wide
+   (it stops short of the next one) and at least 44px tall. */
+@media (max-width:820px),(pointer:coarse){.bird::before{content:"";position:absolute;left:-90%;right:-90%;top:50%;height:max(44px,180%);transform:translateY(-50%)}}
+.track{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.track:hover .tk-title,.track.sing .tk-title{color:var(--redtext)}
+.tk-icon{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--redtext)}
+.track.sing .tk-icon{background:var(--red);border-color:var(--red);color:#F6F1E7}
+.tk-title{display:flex;flex-direction:column;gap:2px}
+.tk-note{font-size:13px;color:var(--ink2)}
+.tk-time{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.night .inkdark{filter:invert(1) hue-rotate(180deg)}
+@keyframes pass{0%{offset-distance:0%}14%{offset-distance:100%}100%{offset-distance:100%}}
+@keyframes along{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes dive{0%,30%{opacity:1;filter:blur(0);transform:scale(1)}42%,56%{opacity:.1;filter:blur(6px);transform:scale(.8)}68%,100%{opacity:1;filter:blur(0);transform:scale(1)}}
+@keyframes rise{0%{opacity:0;filter:blur(7px);transform:scale(.78)}22%,72%{opacity:1;filter:blur(0);transform:scale(1)}100%{opacity:0;filter:blur(7px);transform:scale(.78)}}
+@media (max-width:820px){
+.hero{min-height:0}
+.scene{position:relative;height:340px;display:block}
+}
+@media (prefers-reduced-motion:reduce){
+.drift,.swim,.route,.bankA,.bankB,.wisp,.wispR,.voyage,.bob,.oar,.rip{animation:none}
+.rip{opacity:0}
+.mullet{display:none}
+.sky{display:none}
+}
+
+/* ---------- Version 2 of the design ---------- */
+.site{transition:background-color .6s,color .6s}
+.topbar{background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.site [id]{scroll-margin-top:84px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#F6F1E7 !important;font-size:15px}
+.pill:hover{background:#9E2A22}
+.track{box-sizing:border-box}
+.map-asia,.map-list{display:none}
+/* City clock in the hero: hovering or tapping flips it to the next place, and the sky follows. */
+.cityclock{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin:-2px 0 0;padding:0;border:0;background:none;font:inherit;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap;cursor:pointer}
+.cityclock .cc-code{color:var(--redtext);letter-spacing:.06em}
+.cityclock .cc-zh{font-size:.95em}
+.cityclock .cc-time{color:var(--ink)}
+.cityclock:hover .cc-city,.cityclock:hover .cc-zh{color:var(--ink)}
+.cityclock:focus-visible{outline:2px solid var(--redtext);outline-offset:4px;border-radius:4px}
+html:not(.js) .cityclock{display:none}
+.cc-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:820px){
+.hero{display:flex;flex-direction:column}
+.herotext{order:1}
+.scene{order:2}
+.foot-grid{grid-template-columns:minmax(0,1fr) !important}
+.topbar{position:static !important}
+.map-wide{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.map-asia{display:block}
+.map-list{display:flex}
+}
+
+/* Hero graph: the polaroids pinned in a graph, joined by threads. Hovering or focusing one, or its phrase in the bio, straightens it. */
+.cue{cursor:pointer;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--ink2) 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:5px;
+ border-radius:2px;transition:background-size .5s ease,color .3s;background-image:linear-gradient(color-mix(in srgb,var(--red) 22%,transparent),color-mix(in srgb,var(--red) 22%,transparent));
+ background-repeat:no-repeat;background-position:0 88%;background-size:0 42%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cue.on{color:var(--ink);background-size:100% 42%;text-decoration-color:transparent}
+html:not(.js) .cue{cursor:auto;text-decoration:none}
+.graph{position:absolute;z-index:1;right:clamp(28px,5vw,96px);top:clamp(40px,6vh,72px);width:min(42vw,620px);height:520px}
+.graph .edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.edge{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.26;transition:opacity .5s}
+.edge.hot{opacity:.8;stroke-dasharray:3 8;animation:flow 6s linear infinite}
+.graph .pin{position:absolute;z-index:3;left:var(--x);top:var(--y);width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;
+ border:1.4px solid var(--ink);background:var(--paper);transition:background-color .4s,border-color .4s,transform .4s;pointer-events:none}
+.graph .pin.on{background:var(--red);border-color:var(--red);transform:translate(-50%,-50%) scale(1.25)}
+.graph .node{position:absolute;left:var(--x);top:var(--y);width:164px;margin-top:3px;box-sizing:border-box;padding:9px 9px 0;display:flex;flex-direction:column;
+ background:#FBF9F4;color:#3d3b37;text-decoration:none;transform-origin:50% 0;transform:translateX(-50%) rotate(var(--r));
+ box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.08);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.graph .node img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;filter:grayscale(1) sepia(.12) contrast(.96);transition:filter .6s}
+.graph .cap{font-family:'Noto Serif SC',serif;font-size:13px;padding:9px 2px 12px;text-align:center}
+.graph .node.on{z-index:2;transform:translateX(-50%) rotate(0deg) scale(1.06);box-shadow:0 2px 4px rgba(0,0,0,.1),0 18px 36px rgba(0,0,0,.16)}
+.graph .node.on img{filter:none}
+.night .graph .node img{filter:grayscale(1) brightness(.7)}
+.night .graph .node.on img{filter:brightness(.8)}
+.graph .node:focus-visible{outline:2px solid var(--redtext);outline-offset:4px}
+@media (max-width:1279px) and (min-width:821px){.graph{width:40vw}.graph .node{width:132px;padding:7px 7px 0}.graph .cap{font-size:12px;padding:7px 1px 10px}}
+/* Tablet widths: the name runs on one line, so the polaroids hang in a row beside the button instead. */
+@media (max-width:1099px) and (min-width:821px){
+ .graph{top:auto;bottom:24px;right:20px;width:calc(100% - 340px);max-width:640px;height:250px}
+ .graph .pin,.graph .node{left:var(--mx);top:var(--my)}
+ .graph .node{width:118px}
+ .graph .cap{padding:7px 1px 9px}
+}
+@media (max-width:820px){
+ .graph{position:relative;order:2;right:auto;top:auto;width:auto;height:322px;margin:4px 20px 0}
+ .graph .pin,.graph .node{left:var(--px);top:var(--py)}
+ .graph .node{width:118px;padding:7px 7px 0}
+ .graph .cap{font-size:12px;padding:7px 1px 9px}
+ .scene{order:3;height:150px}
+}
+
+/* Nav scrolls: hovering a section link with a mouse, or reaching it with the keyboard, unrolls a small hanging scroll under the top bar. */
+.topbar nav a{position:relative}
+.topbar nav a.ns-open{text-decoration:underline;text-decoration-color:var(--redtext);text-decoration-thickness:1.5px;text-underline-offset:6px}
+.ns{--w:216px;--ph:232px;position:absolute;top:100%;left:0;margin-top:var(--dy,0px);transform:translateX(var(--dx,0px));width:var(--w);
+ display:flex;flex-direction:column;align-items:center;pointer-events:none;visibility:hidden;opacity:0;
+ transition:opacity .25s .4s,visibility 0s .65s;color:var(--ink);cursor:pointer}
+.ns.on{pointer-events:auto;visibility:visible;opacity:1;transition:opacity .15s,visibility 0s}
+.ns-cord{display:block;width:100%;height:20px;overflow:visible}
+.ns-cord path{fill:none;stroke:var(--ink);stroke-width:1;opacity:.5}
+.ns-cord circle{fill:var(--ink);opacity:.7}
+.ns-rod{position:relative;z-index:1;width:calc(100% + 10px);height:8px;border-radius:4px;background:linear-gradient(#6a584a,#2e241d 65%,#41342b);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ns-rod.bot{width:calc(100% + 20px);height:11px;border-radius:6px;box-shadow:0 3px 6px rgba(0,0,0,.18)}
+.night .ns-rod{background:linear-gradient(#7a6f66,#3a332e 65%,#4d453f)}
+.ns-roll{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .45s cubic-bezier(.5,0,.75,0)}
+.ns.on .ns-roll{grid-template-rows:1fr;transition:grid-template-rows .7s cubic-bezier(.25,.8,.25,1) .08s}
+.ns-silk{--silk:#E3DAC5;--mount:#F1ECE1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;
+ background:var(--silk);padding:0 14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),0 14px 28px rgba(0,0,0,.12)}
+.dusk .ns-silk{--silk:#E2D3C3;--mount:#F0E6DA}
+.night .ns-silk{--silk:#2A2D30;--mount:#1E2123;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 14px 28px rgba(0,0,0,.4)}
+.ns-head{display:flex;align-items:baseline;justify-content:center;gap:8px;padding-top:12px;white-space:nowrap}
+.ns-head .zh{font-size:16px;font-weight:600;letter-spacing:.2em;color:var(--ink)}
+.ns-lbl{font-size:11px;letter-spacing:.12em;color:var(--ink2)}
+.ns-paint{position:relative;display:block;height:var(--ph);background:var(--mount);box-shadow:0 0 0 3px color-mix(in srgb,var(--silk) 70%,#8a7d64),0 0 0 4px rgba(0,0,0,.08)}
+.ns-paint img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.3) sepia(.14)}
+.night .ns-paint img{filter:grayscale(.35) brightness(.8)}
+.ns-seal{position:absolute;right:6px;bottom:6px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;
+ background:var(--red);color:#F6F1E7;font-size:11px;font-weight:900;border-radius:2px 3px 2px 3px;opacity:.92}
+.ns-cap{font-family:'Noto Serif SC',serif;font-size:13px;line-height:1.45;color:var(--ink);text-align:center;padding:2px 2px 14px;white-space:normal}
+html:not(.js) .ns{display:none}
+@media (max-width:820px){.topbar{position:relative !important;z-index:7}.ns{--w:184px;--ph:176px}}
+@media (prefers-reduced-motion:reduce){.graph .node,.graph .pin,.edge{transition:none}.edge.hot{animation:none}.ns-roll,.ns.on .ns-roll{transition:none}}
+
+/* ---------- Additions for the static port ---------- */
+body { margin: 0; }
+html { background: #F3EFE6; }
+html:has(.site.dusk) { background: #EFE4D8; }
+html:has(.site.night) { background: #141618; color-scheme: dark; }
+
+/* Track icon swaps play/pause with the playing state. */
+.tk-play, .tk-pause { display: flex; }
+.tk-pause, .track.sing .tk-play { display: none; }
+.track.sing .tk-pause { display: flex; }
+
+/* Preloader: the 时 stroke-order board. Only with JS, on every page load. Its exit is leave() in the loader script; .done is only the reduced-motion fallback. */
+.loader { position: fixed; inset: 0; z-index: 100; transition: opacity .5s ease, visibility .5s; }
+html:not(.js) .loader { display: none !important; }
+.loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+html.loading { overflow: hidden; }
+.loader a { color: #A32A22; }
+.loader a:hover { color: #1B1B1A; }
+/* 时 is written in time with the mullet loop (5.96 s): 日 across the first, upright belly-flop hop, the long horizontal ends as the
+   second leap leaves the water, the hook flicks as it lands on its side, and the dot lands last. Starts when the fish loads. */
+@keyframes w0{0%,7.70%{stroke-dashoffset:1;opacity:0}7.72%{stroke-dashoffset:1;opacity:1}13.09%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w0{animation:w0 5.96s linear infinite}
+@keyframes w1{0%,14.07%{stroke-dashoffset:1;opacity:0}14.09%{stroke-dashoffset:1;opacity:1}19.97%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w1{animation:w1 5.96s linear infinite}
+@keyframes w2{0%,20.95%{stroke-dashoffset:1;opacity:0}20.97%{stroke-dashoffset:1;opacity:1}23.99%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w2{animation:w2 5.96s linear infinite}
+@keyframes w3{0%,24.98%{stroke-dashoffset:1;opacity:0}25.00%{stroke-dashoffset:1;opacity:1}28.02%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w3{animation:w3 5.96s linear infinite}
+@keyframes w4{0%,29.01%{stroke-dashoffset:1;opacity:0}29.03%{stroke-dashoffset:1;opacity:1}36.07%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w4{animation:w4 5.96s linear infinite}
+@keyframes w5{0%,37.06%{stroke-dashoffset:1;opacity:0}37.08%{stroke-dashoffset:1;opacity:1}49.50%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w5{animation:w5 5.96s linear infinite}
+@keyframes w6{0%,51.99%{stroke-dashoffset:1;opacity:0}52.01%{stroke-dashoffset:1;opacity:1}55.37%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
+.go .w6{animation:w6 5.96s linear infinite}
+@media (prefers-reduced-motion: reduce) {
+  .w0, .w1, .w2, .w3, .w4, .w5, .w6, .go .w0, .go .w1, .go .w2, .go .w3, .go .w4, .go .w5, .go .w6 { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .loader { transition: none; }
+}
+
+/* ---------- Music player ----------
+   The card under the staff shows the piece as an ink stroke: thick where it's loud, red as far as you've listened.
+   When the card scrolls out of view while a piece is loaded, the same controls dock in the corner
+   (a bar along the bottom on phones). The script builds both from the same markup. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.player { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "toggle title" "wave wave" "times times"; align-items: center; gap: 12px 14px; padding: 16px 18px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+.player:empty { display: none; }
+.pl-toggle { grid-area: toggle; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--redtext); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pl-toggle:hover { border-color: var(--redtext); }
+.player.sing .pl-toggle { background: var(--red); border-color: var(--red); color: #F6F1E7; }
+.pl-pause, .player.sing .pl-play { display: none; }
+.player.sing .pl-pause { display: block; }
+.pl-title { grid-area: title; margin: 0; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.pl-name, .pl-note { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pl-name { font-weight: 500; }
+.site a.pl-name:hover { color: var(--redtext); }
+.pl-note { font-size: 13px; color: var(--ink2); }
+.pl-note:empty { display: none; }
+.pl-wave { grid-area: wave; position: relative; height: 64px; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 4px; }
+.pl-wave:focus-visible { outline: 2px solid var(--redtext); outline-offset: 4px; }
+.pl-wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pl-tip { position: absolute; bottom: 100%; margin-bottom: 4px; transform: translateX(-50%); padding: 1px 6px; border-radius: 4px; background: var(--ink); color: var(--paper); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.pl-tip[hidden] { display: none; }
+.pl-times { grid-area: times; margin: 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.pl-at { color: var(--ink); }
+.pl-close { grid-area: close; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pl-close:hover { color: var(--redtext); }
+.dock { position: fixed; right: 20px; bottom: 20px; z-index: 8; width: min(380px, calc(100vw - 40px)); box-sizing: border-box; grid-template-columns: 40px minmax(0, 1fr) auto 44px; grid-template-areas: "toggle title times close" "wave wave wave wave"; gap: 8px 10px; padding: 10px 6px 12px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.16); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+.dock.on { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
+.dock .pl-toggle { width: 40px; height: 40px; }
+.dock .pl-wave { height: 36px; margin-right: 6px; }
+.dock .pl-times { display: block; }
+.dock .pl-dur::before { content: " / "; }
+html.dock-on footer { padding-bottom: 132px; }
+@media (max-width: 820px) {
+  .player { padding: 14px 14px 10px; }
+  .dock { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock, .dock.on { transition: none; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" role="status" aria-label="Loading" style="overflow: hidden; min-height: 100vh; box-sizing: border-box; background: #F3EFE6; color: #1B1B1A; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs><filter id="ld-haze" filterUnits="userSpaceOnUse" x="-600" y="-400" width="2800" height="1800"><feGaussianBlur stdDeviation="34"></feGaussianBlur></filter></defs>
+<ellipse class="wisp" cx="720" cy="430" rx="460" ry="26" filter="url(#ld-haze)" fill="#FFFFFF" opacity=".8" style="animation-duration: 44s; animation-delay: -10s"></ellipse>
+<ellipse class="wispR" cx="720" cy="560" rx="520" ry="22" filter="url(#ld-haze)" fill="#FFFFFF" opacity=".8" style="animation-duration: 52s; animation-delay: -31s"></ellipse>
+<ellipse class="wisp" cx="720" cy="300" rx="380" ry="18" filter="url(#ld-haze)" fill="#FFFFFF" opacity=".8" style="animation-duration: 60s; animation-delay: -45s"></ellipse>
+</svg>
+<svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 300px">
+<defs>
+<linearGradient id="ld-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3B3A" stop-opacity=".22"></stop><stop offset="1" stop-color="#3A3B3A" stop-opacity="0"></stop></linearGradient>
+<filter id="ld-fogl" filterUnits="userSpaceOnUse" x="-600" y="-400" width="2800" height="1800"><feGaussianBlur stdDeviation="26"></feGaussianBlur></filter>
+</defs>
+<path d="M0 260 C 120 210, 220 190, 300 170 C 360 156, 400 176, 460 196 C 520 214, 600 236, 700 260 Z" fill="url(#ld-hill)"></path>
+<path d="M820 270 C 920 220, 1000 170, 1080 150 C 1130 140, 1160 160, 1200 176 C 1260 196, 1340 226, 1440 240 L1440 270 Z" fill="url(#ld-hill)"></path>
+<ellipse class="bankA" cx="420" cy="214" rx="520" ry="40" filter="url(#ld-fogl)" fill="#FFFFFF" opacity=".9"></ellipse>
+<ellipse class="bankB" cx="1080" cy="226" rx="520" ry="38" filter="url(#ld-fogl)" fill="#FFFFFF" opacity=".88"></ellipse>
+<ellipse class="wisp" cx="560" cy="190" rx="380" ry="22" filter="url(#ld-fogl)" fill="#FFFFFF" opacity=".8" style="animation-duration: 30s"></ellipse>
+<ellipse class="wispR" cx="980" cy="240" rx="420" ry="20" filter="url(#ld-fogl)" fill="#FFFFFF" opacity=".8" style="animation-duration: 38s; animation-delay: -14s"></ellipse>
+</svg>
+<div style="position: relative; width: 168px; height: 168px">
+<svg viewBox="0 0 1024 1024" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="none" stroke="#B5332A" stroke-width="5" opacity=".42">
+<rect x="4" y="4" width="1016" height="1016"></rect>
+<path d="M512 4 V1020 M4 512 H1020 M4 4 L1020 1020 M1020 4 L4 1020" stroke-dasharray="18 22" stroke-width="3"></path>
+</g>
+</svg>
+<svg viewBox="0 0 1024 1024" role="img" aria-label="时" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs>
+<filter id="ld-inkedge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="16"></feDisplacementMap></filter>
+<clipPath id="ld-shi0"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path></clipPath><clipPath id="ld-shi1"><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path></clipPath><clipPath id="ld-shi2"><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path></clipPath><clipPath id="ld-shi3"><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path></clipPath><clipPath id="ld-shi4"><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path></clipPath><clipPath id="ld-shi5"><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path></clipPath><clipPath id="ld-shi6"><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></clipPath>
+</defs>
+<g transform="translate(0 900) scale(1 -1)">
+<g fill="#1B1B1A" opacity=".05"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g>
+<g filter="url(#ld-inkedge)" id="loader-strokes">
+<path class="w0" d="M141 689 L170 652 L178 600 L180 464 L163 228 L168 160" pathLength="1" clip-path="url(#ld-shi0)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path class="w1" d="M204 667 L221 662 L318 689 L357 664 L360 338 L355 225 L348 201 L352 155" pathLength="1" clip-path="url(#ld-shi1)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path class="w2" d="M204 427 L216 441 L235 449 L297 451" pathLength="1" clip-path="url(#ld-shi2)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path class="w3" d="M196 194 L212 211 L303 222" pathLength="1" clip-path="url(#ld-shi3)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path class="w4" d="M419 524 L475 515 L835 576 L888 577 L916 569" pathLength="1" clip-path="url(#ld-shi4)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path class="w5" d="M681 805 L710 787 L730 762 L723 587 L731 104 L730 40 L724 6 L706 22 L640 66 L578 91" pathLength="1" clip-path="url(#ld-shi5)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path class="w6" d="M464 392 L552 324 L571 286" pathLength="1" clip-path="url(#ld-shi6)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+</g>
+</g>
+</svg>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 0">
+<img src="/archive/2026-11-28/img/mullet-loader.webp" id="loader-fish" alt="" style="width: min(486px, 92vw); height: auto; display: block">
+<svg viewBox="0 0 300 10" aria-hidden="true" style="width: min(540px, 96vw); height: 10px; display: block; margin-top: -24px">
+<path d="M6 5 C 60 3.6, 120 6.2, 180 4.6 S 260 5.6, 294 4.8" fill="none" stroke="#1B1B1A" stroke-width="1.2" stroke-linecap="round" opacity=".22"></path>
+</svg>
+</div>
+<p style="position: relative; margin: 0; font-size: 17px; font-weight: 500">Richard Shi Zhang</p>
+<div id="loader-clock" aria-hidden="true" style="position: relative; margin-top: -16px; font-size: 15px; line-height: 1.55; color: #55534E; font-variant-numeric: tabular-nums; white-space: nowrap"><span><span class="cc-code" style="color: #A32A22; letter-spacing: .06em">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh" style="font-size: .95em">洛杉矶</span> · <span class="cc-time" style="color: #1B1B1A"></span></span></div>
+<script>
+// The hero's city clock, shown on the board too. leave() copies the hero clock's text in again and flies this up onto it.
+(function () {
+  var h = hourIn("America/Los_Angeles"), hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  document.querySelector("#loader-clock .cc-time").textContent = ((hh + 11) % 12 + 1) + ":" + (mm < 10 ? "0" : "") + mm + " " + (hh < 12 ? "AM" : "PM");
+})();
+</script>
+<p style="position: relative; margin: 0; font-size: 13px; letter-spacing: .14em; color: #55534E"><span class="zh">稍候</span>&#160;&#160;LOADING</p>
+<a href="#top" id="loader-enter" style="position: relative; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Enter →</a>
+</div>
+
+<!-- Added for the archive; everything else is the page as it was. -->
+<p style="margin: 0; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; background: #1B1B1A; color: #F6F1E7; font: 14px/1.6 'Instrument Sans', system-ui, sans-serif">
+<span>You're looking at the version of this site from November 28, 2026.</span>
+<span><a href="/archive/" style="color: inherit">Past versions</a> &nbsp; <a href="/" style="color: inherit">Current site</a></span>
+</p>
+<div class="site" id="site" style="background: var(--paper); color: var(--ink); font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<script>setSceneTime(document.getElementById("site"));</script>
+
+<header class="topbar" style="position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: 12px clamp(20px, 5.5vw, 80px)">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+<!-- The seal's 时 uses the same outlines as the loader's, so the loader's character can land on it exactly. -->
+<span id="seal" aria-hidden="true" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--red); border-radius: 8px 11px 7px 12px"><svg viewBox="0 0 1024 1024" style="width: 28px; height: 28px; display: block"><g transform="translate(0 900) scale(1 -1)" fill="#F6F1E7"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g></svg></span>
+<span style="font-weight: 500; font-size: 17px">Richard Shi Zhang</span>
+</a>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px">
+<a href="#work" data-ns="work" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Work <span class="zh" style="color: var(--redtext)">作</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">工具</span><span class="ns-lbl">QBA tools</span></span><span class="ns-paint"><img data-src="/archive/2026-11-28/img/work-course-map.jpg" alt="" style="object-position: 30% 50%"><span class="ns-seal zh">作</span></span><span class="ns-cap">A course map and a faculty map, built for QBA</span></span></span><span class="ns-rod bot"></span></span></a>
+<a href="#music" data-ns="music" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Music <span class="zh" style="color: var(--redtext)">乐</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">配乐</span><span class="ns-lbl">Film scoring</span></span><span class="ns-paint"><img data-src="/archive/2026-11-28/img/small/performing.jpg" alt="" style="object-position: 50% 25%"><span class="ns-seal zh">乐</span></span><span class="ns-cap">Scoring short films since 2023</span></span></span><span class="ns-rod bot"></span></span></a>
+<a href="#community" data-ns="community" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Community <span class="zh" style="color: var(--redtext)">聚</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">周日</span><span class="ns-lbl">Sundays in LA</span></span><span class="ns-paint"><img data-src="/archive/2026-11-28/img/small/polaroid-1.jpg" alt="" style="object-position: 50% 50%"><span class="ns-seal zh">聚</span></span><span class="ns-cap">Creative coworking for students at USC and UCLA</span></span></span><span class="ns-rod bot"></span></span></a>
+<a href="#writing" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Writing <span class="zh" style="color: var(--redtext)">文</span></a>
+<a href="#about" data-ns="about" style="min-height: 44px; display: flex; align-items: center; gap: 6px">About <span class="zh" style="color: var(--redtext)">我</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">生物</span><span class="ns-lbl">Biology</span></span><span class="ns-paint"><img data-src="/archive/2026-11-28/img/small/about-paludarium.jpg" alt="" style="object-position: 50% 50%"><span class="ns-seal zh">我</span></span><span class="ns-cap">Keeping fish got me into biology</span></span></span><span class="ns-rod bot"></span></span></a>
+<a href="#places" data-ns="places" style="min-height: 44px; display: flex; align-items: center; gap: 6px">Places <span class="zh" style="color: var(--redtext)">地</span><span class="ns" aria-hidden="true"><svg class="ns-cord"><path></path><circle r="2.4"></circle></svg><span class="ns-rod"></span><span class="ns-roll"><span class="ns-silk"><span class="ns-head"><span class="zh">吐露港</span><span class="ns-lbl">Tolo Harbour</span></span><span class="ns-paint"><img data-src="/archive/2026-11-28/img/small/band-tolo-harbour.jpg" alt="" style="object-position: 50% 50%"><span class="ns-seal zh">地</span></span><span class="ns-cap">The view from my dorm in Hong Kong</span></span></span><span class="ns-rod bot"></span></span></a>
+</nav>
+</header>
+
+<section id="top" class="hero">
+<svg class="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" style="stop-color: var(--wash); stop-opacity: .50"></stop>
+<stop offset="1" style="stop-color: var(--wash); stop-opacity: 0"></stop>
+</linearGradient>
+<radialGradient id="isle" cx=".5" cy=".9" r=".7">
+<stop offset="0" style="stop-color: var(--ink); stop-opacity: .95"></stop>
+<stop offset="1" style="stop-color: var(--ink); stop-opacity: .35"></stop>
+</radialGradient>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
+<filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="7"></feDisplacementMap></filter>
+<filter id="fog" filterUnits="userSpaceOnUse" x="-600" y="-400" width="2800" height="1800"><feGaussianBlur stdDeviation="28"></feGaussianBlur></filter>
+</defs>
+<ellipse class="bankA" cx="520" cy="560" rx="440" ry="46" filter="url(#fog)" style="fill: var(--mist); opacity: .9"></ellipse>
+<ellipse class="wisp" cx="900" cy="470" rx="420" ry="24" filter="url(#fog)" style="fill: var(--mist); opacity: .75; animation-duration: 36s; animation-delay: -8s"></ellipse>
+<ellipse class="wispR" cx="1100" cy="380" rx="360" ry="20" filter="url(#fog)" style="fill: var(--mist); opacity: .75; animation-duration: 48s; animation-delay: -26s"></ellipse>
+<ellipse class="bankB" cx="1240" cy="590" rx="380" ry="40" filter="url(#fog)" style="fill: var(--mist); opacity: .88"></ellipse>
+<ellipse class="wisp" cx="1000" cy="610" rx="460" ry="20" filter="url(#fog)" style="fill: var(--mist); opacity: .75; animation-duration: 42s; animation-delay: -30s"></ellipse>
+<g class="voyage">
+<g class="bob" filter="url(#brush)" style="fill: var(--ink); stroke: var(--ink)">
+<ellipse class="rip" cx="6" cy="4" rx="10" ry="2" fill="none" stroke-width="1"></ellipse>
+<ellipse class="rip" cx="6" cy="4" rx="10" ry="2" fill="none" stroke-width="1" style="animation-delay: -1.3s"></ellipse>
+<path d="M-38 -2 C -22 9, 22 9, 38 -5 C 20 1, -18 1, -38 -2 Z" stroke="none"></path>
+<path d="M-12 -3 L-11 -20" stroke-width="3.6" stroke-linecap="round"></path>
+<path d="M-20 -20 L-11 -27 L-2 -20 Z" stroke="none"></path>
+<g class="oar">
+<path d="M-17 -30 L4 3" stroke-width="1.3" fill="none" stroke-linecap="round"></path>
+<ellipse cx="3" cy="2" rx="1.8" ry="4.2" transform="rotate(-32 3 2)" stroke="none"></ellipse>
+</g>
+</g>
+</g>
+</g>
+<image class="mullet inkdark" href="/archive/2026-11-28/img/mullet-gulp-a.webp" x="597.1" y="651.2" width="44" height="18"></image>
+<image class="mullet inkdark" href="/archive/2026-11-28/img/mullet-flop.webp" x="734" y="636" width="37" height="19"></image>
+<image class="mullet inkdark" href="/archive/2026-11-28/img/mullet-gulp-b.webp" x="855.7" y="629.8" width="34" height="15"></image>
+<image class="mullet inkdark" href="/archive/2026-11-28/img/mullet-sip.webp" x="983.6" y="653.1" width="28" height="8"></image>
+<image class="mullet inkdark" href="/archive/2026-11-28/img/mullet-school.webp" x="1235.9" y="622.6" width="95" height="9"></image>
+</svg>
+
+
+<div class="herotext" style="position: relative; max-width: 620px; padding: clamp(40px, 7vw, 96px) clamp(20px, 5.5vw, 80px) 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 14px"><img src="/archive/2026-11-28/img/about-beach.jpg" alt="Richard, smiling, on an overcast beach" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 28%"><p style="margin: 0; font-size: 15px; letter-spacing: .08em; color: var(--ink2)">bay, hk &amp; la</p></div>
+<h1 style="margin: 0; font-weight: 400; font-size: clamp(44px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -.02em">Richard Shi Zhang <span class="zh" style="font-size: .5em; font-weight: 600; letter-spacing: .06em; white-space: nowrap">张时</span></h1>
+<p style="margin: 0; font-size: 19px; max-width: 30em; color: var(--ink2)">I study quantitative biology at USC, with finance and <span class="cue" data-node="music">music production</span> on the side. These days I'm in Xiaojiang Chen's structural biology lab, building <span class="cue" data-node="work">tools for my major's student club</span>, hosting <span class="cue" data-node="community">Sundays in LA</span>, and keeping <a href="https://richardshizhang.substack.com" style="text-decoration: underline; text-underline-offset: 3px">a very long journal</a>.</p>
+<p style="margin: 4px 0 0"><a class="pill" href="#work">See the work ↓</a></p>
+<button type="button" class="cityclock" id="cityclock"><span aria-hidden="true"><span class="cc-code">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh">洛杉矶</span> · <span class="cc-time"></span></span></button>
+<span class="cc-said" id="cityclock-said" aria-live="polite"></span>
+</div>
+<div class="graph" data-edges="community-music community-work music-work">
+<svg class="edges" aria-hidden="true"></svg>
+<span class="pin" data-node="community" style="--x:22%;--y:4%;--mx:17%;--my:0%;--px:26%;--py:2%;--r:-4deg" aria-hidden="true"></span>
+<a class="node" data-node="community" href="/sundays.html" style="--x:22%;--y:4%;--mx:17%;--my:0%;--px:26%;--py:2%;--r:-4deg"><img src="/archive/2026-11-28/img/small/polaroid-2.jpg" alt="" decoding="async" style="object-position: 50% 45%"><span class="cap">Sundays in LA</span></a>
+<span class="pin" data-node="music" style="--x:76%;--y:0%;--mx:83%;--my:3%;--px:74%;--py:0%;--r:3.5deg" aria-hidden="true"></span>
+<a class="node" data-node="music" href="#music" style="--x:76%;--y:0%;--mx:83%;--my:3%;--px:74%;--py:0%;--r:3.5deg"><img src="/archive/2026-11-28/img/small/performing.jpg" alt="" decoding="async" style="object-position: 50% 22%"><span class="cap">Scoring short films</span></a>
+<span class="pin" data-node="work" style="--x:52%;--y:50%;--mx:50%;--my:30%;--px:50%;--py:49%;--r:2.5deg" aria-hidden="true"></span>
+<a class="node" data-node="work" href="#work" style="--x:52%;--y:50%;--mx:50%;--my:30%;--px:50%;--py:49%;--r:2.5deg"><img src="/archive/2026-11-28/img/work-faculty-map.jpg" alt="" decoding="async" style="object-position: 42% 50%"><span class="cap">Tools for QBA</span></a>
+</div>
+</section>
+
+<section id="work" style="padding: 72px clamp(20px, 5.5vw, 80px) 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: baseline; gap: 14px">
+<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">作</span>
+<h2 style="margin: 0; font-weight: 500; font-size: 28px">Selected work</h2>
+</div>
+<p style="margin: -12px 0 0; color: var(--ink2)">Mostly tools for groups I'm part of.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px">
+<article style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<img loading="lazy" decoding="async" src="/archive/2026-11-28/img/work-course-map.jpg" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows, with a requirements panel" style="width: 100%; height: 240px; object-fit: cover; object-position: left top; border-radius: 8px; border: 1px solid var(--line); display: block">
+<p style="margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2)">QBA</p>
+<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25">QBIO Course Map</h3>
+<p style="margin: 0; color: var(--ink2)">An interactive prerequisite map of the Quantitative Biology major. Tick what you have taken and it shows what you can take next, with AP credit, advisor waivers and when each course actually runs.</p>
+<a class="red" href="https://richardshizhang.github.io/QBA/course-dependency-graph/" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px">Open the map →</a>
+</article>
+<article style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<img loading="lazy" decoding="async" src="/archive/2026-11-28/img/work-faculty-map.jpg" alt="The QCB research map: faculty placed by research similarity, joined by co-authorship lines" style="width: 100%; height: 240px; object-fit: cover; object-position: left top; border-radius: 8px; border: 1px solid var(--line); display: block">
+<p style="margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2)">QBA</p>
+<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25">QCB Faculty Research Map</h3>
+<p style="margin: 0; color: var(--ink2)">All 48 QCB faculty placed by what their 10,435 papers are about, with lines between people who publish together. Describe your interests and a dot lands near your closest labs.</p>
+<a class="red" href="https://richardshizhang.github.io/QBA/faculty-map/" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px">Open the map →</a>
+</article>
+<article style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<img loading="lazy" decoding="async" src="/archive/2026-11-28/img/sundays-cover.jpg" alt="The Sundays carpool board: a map with a route beside a list of riders" style="width: 100%; height: 240px; object-fit: cover; object-position: left top; border-radius: 8px; border: 1px solid var(--line); display: block">
+<p style="margin: 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2)">Sundays in LA</p>
+<h3 style="margin: 0; font-weight: 500; font-size: 21px; line-height: 1.25">The Sundays portal</h3>
+<p style="margin: 0; color: var(--ink2)">A membership portal for Sundays in LA: one-click RSVP, a check-in list for hosts, a "who did you meet?" page after each Sunday, and carpools that route riders to drivers.</p>
+<a class="red" href="/sundays.html" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 15px">More about Sundays →</a>
+</article>
+</div>
+</section>
+
+<figure class="band tall"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/band-tolo-harbour.jpg" alt="Tolo Harbour in haze, hills across still water"><figcaption><span class="zh">吐露港</span> Tolo Harbour</figcaption></figure>
+
+<section id="music" style="padding: 56px clamp(20px, 5.5vw, 80px); display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; gap: 14px">
+<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">乐</span>
+<h2 style="margin: 0; font-weight: 500; font-size: 28px">Music</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 40em">
+<p style="margin: 0; font-size: 18px">I'm a film composer and music producer. Since 2023 I've scored short films that range from action to drama.</p>
+<p style="margin: 0; color: var(--ink2)">Most of my inspiration comes from video game soundtracks like Mario Kart, Pokémon and Terraria, which is probably why I keep reaching for music that feels nostalgic and cinematic.</p>
+</div>
+<img loading="lazy" decoding="async" class="photo" src="/archive/2026-11-28/img/performing.jpg" alt="Richard performing with a microphone at a night event in Hong Kong" style="width: min(100%, 300px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; justify-self: center">
+</div>
+<div style="position: relative">
+<svg viewBox="0 0 1280 210" role="img" aria-label="Eight swallows perched on five wires, placed like notes on a staff" style="width: 100%; height: auto; display: block">
+<g fill="none" stroke-width="1.4" filter="url(#brush)" style="stroke: var(--ink); opacity: .6">
+<path d="M0 50 C 320 60, 960 60, 1280 50"></path>
+<path d="M0 80 C 320 90, 960 90, 1280 80"></path>
+<path d="M0 110 C 320 120, 960 120, 1280 110"></path>
+<path d="M0 140 C 320 150, 960 150, 1280 140"></path>
+<path d="M0 170 C 320 180, 960 180, 1280 170"></path>
+</g>
+</svg>
+
+<button type="button" class="bird" data-track="0" aria-label="Play All the Time" aria-pressed="false" style="left: 10.77%; top: 65.1%"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
+
+<button type="button" class="bird" data-track="1" aria-label="Play Where the River Flows" aria-pressed="false" style="left: 21.71%; top: 51.8%"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
+
+<button type="button" class="bird" data-track="2" aria-label="Play Weight of the World" aria-pressed="false" style="left: 32.65%; top: 38.5%"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
+
+<button type="button" class="bird" data-track="3" aria-label="Play A Center" aria-pressed="false" style="left: 42.02%; top: 52.8%"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: scaleX(-1)"></button>
+
+<button type="button" class="bird" data-track="4" aria-label="Play Fun and Games" aria-pressed="false" style="left: 54.52%; top: 24.2%"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
+
+<button type="button" class="bird" data-track="5" aria-label="Play Adventure Fantasy Game Theme" aria-pressed="false" style="left: 65.46%; top: 38.5%"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
+
+<button type="button" class="bird" data-track="6" aria-label="Play Sorcerer Smackdown" aria-pressed="false" style="left: 76.4%; top: 8.9%"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: scaleX(-1)"></button>
+
+<button type="button" class="bird" data-track="7" aria-label="Play Networking" aria-pressed="false" style="left: 85.77%; top: 22.3%"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/swallow-perched-ink.webp" alt="" class="inkdark" style="width: 100%; height: auto; display: block; transform: none"></button>
+
+</div>
+<div class="player" id="player"></div>
+<p style="margin: 0; color: var(--ink2)">Tap a swallow on the staff, or press play on a piece below.</p>
+<p id="now-playing" class="vh" aria-live="polite"></p>
+<h3 style="margin: 8px 0 0; font-weight: 500; font-size: 18px">Scoring projects</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 32px">
+<div><p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--redtext)">2023</p><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 10px 0; border-top: 1px solid var(--line)">Called Shot</li></ul></div>
+<div><p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--redtext)">2024</p><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 10px 0; border-top: 1px solid var(--line)">Left Behind</li><li style="padding: 10px 0; border-top: 1px solid var(--line)">We Were Strangers</li></ul></div>
+<div><p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--redtext)">2025</p><ul style="margin: 0; padding: 0; list-style: none"><li><button type="button" class="track" data-track="1" aria-label="Play Where the River Flows" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title"><span>Where the River Flows <span class="zh" lang="zh-Hant" style="color: var(--ink2)">搜查瑠公圳</span></span><span class="tk-note">Cue 5m4. Composer's assistant to Alexander Wong, Taipei</span></span><span class="tk-time">1:24</span></button></li><li style="padding: 10px 0; border-top: 1px solid var(--line)">You're Dead to Me</li><li><button type="button" class="track" data-track="0" aria-label="Play All the Time" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">All the Time<span class="tk-note">Main theme</span></span><span class="tk-time">0:42</span></button></li></ul></div>
+<div><p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--redtext)">2026</p><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 10px 0; border-top: 1px solid var(--line)">Continue?</li><li style="padding: 10px 0; border-top: 1px solid var(--line)">Our Friend Steve</li></ul></div>
+</div>
+<h3 style="margin: 8px 0 0; font-weight: 500; font-size: 18px">Other pieces</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px">
+
+<button type="button" class="track" data-track="2" aria-label="Play Weight of the World" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Weight of the World<span class="tk-note">featuring Sinchana Nama</span></span><span class="tk-time">2:28</span></button>
+
+<button type="button" class="track" data-track="3" aria-label="Play A Center" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">A Center<span class="tk-note">Based on the Ha Jin poem</span></span><span class="tk-time">1:39</span></button>
+
+<button type="button" class="track" data-track="4" aria-label="Play Fun and Games" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Fun and Games<span class="tk-note">Harker Orchestra Senior Piece</span></span><span class="tk-time">4:41</span></button>
+
+<button type="button" class="track" data-track="5" aria-label="Play Adventure Fantasy Game Theme" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Adventure Fantasy Game Theme<span class="tk-note">With the forest day and night loop</span></span><span class="tk-time">2:41</span></button>
+
+<button type="button" class="track" data-track="6" aria-label="Play Sorcerer Smackdown" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Sorcerer Smackdown<span class="tk-note">Character select</span></span><span class="tk-time">1:09</span></button>
+
+<button type="button" class="track" data-track="7" aria-label="Play Networking" aria-pressed="false"><span class="tk-icon" aria-hidden="true"><span class="tk-play"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.6 L10.4 6 L3 10.4 Z" fill="currentColor"></path></svg></span><span class="tk-pause"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"></rect></svg></span></span><span class="tk-title">Networking<span class="tk-note">A joke song</span></span><span class="tk-time">3:38</span></button>
+
+</div>
+</section>
+
+<section style="padding: 56px clamp(20px, 5.5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px 64px">
+<div id="community" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: baseline; gap: 14px">
+<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">聚</span>
+<h2 style="margin: 0; font-weight: 500; font-size: 28px">Community</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 6px 4px 10px">
+<figure class="polaroid" style="transform: rotate(-3deg); margin-top: 10px"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/polaroid-1.jpg" alt="A Sundays group gathered on couches around a coffee table"><figcaption>Sundays Retreat</figcaption></figure>
+<figure class="polaroid" style="transform: rotate(2deg); margin-top: 0px"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/polaroid-2.jpg" alt="Sundays hosts in front of a screen showing the Sundays logo"><figcaption>Sundays in LA</figcaption></figure>
+<figure class="polaroid" style="transform: rotate(-1.5deg); margin-top: 14px"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/polaroid-3.jpg" alt="A long table of friends at a farewell dinner in Hong Kong"><figcaption>Bringing Strangers together in Hong Kong</figcaption></figure>
+</div>
+<p style="margin: 0; color: var(--ink2)">Bringing people together is one of my favorite things, and I love seeing the joy on people's faces when they make a real connection with someone new. When I studied abroad in Hong Kong, I hosted all the people I met for a dinner with an intentional seating arrangement, knowing their connections would last much longer than my time in the city.</p>
+<p style="margin: 0; color: var(--ink2)">I also host Sundays in LA, a weekly coworking session that bridges creatives and entrepreneurs across USC and UCLA. People bring whatever they're working on and share it with the group at the end.</p>
+<a class="red" href="/sundays.html" style="min-height: 44px; display: inline-flex; align-items: center">More about Sundays →</a>
+</div>
+<div id="writing" style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: baseline; gap: 14px">
+<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">文</span>
+<h2 style="margin: 0; font-weight: 500; font-size: 28px">Writing</h2>
+</div>
+<p style="margin: 0; color: var(--ink2)">I write <em>timestamped</em>, mostly about semesters, study abroad and whatever I've been overthinking.</p>
+<a href="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days" style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card)">
+<span style="font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--redtext)">Start here</span>
+<span style="font-size: 20px; line-height: 1.3">I wrote 302,356 words in 570 days. This is what I learned.</span>
+<span style="color: var(--ink2); font-size: 14px">Journaling, self review, and documenting your life. March 2025</span>
+</a>
+<!-- The latest posts from the Substack feed replace these rows once the page loads (see "Writing: latest posts"); these are the fallback. -->
+<div id="posts" data-feed="https://richardshizhang.substack.com/feed" data-skip="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days" style="display: flex; flex-direction: column">
+<a href="https://richardshizhang.substack.com/p/hk-study-abroad-iii-weeks-3-6" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line)"><span>HK Study Abroad III: Weeks 3-6</span><span style="color: var(--ink2); font-size: 14px; white-space: nowrap">Nov 2026</span></a>
+<a href="https://richardshizhang.substack.com/p/hk-ii-change-of-scenery" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line)"><span>HK II: Change of Scenery</span><span style="color: var(--ink2); font-size: 14px; white-space: nowrap">Jan 2026</span></a>
+<a href="https://richardshizhang.substack.com/p/hk-i-why-i-chose-to-study-abroad" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line)"><span>HK I: Why I Chose to Study Abroad in Hong Kong</span><span style="color: var(--ink2); font-size: 14px; white-space: nowrap">Jan 2026</span></a>
+<a href="https://richardshizhang.substack.com/p/solo-traveling-east-asia" style="display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><span>Solo Traveling East Asia</span><span style="color: var(--ink2); font-size: 14px; white-space: nowrap">Sep 2025</span></a>
+</div>
+<p style="margin: 0"><a class="red" href="https://richardshizhang.substack.com" style="min-height: 44px; display: inline-flex; align-items: center">All posts on Substack →</a></p>
+</div>
+</section>
+
+<figure class="band tall"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/band-pavilion.jpg" alt="The Pavilion of Harmony at CUHK, its water edge meeting the harbour and hills"><figcaption><span class="zh">天人合一亭</span> Pavilion of Harmony, CUHK</figcaption></figure>
+
+<section id="about" class="about-grid" style="padding: 56px clamp(20px, 5.5vw, 80px) 88px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; align-items: start">
+<img loading="lazy" decoding="async" src="/archive/2026-11-28/img/about-beach.jpg" alt="Richard on an overcast beach, smiling at the camera" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; border-radius: 14px; display: block">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: baseline; gap: 14px">
+<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">我</span>
+<h2 style="margin: 0; font-weight: 500; font-size: 28px">About</h2>
+</div>
+<p style="margin: 0; font-size: 18px">I grew up in Cupertino keeping fish, which is how I got into biology.</p>
+<p style="margin: 0; color: var(--ink2)">My dorm in Hong Kong looked out over Tolo Harbour. My family is from Beijing and Changchun.</p>
+<blockquote style="margin: 8px 0; display: flex; flex-direction: column; gap: 6px">
+<p class="zh" lang="zh" style="margin: 0; font-size: 21px; line-height: 1.6">天<span style="color: var(--redtext)">时</span>，地利，人<span style="color: var(--redtext)">和</span></p>
+<p style="margin: 0; color: var(--ink2); font-size: 15px">"The right time, the right place, and people in accord." 《孟子》</p>
+</blockquote>
+<p style="margin: 0; color: var(--ink2)">The fish at the bottom are for the paludarium on my desk and the pond at CUHK.</p>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img loading="lazy" decoding="async" class="photo" src="/archive/2026-11-28/img/about-sendoff.jpg" alt="Richard and three friends smiling at the airport, one holding instant photos" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block"><figcaption style="font-size: 13px; color: var(--ink2)">The send-off when I left Hong Kong.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img loading="lazy" decoding="async" class="photo" src="/archive/2026-11-28/img/about-paludarium.jpg" alt="Richard's paludarium: plants on rocks above the water, with fog rolling across the surface" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block"><figcaption style="font-size: 13px; color: var(--ink2)">My paludarium, with the fogger on.</figcaption></figure>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; color: var(--ink2)">I spent spring 2026 on exchange at CUHK, living in S.H. Ho College, a residential college where everyone eats dinner together three nights a week.</p>
+<a class="red" href="https://richardshizhang.substack.com" style="min-height: 44px; display: inline-flex; align-items: center">Read the Hong Kong series on timestamped →</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><a class="red" href="#about" style="min-height: 44px; display: inline-flex; align-items: center">Longer bio →</a><a class="red" href="#about" style="min-height: 44px; display: inline-flex; align-items: center">Résumé →</a></p>
+</div>
+</section>
+
+
+<figure class="band"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/band-lam-tsuen.jpg" alt="A river walk lined with trees, a bridge in the distance"><figcaption><span class="zh">林村河</span> Lam Tsuen River</figcaption></figure>
+
+<section id="places" style="position: relative; padding: 24px clamp(20px, 5.5vw, 80px) 72px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 14px">
+<span class="zh" style="font-size: 26px; font-weight: 600; color: var(--redtext)">地</span>
+<h2 style="margin: 0; font-weight: 500; font-size: 28px">Places</h2>
+</div>
+<svg class="map-wide" viewBox="0 0 1600 420" role="img" aria-label="Map of the Pacific. Routes run to Los Angeles from Changchun, Beijing, Taipei, Hong Kong, Cupertino, Boston and New York. Red lines run into Beijing from Henan and Sichuan. Harbin is marked, and Seoul, Kyoto and Tokyo are marked as places traveled." style="width: 100%; height: auto; display: block">
+<defs><linearGradient id="mapfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".05" stop-color="#fff" stop-opacity="1"></stop><stop offset=".95" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<mask id="mapmask"><rect width="1600" height="420" fill="url(#mapfade)"></rect></mask></defs>
+<g id="mapall">
+<g mask="url(#mapmask)"><path d="M1599.7 93.2 L1595.4 91.5 L1588.0 86.9 L1600.0 88.2 L1599.7 93.2 Z M784.9 37.8 L791.2 41.3 L776.5 42.5 L784.9 37.8 Z M1485.7 386.9 L1493.2 391.8 L1485.2 393.7 L1476.0 388.2 L1485.7 386.9 Z M1566.4 386.2 L1578.8 388.6 L1576.0 391.2 L1566.1 391.0 L1566.4 386.2 Z M866.2 10.7 L879.1 13.6 L873.2 14.3 L875.3 15.8 L864.9 21.2 L866.3 19.2 L862.7 17.7 L861.9 19.8 L858.9 15.9 L863.7 12.9 L867.2 16.2 L866.2 10.7 Z M1050.4 34.5 L1044.3 36.6 L1043.7 34.2 L1048.3 29.0 L1050.4 34.5 Z M1031.3 25.6 L1041.0 33.6 L1038.3 32.5 L1037.3 33.6 L1042.6 36.2 L1042.2 40.8 L1028.8 30.7 L1032.4 29.4 L1028.2 28.6 L1031.3 25.6 Z M1014.6 14.0 L1021.2 21.8 L1020.8 26.5 L1014.5 16.7 L1011.6 19.0 L1014.6 14.0 Z M1018.8 6.2 L1024.3 8.2 L1027.7 13.1 L1023.8 9.2 L1027.0 15.7 L1022.1 18.7 L1018.8 6.2 Z M1005.5 9.8 L1018.5 9.4 L1015.4 11.7 L1018.7 14.5 L1013.6 12.7 L1010.8 14.8 L1005.5 9.8 Z M1033.6 47.6 L1041.1 48.1 L1038.7 51.0 L1045.1 46.3 L1042.3 54.7 L1036.4 54.3 L1039.0 54.0 L1033.6 47.6 Z M1045.2 56.2 L1042.7 58.4 L1046.8 60.1 L1048.7 65.3 L1038.0 55.9 L1045.2 56.2 Z M1593.7 119.6 L1595.7 118.8 L1600.0 121.0 L1595.4 122.0 L1588.7 117.4 L1592.0 113.8 L1593.7 119.6 Z M174.5 386.1 L184.6 388.1 L188.0 386.6 L189.3 402.2 L187.0 408.3 L182.6 410.7 L182.2 419.6 L170.0 419.6 L167.9 407.6 L172.7 409.0 L174.5 386.1 Z M353.1 43.7 L358.2 57.6 L357.1 67.3 L369.4 98.8 L364.0 93.0 L356.4 93.5 L352.0 107.4 L360.2 120.5 L359.0 123.7 L357.8 118.6 L352.1 117.3 L348.1 124.8 L346.1 119.7 L348.9 104.8 L346.4 97.7 L349.1 74.2 L344.7 64.1 L346.3 53.5 L353.0 50.8 L350.2 45.0 L353.1 43.7 Z M363.2 142.0 L370.1 143.6 L374.7 139.9 L372.8 146.2 L374.5 149.7 L378.4 148.9 L363.4 153.7 L357.5 162.1 L346.3 156.6 L339.3 158.8 L335.2 156.8 L334.0 159.3 L340.6 164.0 L331.6 167.1 L330.2 156.6 L334.8 153.0 L334.5 149.7 L342.4 149.9 L345.5 138.4 L344.8 129.7 L347.0 128.6 L363.2 142.0 Z M341.6 168.3 L347.3 186.6 L343.2 196.4 L339.1 198.8 L339.4 208.7 L335.9 217.1 L338.4 221.9 L334.2 227.1 L330.1 229.7 L332.1 223.3 L330.0 222.6 L328.7 227.4 L325.2 226.2 L321.9 232.5 L321.0 227.7 L316.7 232.7 L307.6 232.8 L309.3 231.0 L306.0 231.4 L305.5 228.4 L303.3 231.9 L305.9 235.3 L296.5 243.3 L291.9 238.3 L294.3 232.5 L288.8 231.1 L269.2 235.3 L267.9 239.9 L257.9 238.6 L258.6 234.6 L274.1 224.0 L298.2 223.1 L305.8 206.1 L309.7 204.8 L306.3 208.7 L309.1 212.1 L317.7 207.7 L329.7 191.8 L331.8 184.8 L329.2 181.9 L334.1 169.7 L340.4 172.8 L341.4 169.7 L337.8 169.2 L338.9 166.8 L341.6 168.3 Z M286.8 236.3 L288.8 240.1 L284.3 245.6 L279.9 243.0 L273.7 250.3 L270.7 248.7 L270.0 243.8 L266.9 244.7 L274.2 237.5 L286.8 236.3 Z M256.3 239.1 L264.2 242.2 L262.9 245.3 L265.8 245.5 L266.7 249.0 L261.3 263.1 L256.0 266.8 L256.8 260.3 L255.3 265.3 L251.7 263.1 L254.9 249.5 L252.4 246.2 L253.3 250.8 L248.6 252.0 L247.9 247.3 L250.4 249.3 L247.1 245.7 L256.3 239.1 Z M184.5 328.6 L176.5 353.5 L171.6 346.0 L170.8 337.0 L178.1 323.9 L182.6 321.6 L185.1 323.7 L184.5 328.6 Z M94.2 370.6 L97.1 375.2 L89.1 387.0 L85.0 388.9 L78.4 385.8 L78.1 378.5 L82.9 373.0 L94.2 370.6 Z M1436.3 343.6 L1464.1 344.4 L1509.9 370.3 L1481.1 373.3 L1486.0 368.0 L1485.0 365.7 L1477.8 364.6 L1472.9 356.7 L1447.7 350.8 L1445.8 349.1 L1448.8 348.1 L1447.8 346.4 L1440.5 346.2 L1430.1 353.4 L1423.1 354.2 L1436.3 343.6 Z M1072.0 78.7 L1095.1 82.8 L1112.6 101.0 L1098.0 97.6 L1100.2 95.1 L1100.5 93.3 L1095.0 96.0 L1091.4 91.5 L1086.7 91.6 L1089.8 88.9 L1075.8 84.6 L1075.5 81.6 L1079.1 80.3 L1072.0 78.7 Z M1516.6 373.3 L1535.7 372.7 L1543.8 375.0 L1545.5 378.6 L1549.6 378.8 L1546.5 380.3 L1556.7 385.8 L1554.0 388.9 L1549.3 386.8 L1535.1 388.3 L1531.8 394.4 L1526.8 388.8 L1512.0 390.6 L1507.4 387.2 L1509.3 384.6 L1524.2 385.5 L1520.7 380.7 L1521.6 377.2 L1516.0 375.1 L1516.6 373.3 Z M851.5 381.8 L848.1 374.3 L849.8 369.2 L858.1 376.4 L851.5 381.8 Z M1480.8 328.1 L1478.4 331.0 L1475.3 327.8 L1477.1 322.4 L1480.8 328.1 Z M1343.5 0.2 L1347.2 2.7 L1346.8 6.7 L1348.5 2.5 L1356.1 2.6 L1362.2 16.0 L1359.2 19.8 L1377.0 16.9 L1416.8 32.4 L1420.5 34.8 L1419.3 37.4 L1431.0 35.1 L1443.3 37.5 L1444.1 56.9 L1449.7 62.6 L1447.9 64.6 L1457.3 69.1 L1459.0 72.6 L1455.7 75.1 L1461.8 73.6 L1467.9 78.5 L1465.1 73.0 L1468.3 70.3 L1471.5 74.4 L1472.9 71.5 L1470.9 68.9 L1475.2 64.3 L1469.9 51.0 L1470.7 47.7 L1465.0 41.3 L1480.6 35.4 L1490.5 25.2 L1488.4 12.8 L1475.0 3.8 L1476.4 0.0 L1555.8 1.7 L1557.1 7.4 L1551.2 10.5 L1556.3 9.0 L1559.4 4.9 L1559.1 8.2 L1561.6 5.7 L1562.2 9.6 L1572.8 2.0 L1575.7 5.4 L1575.4 1.7 L1578.0 0.0 L1600.0 1.5 L1595.7 6.4 L1600.0 5.4 L1597.9 9.4 L1600.0 8.7 L1600.0 83.0 L1571.8 83.8 L1564.7 92.0 L1557.3 93.5 L1546.1 103.0 L1535.2 100.5 L1545.3 104.0 L1537.7 113.1 L1519.3 122.0 L1515.3 126.5 L1508.6 128.4 L1511.3 130.2 L1505.4 133.5 L1514.7 129.4 L1517.9 123.9 L1526.4 118.7 L1539.2 114.1 L1553.0 101.4 L1579.6 92.8 L1587.3 94.4 L1589.9 99.6 L1581.7 104.7 L1576.3 103.1 L1570.1 104.7 L1586.2 107.5 L1581.3 113.5 L1585.2 113.8 L1587.5 121.7 L1600.0 126.1 L1600.0 136.1 L1589.6 137.8 L1581.1 147.3 L1575.5 145.5 L1575.6 137.7 L1588.3 130.3 L1590.8 133.3 L1597.0 130.0 L1584.9 130.1 L1589.4 125.5 L1586.8 124.5 L1576.7 131.4 L1575.5 129.5 L1572.2 132.6 L1566.7 131.9 L1567.8 135.1 L1559.1 139.4 L1556.0 138.2 L1555.3 140.6 L1553.4 137.6 L1549.7 143.2 L1542.0 145.3 L1536.7 154.2 L1538.5 156.2 L1535.0 158.9 L1540.0 164.4 L1543.4 163.8 L1542.6 161.4 L1543.6 162.5 L1543.8 165.2 L1534.0 167.0 L1532.2 164.1 L1531.1 168.0 L1519.8 168.9 L1511.2 174.0 L1512.1 171.1 L1511.4 169.3 L1509.0 176.1 L1511.3 177.4 L1510.5 183.2 L1510.6 181.2 L1503.6 191.3 L1498.8 186.0 L1502.4 181.3 L1499.3 183.3 L1498.4 186.2 L1502.7 196.2 L1495.5 208.3 L1497.7 200.7 L1492.2 193.5 L1496.0 185.8 L1490.3 188.1 L1491.8 196.7 L1489.5 195.1 L1492.2 199.4 L1486.9 196.0 L1485.0 196.4 L1486.7 192.8 L1486.6 191.8 L1484.3 196.5 L1492.8 201.3 L1491.0 203.3 L1487.4 199.3 L1486.0 198.7 L1490.5 203.4 L1492.5 204.3 L1491.3 207.2 L1488.8 205.0 L1492.7 209.3 L1491.7 209.9 L1489.9 207.7 L1484.8 206.6 L1491.0 210.8 L1495.0 210.6 L1498.7 221.0 L1495.4 213.0 L1496.4 218.2 L1489.0 217.1 L1489.1 219.7 L1494.4 219.6 L1494.3 222.3 L1496.9 220.8 L1493.5 225.5 L1486.5 223.8 L1490.8 226.3 L1487.1 228.6 L1491.4 230.3 L1483.5 231.4 L1479.4 239.0 L1479.2 236.8 L1478.7 239.2 L1472.0 241.0 L1463.1 251.1 L1457.5 252.6 L1457.9 254.7 L1456.1 253.2 L1457.0 255.4 L1450.8 265.8 L1452.5 278.5 L1462.2 307.0 L1459.7 321.0 L1453.7 322.9 L1455.0 321.7 L1448.8 314.8 L1446.4 305.5 L1444.1 306.4 L1440.7 300.4 L1443.2 297.2 L1439.6 297.1 L1441.2 287.1 L1432.8 277.2 L1427.8 275.9 L1419.6 279.6 L1417.3 273.8 L1410.5 272.7 L1412.1 271.8 L1397.9 274.3 L1399.7 273.7 L1397.9 269.9 L1396.9 273.0 L1385.1 274.9 L1380.0 272.9 L1379.5 275.9 L1386.7 276.1 L1384.1 280.2 L1389.8 284.1 L1386.9 286.2 L1380.5 280.9 L1380.1 285.1 L1371.4 283.3 L1371.7 280.7 L1366.5 278.1 L1363.5 280.8 L1350.9 279.1 L1350.8 276.7 L1350.4 279.5 L1343.4 282.4 L1345.2 280.8 L1342.8 278.9 L1339.2 286.4 L1331.4 290.9 L1333.2 289.6 L1328.2 288.8 L1329.9 291.2 L1324.0 294.2 L1321.7 302.0 L1319.0 300.8 L1324.1 314.4 L1318.3 346.9 L1322.7 357.0 L1321.9 359.7 L1319.2 352.6 L1323.7 365.0 L1334.0 383.1 L1345.8 389.4 L1362.1 384.5 L1369.4 386.6 L1371.5 385.0 L1370.2 382.5 L1375.8 378.1 L1379.0 362.3 L1405.0 356.4 L1407.6 362.3 L1400.5 375.3 L1402.6 375.9 L1399.2 388.4 L1397.7 383.0 L1395.2 387.5 L1397.3 388.8 L1395.4 404.0 L1390.8 411.1 L1396.9 412.9 L1422.4 410.1 L1437.0 419.6 L1360.2 419.6 L1350.2 409.5 L1346.5 407.3 L1349.5 409.8 L1342.2 406.0 L1343.0 408.0 L1329.2 413.3 L1294.2 398.6 L1285.5 391.3 L1273.2 387.8 L1256.7 372.1 L1255.2 368.2 L1258.5 366.4 L1256.5 364.2 L1258.9 357.7 L1254.2 346.8 L1238.3 329.2 L1240.3 329.1 L1236.8 327.9 L1234.1 323.4 L1235.9 323.6 L1228.1 319.6 L1229.2 317.2 L1225.2 317.3 L1226.1 309.6 L1202.7 285.9 L1195.5 270.3 L1195.6 265.3 L1180.3 258.4 L1183.4 276.3 L1197.0 291.6 L1205.2 308.2 L1207.5 307.9 L1214.9 330.5 L1217.2 332.8 L1218.1 330.5 L1224.9 338.7 L1220.2 344.3 L1217.3 337.5 L1203.5 325.7 L1201.0 312.6 L1194.7 305.6 L1191.1 307.8 L1179.9 298.1 L1187.3 298.7 L1185.7 296.2 L1187.5 291.5 L1174.4 278.8 L1159.9 245.1 L1151.5 238.2 L1134.2 232.9 L1134.1 227.7 L1124.2 216.2 L1124.8 211.2 L1119.2 204.6 L1119.6 202.2 L1122.7 205.2 L1120.7 200.2 L1127.1 199.7 L1115.2 200.4 L1109.5 191.6 L1108.4 183.3 L1104.2 177.6 L1106.5 167.3 L1102.7 154.3 L1105.9 146.0 L1107.2 121.9 L1113.4 122.5 L1106.5 121.3 L1108.0 117.7 L1106.2 115.7 L1108.3 114.8 L1105.9 114.9 L1101.3 101.3 L1116.9 103.6 L1117.9 106.0 L1114.7 109.2 L1114.0 111.0 L1118.9 105.7 L1118.6 111.6 L1114.9 113.1 L1118.2 113.0 L1121.3 104.8 L1117.9 100.6 L1118.8 97.6 L1113.6 93.9 L1113.3 92.9 L1115.6 92.6 L1116.1 91.5 L1112.9 92.1 L1113.6 88.9 L1110.9 91.6 L1107.5 90.3 L1107.1 88.3 L1108.5 89.8 L1110.4 88.9 L1108.1 88.3 L1108.8 85.0 L1108.0 84.2 L1105.9 87.8 L1101.4 86.2 L1098.5 81.8 L1100.1 79.7 L1100.1 77.5 L1098.5 80.9 L1090.1 81.1 L1087.3 80.2 L1091.7 79.1 L1086.8 79.3 L1086.7 75.7 L1082.4 77.5 L1077.1 74.8 L1079.4 70.5 L1085.3 69.6 L1080.1 69.5 L1077.4 71.7 L1076.0 69.9 L1076.4 64.9 L1079.3 63.4 L1085.1 66.2 L1081.3 62.4 L1083.2 59.9 L1082.8 58.7 L1076.1 64.4 L1073.9 68.8 L1071.9 65.2 L1075.2 61.5 L1072.6 63.3 L1074.3 58.1 L1071.8 58.9 L1065.3 52.1 L1067.8 50.5 L1067.4 51.9 L1075.3 54.6 L1069.3 51.9 L1070.4 49.0 L1067.0 49.2 L1062.1 54.8 L1055.9 50.3 L1061.6 45.5 L1055.1 43.7 L1062.1 33.7 L1060.2 32.8 L1058.2 37.6 L1058.7 34.7 L1057.8 31.5 L1058.4 29.7 L1057.4 31.9 L1058.3 35.3 L1054.3 40.5 L1050.1 36.6 L1052.5 35.1 L1050.2 27.8 L1041.5 32.7 L1046.0 26.6 L1030.6 17.4 L1029.1 12.9 L1033.4 13.7 L1030.0 11.1 L1032.8 10.7 L1026.0 8.8 L1027.3 4.6 L1024.6 7.3 L1020.9 5.9 L1016.7 0.0 L1343.5 0.2 Z M1015.5 0.9 L1017.5 7.2 L1010.9 5.7 L1009.8 1.7 L1011.5 1.0 L1009.3 0.0 L1015.5 0.9 Z M1002.4 0.3 L1009.6 5.9 L1004.5 7.0 L992.8 0.0 L1002.4 0.3 Z M869.3 0.4 L862.7 8.0 L829.0 24.5 L828.2 28.0 L806.6 34.4 L803.9 32.2 L799.4 36.8 L794.9 35.8 L789.2 39.7 L789.7 37.0 L802.4 29.5 L813.8 30.5 L811.8 28.5 L813.7 25.6 L836.7 14.2 L835.5 9.1 L838.8 7.7 L836.2 5.5 L841.2 0.0 L869.3 0.4 Z M840.7 0.1 L830.8 3.7 L828.3 1.4 L828.9 0.0 L840.7 0.1 Z M827.7 0.0 L824.6 5.7 L813.8 0.0 L827.7 0.0 Z M810.9 0.4 L805.2 3.2 L798.8 3.4 L801.7 0.0 L810.9 0.4 Z M516.9 0.1 L508.8 8.8 L512.3 12.2 L514.4 10.0 L519.0 11.5 L515.2 16.7 L519.9 26.4 L515.9 28.0 L514.2 26.4 L517.5 23.6 L514.5 23.9 L509.8 27.8 L506.9 33.4 L509.9 40.5 L493.5 45.9 L491.7 49.7 L493.1 56.0 L480.6 56.9 L480.8 63.1 L477.6 68.6 L466.6 76.6 L457.0 34.8 L460.5 22.0 L468.5 14.6 L467.0 11.9 L479.0 9.4 L490.9 0.0 L516.9 0.1 Z M347.7 0.0 L312.7 27.3 L292.8 39.1 L297.8 42.1 L305.4 41.8 L305.5 49.8 L308.3 49.4 L308.2 45.9 L312.5 45.0 L309.8 46.7 L313.8 48.2 L309.1 52.0 L319.4 48.1 L317.2 52.2 L318.8 52.1 L320.8 44.6 L329.7 45.2 L342.4 54.4 L338.1 56.4 L343.3 65.0 L335.5 78.2 L336.4 85.0 L332.2 100.9 L294.8 144.6 L276.0 155.5 L269.1 153.7 L269.2 149.6 L265.0 150.1 L248.5 164.8 L248.2 173.0 L230.9 183.3 L229.5 188.7 L237.0 193.7 L245.8 209.2 L247.0 219.8 L244.2 227.1 L232.0 229.3 L228.9 234.0 L228.3 231.2 L222.5 235.4 L220.5 227.4 L224.3 220.5 L222.1 212.7 L219.5 212.0 L226.1 210.4 L223.3 202.3 L216.3 200.4 L213.0 202.9 L210.0 200.9 L211.8 199.5 L207.6 199.0 L214.6 193.7 L211.5 192.6 L213.0 185.7 L207.2 184.8 L204.8 181.1 L179.1 193.3 L184.4 187.0 L179.9 185.5 L188.0 176.4 L184.5 171.9 L179.2 172.6 L161.4 189.0 L152.5 188.9 L150.8 196.2 L161.1 199.8 L162.5 207.9 L167.8 208.3 L175.8 201.8 L191.2 205.9 L188.6 211.4 L176.2 213.3 L174.9 218.1 L171.2 217.4 L172.0 219.5 L163.0 230.3 L171.9 235.8 L176.6 251.1 L184.7 259.2 L173.9 256.4 L170.0 258.1 L175.5 257.6 L184.9 267.8 L171.3 274.2 L179.9 273.6 L186.5 277.8 L181.9 281.4 L185.6 281.4 L185.2 284.8 L181.4 284.8 L182.7 292.8 L175.7 295.5 L170.4 308.3 L166.4 307.2 L168.7 311.5 L162.7 313.5 L166.6 314.6 L166.6 320.5 L163.1 319.9 L163.9 322.0 L158.8 327.8 L152.3 329.2 L154.0 331.4 L148.4 337.7 L144.7 337.1 L141.2 343.8 L126.5 345.6 L123.4 350.0 L117.3 342.3 L117.6 350.7 L92.2 359.1 L90.1 362.9 L93.0 366.9 L91.7 369.1 L88.4 369.1 L86.2 363.1 L88.3 357.8 L85.0 355.7 L81.5 358.1 L77.5 353.8 L66.0 362.8 L62.1 362.3 L53.5 381.7 L60.6 391.5 L59.6 393.4 L74.9 409.2 L80.3 419.6 L0.0 419.6 L0.0 0.0 L347.7 0.0 Z" filter="url(#brush)" stroke-width="1.1" stroke-linejoin="round" style="fill: var(--wash); fill-opacity: .12; stroke: var(--ink); stroke-opacity: .55"></path></g>
+<g fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--ink); opacity: .7">
+<path class="route" d="M212.7 144.7 L222.5 137.5 L232.5 130.4 L242.8 123.4 L253.4 116.5 L264.2 109.8 L275.4 103.3 L286.8 96.9 L298.6 90.7 L310.6 84.7 L323.0 78.8 L335.7 73.1 L348.8 67.7 L362.1 62.5 L375.8 57.5 L389.8 52.7 L404.2 48.2 L418.9 43.9 L433.8 39.9 L449.1 36.1 L464.7 32.7 L480.6 29.5 L496.7 26.7 L513.0 24.1 L529.6 21.9 L546.4 20.0 L563.3 18.5 L580.4 17.2 L597.5 16.3 L614.7 15.8 L632.0 15.6 L649.3 15.7 L666.5 16.2 L683.7 17.0 L700.8 18.2 L717.7 19.7 L734.5 21.6 L751.1 23.7 L767.5 26.2 L783.7 29.0 L799.6 32.1 L815.2 35.5 L830.6 39.2 L845.6 43.2 L860.3 47.4 L874.7 51.9 L888.8 56.6 L902.6 61.6 L916.0 66.8 L929.1 72.2 L941.8 77.8 L954.3 83.6 L966.4 89.6 L978.2 95.8 L989.7 102.1 L1000.9 108.7 L1011.8 115.3 L1022.5 122.2 L1032.8 129.1 L1042.9 136.2 L1052.7 143.5 L1062.3 150.8 L1071.6 158.2 L1080.7 165.8 L1089.6 173.5 L1098.3 181.2 L1106.7 189.1 L1115.0 197.0 L1123.1 205.1 L1130.9 213.2 L1138.7 221.3 L1146.2 229.6 L1153.6 237.9"></path>
+<path class="route" d="M140.7 182.1 L149.8 173.3 L159.1 164.7 L168.7 156.1 L178.5 147.7 L188.7 139.3 L199.2 131.2 L209.9 123.1 L221.1 115.3 L232.5 107.5 L244.3 100.0 L256.5 92.6 L269.1 85.4 L282.1 78.5 L295.4 71.7 L309.2 65.2 L323.4 58.9 L338.1 52.9 L353.1 47.1 L368.6 41.7 L384.6 36.5 L400.9 31.6 L417.7 27.1 L434.9 22.9 L452.4 19.0 L470.4 15.5 L488.6 12.4 L507.2 9.7 L526.1 7.4 L545.2 5.5 L564.5 4.1 L583.9 3.0 L603.5 2.4 L623.0 2.2 L642.6 2.4 L662.1 3.1 L681.6 4.2 L700.8 5.7 L719.9 7.7 L738.7 10.0 L757.3 12.8 L775.5 16.0 L793.4 19.5 L810.9 23.4 L828.1 27.6 L844.8 32.2 L861.1 37.1 L877.0 42.3 L892.4 47.8 L907.4 53.6 L922.0 59.7 L936.2 66.0 L949.9 72.6 L963.2 79.3 L976.1 86.3 L988.6 93.5 L1000.8 100.9 L1012.5 108.5 L1024.0 116.2 L1035.0 124.1 L1045.8 132.2 L1056.2 140.4 L1066.3 148.7 L1076.2 157.2 L1085.7 165.8 L1095.0 174.4 L1104.0 183.2 L1112.8 192.1 L1121.4 201.1 L1129.8 210.2 L1137.9 219.4 L1145.9 228.6 L1153.6 237.9"></path>
+<path class="route" d="M182.3 323.9 L191.2 315.0 L200.2 306.1 L209.3 297.4 L218.6 288.7 L228.1 280.1 L237.7 271.6 L247.5 263.2 L257.5 255.0 L267.7 246.8 L278.1 238.8 L288.7 230.9 L299.5 223.1 L310.5 215.5 L321.8 208.1 L333.2 200.8 L345.0 193.6 L356.9 186.6 L369.1 179.9 L381.6 173.3 L394.3 166.9 L407.3 160.7 L420.6 154.7 L434.1 149.0 L447.9 143.5 L462.0 138.2 L476.3 133.2 L490.8 128.5 L505.7 124.1 L520.7 119.9 L536.0 116.0 L551.6 112.4 L567.3 109.2 L583.2 106.2 L599.3 103.6 L615.6 101.3 L632.0 99.4 L648.6 97.8 L665.2 96.5 L681.9 95.6 L698.7 95.1 L715.5 94.9 L732.3 95.0 L749.1 95.5 L765.8 96.4 L782.4 97.6 L799.0 99.2 L815.4 101.1 L831.7 103.3 L847.8 105.9 L863.8 108.8 L879.6 112.1 L895.1 115.6 L910.4 119.4 L925.5 123.6 L940.4 128.0 L955.0 132.7 L969.3 137.7 L983.4 142.9 L997.2 148.4 L1010.8 154.1 L1024.1 160.0 L1037.1 166.2 L1049.8 172.5 L1062.3 179.1 L1074.6 185.9 L1086.6 192.8 L1098.3 199.9 L1109.8 207.2 L1121.1 214.7 L1132.2 222.3 L1143.0 230.0 L1153.6 237.9"></path>
+<path class="route" d="M122.6 349.8 L131.3 339.6 L140.1 329.5 L149.1 319.5 L158.3 309.6 L167.6 299.8 L177.1 290.0 L186.7 280.4 L196.6 270.8 L206.7 261.4 L217.0 252.1 L227.5 242.9 L238.2 233.8 L249.2 224.9 L260.5 216.2 L272.0 207.6 L283.8 199.1 L295.8 190.8 L308.2 182.8 L320.9 174.9 L333.9 167.2 L347.2 159.8 L360.8 152.5 L374.8 145.5 L389.1 138.8 L403.8 132.4 L418.8 126.2 L434.1 120.3 L449.8 114.7 L465.9 109.4 L482.2 104.5 L498.9 99.9 L515.9 95.7 L533.2 91.9 L550.7 88.4 L568.5 85.3 L586.5 82.6 L604.8 80.4 L623.1 78.5 L641.7 77.1 L660.3 76.1 L679.0 75.6 L697.7 75.4 L716.4 75.8 L735.1 76.5 L753.7 77.7 L772.1 79.3 L790.4 81.3 L808.6 83.8 L826.5 86.6 L844.2 89.9 L861.6 93.5 L878.8 97.6 L895.6 102.0 L912.1 106.7 L928.4 111.8 L944.2 117.2 L959.8 122.9 L975.0 128.9 L989.8 135.2 L1004.3 141.8 L1018.5 148.7 L1032.3 155.8 L1045.8 163.1 L1059.0 170.6 L1071.8 178.4 L1084.4 186.4 L1096.6 194.5 L1108.5 202.9 L1120.2 211.4 L1131.6 220.1 L1142.7 228.9 L1153.6 237.9"></path>
+<path class="route" d="M1123.0 206.7 L1124.3 206.1 L1125.5 205.7 L1126.8 205.4 L1128.1 205.3 L1129.4 205.3 L1130.6 205.5 L1131.9 205.9 L1133.2 206.5 L1134.5 207.2 L1135.8 208.1 L1137.0 209.1 L1138.3 210.3 L1139.6 211.7 L1140.9 213.2 L1142.1 215.0 L1143.4 216.8 L1144.7 218.9 L1146.0 221.1 L1147.2 223.5 L1148.5 226.0 L1149.8 228.8 L1151.1 231.6 L1152.3 234.7 L1153.6 237.9"></path>
+<path class="route" d="M1534.9 158.7 L1529.2 158.4 L1523.5 158.2 L1517.8 158.0 L1512.1 157.9 L1506.4 157.8 L1500.7 157.7 L1495.0 157.7 L1489.3 157.7 L1483.6 157.8 L1477.9 157.9 L1472.2 158.1 L1466.5 158.3 L1460.8 158.5 L1455.1 158.8 L1449.4 159.1 L1443.7 159.5 L1438.1 159.9 L1432.4 160.3 L1426.8 160.8 L1421.1 161.3 L1415.5 161.9 L1409.9 162.5 L1404.3 163.1 L1398.7 163.8 L1393.1 164.5 L1387.5 165.3 L1382.0 166.1 L1376.4 166.9 L1370.9 167.8 L1365.4 168.7 L1359.9 169.7 L1354.4 170.6 L1349.0 171.7 L1343.5 172.7 L1338.1 173.8 L1332.7 175.0 L1327.3 176.2 L1321.9 177.4 L1316.6 178.6 L1311.3 179.9 L1306.0 181.2 L1300.7 182.6 L1295.4 184.0 L1290.2 185.4 L1285.0 186.9 L1279.8 188.4 L1274.6 189.9 L1269.5 191.5 L1264.4 193.0 L1259.3 194.7 L1254.2 196.3 L1249.2 198.0 L1244.2 199.7 L1239.2 201.5 L1234.2 203.3 L1229.2 205.1 L1224.3 206.9 L1219.4 208.8 L1214.6 210.7 L1209.7 212.6 L1204.9 214.6 L1200.1 216.6 L1195.4 218.6 L1190.6 220.6 L1185.9 222.7 L1181.2 224.8 L1176.5 226.9 L1171.9 229.1 L1167.3 231.2 L1162.7 233.4 L1158.2 235.7 L1153.6 237.9"></path>
+<path class="route" d="M1511.1 174.4 L1505.9 174.1 L1500.6 173.9 L1495.4 173.7 L1490.2 173.5 L1484.9 173.3 L1479.7 173.2 L1474.4 173.1 L1469.2 173.1 L1463.9 173.1 L1458.7 173.1 L1453.4 173.2 L1448.2 173.3 L1442.9 173.4 L1437.7 173.6 L1432.4 173.8 L1427.2 174.0 L1421.9 174.3 L1416.7 174.6 L1411.5 174.9 L1406.3 175.3 L1401.1 175.7 L1395.9 176.2 L1390.7 176.6 L1385.5 177.1 L1380.3 177.7 L1375.1 178.3 L1370.0 178.9 L1364.8 179.5 L1359.7 180.2 L1354.5 180.9 L1349.4 181.7 L1344.3 182.4 L1339.2 183.2 L1334.1 184.1 L1329.1 185.0 L1324.0 185.9 L1319.0 186.8 L1313.9 187.8 L1308.9 188.8 L1303.9 189.8 L1298.9 190.9 L1294.0 192.0 L1289.0 193.1 L1284.1 194.2 L1279.2 195.4 L1274.3 196.6 L1269.4 197.9 L1264.5 199.2 L1259.7 200.5 L1254.9 201.8 L1250.1 203.2 L1245.3 204.6 L1240.5 206.0 L1235.7 207.4 L1231.0 208.9 L1226.3 210.4 L1221.6 211.9 L1216.9 213.5 L1212.3 215.1 L1207.6 216.7 L1203.0 218.3 L1198.4 220.0 L1193.9 221.6 L1189.3 223.4 L1184.8 225.1 L1180.3 226.8 L1175.8 228.6 L1171.3 230.4 L1166.8 232.3 L1162.4 234.1 L1158.0 236.0 L1153.6 237.9"></path>
+</g>
+<g fill="none" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--red); opacity: .8">
+<path class="route" d="M118.4 231.2 L119.3 227.0 L120.2 222.9 L121.2 219.0 L122.1 215.3 L123.0 211.8 L124.0 208.5 L124.9 205.3 L125.8 202.4 L126.7 199.7 L127.7 197.2 L128.6 194.8 L129.5 192.7 L130.5 190.7 L131.4 189.0 L132.3 187.4 L133.3 186.0 L134.2 184.9 L135.1 183.9 L136.0 183.1 L137.0 182.5 L137.9 182.1 L138.8 181.9 L139.8 181.9 L140.7 182.1"></path>
+<path class="route" d="M41.0 270.1 L45.1 261.7 L49.3 253.6 L53.4 246.0 L57.6 238.8 L61.7 232.0 L65.9 225.6 L70.1 219.7 L74.2 214.1 L78.4 209.0 L82.5 204.3 L86.7 200.0 L90.8 196.1 L95.0 192.7 L99.1 189.6 L103.3 187.0 L107.4 184.8 L111.6 183.0 L115.8 181.6 L119.9 180.7 L124.1 180.1 L128.2 180.0 L132.4 180.3 L136.5 181.0 L140.7 182.1"></path>
+</g>
+<rect x="218.8" y="121.8" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="208.2" y="140.2" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="136.2" y="177.6" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="177.8" y="319.4" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="118.1" y="345.3" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="1118.5" y="202.2" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<circle cx="1153.6" cy="237.9" r="10" fill="none" stroke-width="1.4" style="stroke: var(--red)"></circle>
+<rect x="1149.1" y="233.4" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="1530.4" y="154.2" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="1506.6" y="169.9" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="114.9" y="227.7" width="7" height="7" rx="1.2" style="fill: var(--red); opacity: .85"></rect>
+<rect x="37.5" y="266.6" width="7" height="7" rx="1.2" style="fill: var(--red); opacity: .85"></rect>
+<circle cx="226.1" cy="204.3" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle>
+<circle cx="297.1" cy="228.8" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle>
+<circle cx="328.8" cy="222.3" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle>
+<text x="234.3" y="124.3" text-anchor="start" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">哈尔滨</tspan><tspan dx="6">Harbin</tspan></text>
+<text x="234.3" y="141.3" text-anchor="start" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">parents' college</text>
+<text x="223.7" y="168.7" text-anchor="start" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">长春</tspan><tspan dx="6">Changchun</tspan></text>
+<text x="223.7" y="185.7" text-anchor="start" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">family</text>
+<text x="129.7" y="187.1" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">北京</tspan><tspan dx="6">Beijing</tspan></text>
+<text x="129.7" y="204.1" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">family</text>
+<text x="108.4" y="237.2" text-anchor="end" style="fill: var(--ink); font-size: 15px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">河南</tspan><tspan dx="6">Henan</tspan></text>
+<text x="108.4" y="254.2" text-anchor="end" style="fill: var(--redtext); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">mom's family</text>
+<text x="50.0" y="292.1" text-anchor="start" style="fill: var(--ink); font-size: 15px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">四川</tspan><tspan dx="6">Sichuan</tspan></text>
+<text x="50.0" y="309.1" text-anchor="start" style="fill: var(--redtext); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">mom's family</text>
+<text x="235.1" y="220.3" text-anchor="start" style="fill: var(--ink); font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">首尔</tspan><tspan dx="6">Seoul</tspan></text>
+<text x="297.1" y="250.8" text-anchor="middle" style="fill: var(--ink); font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">京都</tspan><tspan dx="6">Kyoto</tspan></text>
+<text x="337.8" y="227.3" text-anchor="start" style="fill: var(--ink); font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">东京</tspan><tspan dx="6">Tokyo</tspan></text>
+<text x="193.3" y="320.9" text-anchor="start" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">台北</tspan><tspan dx="6">Taipei</tspan></text>
+<text x="193.3" y="337.9" text-anchor="start" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">film scoring</text>
+<text x="133.6" y="371.8" text-anchor="start" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">香港</tspan><tspan dx="6">Hong Kong</tspan></text>
+<text x="133.6" y="388.8" text-anchor="start" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">studied abroad</text>
+<text x="1110.0" y="205.7" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">库比蒂诺</tspan><tspan dx="6">Cupertino</tspan></text>
+<text x="1110.0" y="222.7" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">grew up</text>
+<text x="1141.6" y="259.9" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">洛杉矶</tspan><tspan dx="6">Los Angeles</tspan></text>
+<text x="1141.6" y="276.9" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">here now</text>
+<text x="1542.9" y="128.7" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">波士顿</tspan><tspan dx="6">Boston</tspan></text>
+<text x="1542.9" y="145.7" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">neuroscience program</text>
+<text x="1519.1" y="200.4" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">纽约</tspan><tspan dx="6">New York</tspan></text>
+<text x="1519.1" y="217.4" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">film scoring program</text>
+</g>
+</svg>
+<svg class="map-asia" viewBox="0 95 372 285" role="img" aria-label="Map of East Asia: Harbin, Changchun, Beijing, Henan, Sichuan, Seoul, Kyoto, Tokyo, Taipei and Hong Kong" style="width: 100%; height: auto"><use href="#mapall"></use></svg>
+<ul class="map-list" style="margin: 0; padding: 0; list-style: none; flex-direction: column">
+<li style="padding: 10px 0; border-top: 1px solid var(--line)">Cupertino <span style="color: var(--ink2)">grew up</span></li>
+<li style="padding: 10px 0; border-top: 1px solid var(--line)">Los Angeles <span style="color: var(--ink2)">here now</span></li>
+<li style="padding: 10px 0; border-top: 1px solid var(--line)">Boston <span style="color: var(--ink2)">neuroscience program</span></li>
+<li style="padding: 10px 0; border-top: 1px solid var(--line)">New York <span style="color: var(--ink2)">film scoring program</span></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; color: var(--ink2)">
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="28" height="8" aria-hidden="true"><path d="M1 4 H27" stroke-width="1.6" stroke-dasharray="3 5" style="stroke: var(--ink)"></path></svg>Routes to LA</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="28" height="8" aria-hidden="true"><path d="M1 4 H27" stroke-width="1.8" stroke-dasharray="3 5" style="stroke: var(--red)"></path></svg>My mom's family, from Henan and Sichuan to Beijing</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle></svg>Places I've traveled</span>
+</div>
+</section>
+
+<footer style="position: relative; overflow: hidden; background: var(--pond); border-top: 1px solid var(--line)">
+<p style="position: absolute; left: clamp(20px, 5.5vw, 80px); top: 14px; margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--ink2); z-index: 1">After the pond at CUHK</p>
+<div aria-hidden="true" style="position: relative; height: 300px">
+<svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="none" stroke-width="1" style="stroke: var(--ink); opacity: .14">
+<circle cx="300" cy="120" r="26"></circle><circle cx="300" cy="120" r="52"></circle><circle cx="300" cy="120" r="84"></circle>
+<circle cx="1080" cy="190" r="20"></circle><circle cx="1080" cy="190" r="44"></circle>
+<circle cx="760" cy="70" r="14"></circle><circle cx="760" cy="70" r="34"></circle>
+</g>
+</svg>
+<div class="swim" style="offset-path: path('M -260 110 C 160 30, 420 210, 720 130 S 1220 40, 1500 150 S 1800 200, 2600 140'); animation-duration: 60s; animation-delay: -9s"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/koi-1.webp" alt="" style="width: 210px"></div>
+<div class="swim" style="offset-path: path('M 2600 170 C 1800 240, 1500 250, 1300 200 S 900 120, 700 190 S 240 250, -300 120'); animation-duration: 78s; animation-delay: -44s"><img loading="lazy" decoding="async" class="back" src="/archive/2026-11-28/img/koi-2.webp" alt="" style="width: 232px"></div>
+<div class="swim rise" style="offset-path: path('M 360 250 C 560 200, 760 120, 980 150 S 1240 230, 1360 180'); animation-duration: 30s; animation-delay: -6s"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/koi-3.webp" alt="" style="width: 132px"></div>
+<div class="swim" style="offset-path: path('M -260 230 C 300 270, 700 180, 1000 230 S 1600 280, 2600 200'); animation-duration: 70s; animation-delay: -58s"><img loading="lazy" decoding="async" src="/archive/2026-11-28/img/koi-4.webp" alt="" style="width: 180px"></div>
+<div class="swim" style="offset-path: path('M 2600 60 C 2000 30, 1500 120, 1100 80 S 500 30, -300 90'); animation-duration: 92s; animation-delay: -20s"><img loading="lazy" decoding="async" class="back" src="/archive/2026-11-28/img/koi-5.webp" alt="" style="width: 196px"></div>
+<div class="swim rise" style="offset-path: path('M 1500 40 C 1300 90, 1100 160, 900 120 S 640 60, 520 110'); animation-duration: 36s; animation-delay: -22s"><img loading="lazy" decoding="async" class="back" src="/archive/2026-11-28/img/koi-6.webp" alt="" style="width: 150px"></div>
+</div>
+
+<div class="foot-grid" style="position: relative; padding: 8px clamp(20px, 5.5vw, 80px) 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.5fr); gap: 40px 56px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2)">Here</p>
+<p data-tz="America/Los_Angeles" style="margin: 0; font-size: 44px; font-weight: 400; line-height: 1.1; font-variant-numeric: tabular-nums">&nbsp;</p>
+<p style="margin: 0; color: var(--ink2)">Bay Area and Los Angeles</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2)">There</p>
+<p data-tz="Asia/Shanghai" style="margin: 0; font-size: 44px; font-weight: 400; line-height: 1.1; font-variant-numeric: tabular-nums">&nbsp;</p>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 15px">
+
+<p style="margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap"><span class="zh" style="font-weight: 600">香港</span><span>Hong Kong</span><span data-sun="22.32,114.17" style="color: var(--ink2); font-variant-numeric: tabular-nums"></span></p>
+
+<p style="margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap"><span class="zh" style="font-weight: 600">北京</span><span>Beijing</span><span data-sun="39.9,116.41" style="color: var(--ink2); font-variant-numeric: tabular-nums"></span></p>
+
+<p style="margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap"><span class="zh" style="font-weight: 600">长春</span><span>Changchun</span><span data-sun="43.82,125.32" style="color: var(--ink2); font-variant-numeric: tabular-nums"></span></p>
+
+</div>
+</div>
+<div style="position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px 22px; box-shadow: 0 6px 18px rgba(0,0,0,.05)">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-right: 4px">
+<p style="margin: 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2)">Say hello</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Message me on LinkedIn or Instagram. I'm always up for a coffee chat.</p>
+<p style="margin: auto 0 0; font-size: 13px; color: var(--ink2)">Richard</p>
+</div>
+<div style="display: flex; flex-direction: column; border-left: 1px solid var(--line); padding-left: 18px">
+<span class="zh" aria-hidden="true" style="align-self: flex-end; width: 38px; height: 46px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--red); color: var(--redtext); font-weight: 900; font-size: 22px; margin-bottom: 6px">时</span>
+<button type="button" id="email" data-u="gnahzihsdrahcir" data-d="moc.liamg" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); margin: 0; padding: 0; border-top: 0; border-left: 0; border-right: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer">Email <span style="margin-left: 8px; font-size: 13px; color: var(--ink2)">tap to show</span></button>
+<a href="https://richardshizhang.substack.com/" rel="me" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line)">Substack</a>
+<a href="https://www.instagram.com/richardshizhang/" rel="me" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line)">Instagram</a>
+<a href="https://github.com/richardshizhang" rel="me" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line)">GitHub</a>
+<a href="https://www.linkedin.com/in/richardshizhang/" rel="me" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line)">LinkedIn</a>
+</div>
+</div>
+</div>
+<p style="position: relative; margin: 0; padding: 16px clamp(20px, 5.5vw, 80px) 28px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink2)">Updated fall 2026, week 12</p>
+</footer>
+<div class="player dock" id="dock" role="region" aria-label="Music player"></div>
+<div class="sky" aria-hidden="true">
+<img class="fly inkdark" src="/archive/2026-11-28/img/swallow-flying.webp" alt="" style="width: 110px; offset-path: path('M -160 560 C 300 520, 600 300, 900 260 S 1500 200, 2600 60'); animation-duration: 46s; animation-delay: -1s">
+<img class="fly inkdark back" src="/archive/2026-11-28/img/swallow-flying.webp" alt="" style="width: 56px; offset-path: path('M 2600 170 C 1600 250, 1000 110, 500 190 S -100 290, -240 250'); animation-duration: 39s; animation-delay: -24s">
+<img class="fly inkdark back" src="/archive/2026-11-28/img/swallow-flying.webp" alt="" style="width: 82px; offset-path: path('M 2600 900 C 1600 1000, 1100 1200, 700 1150 S 200 1000, -240 1100'); animation-duration: 58s; animation-delay: -27s">
+<img class="fly inkdark back" src="/archive/2026-11-28/img/swallow-flying.webp" alt="" style="width: 66px; offset-path: path('M 2600 940 C 1600 1040, 1100 1240, 700 1190 S 200 1040, -240 1140'); animation-duration: 58s; animation-delay: -26.4s">
+<img class="fly inkdark" src="/archive/2026-11-28/img/swallow-flying.webp" alt="" style="width: 92px; offset-path: path('M -160 2100 C 400 2000, 800 1700, 1200 1650 S 1900 1500, 2600 1400'); animation-duration: 71s; animation-delay: -52s">
+<img class="fly inkdark back" src="/archive/2026-11-28/img/swallow-flying.webp" alt="" style="width: 100px; offset-path: path('M 2600 2300 C 1800 2500, 1200 2800, 700 2700 S 100 2500, -240 2600'); animation-duration: 84s; animation-delay: -70s">
+</div>
+</div>
+
+<script>
+// ---------- Music: the swallows on the staff and the track list share one player ----------
+// Keep in the same order as the swallows and track rows in the Music section.
+var TRACKS = [
+  { title: "All the Time", note: "Main theme", src: "/assets/music/01-all-the-time.m4a", dur: 42.36,
+    peaks: [66,59,64,55,52,51,53,95,71,61,86,98,75,63,97,46,29,38,38,36,49,70,62,56,67,69,49,41,56,56,66,77,78,66,68,80,73,63,53,54,56,56,55,56,76,67,38,32,30,33,57,47,66,45,39,79,79,60,43,50,38,36,50,64,67,52,62,74,57,46,45,50,75,75,80,74,91,69,77,61,59,59,48,43,68,65,58,54,51,56,56,99,86,88,75,61,57,52,79,63,50,37,31,30,30,82,64,51,37,33,31,28,30,43,47,48,48,51,55,55,35,43,46,33,45,36,31,42,40,32,30,29,29,40,44,54,58,57,63,48,42,46,49,30,5,4,2,2,2,1,1,1,1,1,0,0,0,0,0,0] },
+  { title: "Where the River Flows", note: "Cue 5m4", src: "/assets/music/02-where-the-river-flows.m4a", dur: 84.01,
+    peaks: [0,2,3,3,8,18,8,16,15,24,31,30,21,28,26,39,30,37,41,44,49,52,55,56,61,85,49,57,67,48,68,64,45,42,27,44,37,36,46,48,44,44,55,64,43,42,42,46,54,50,75,58,59,54,44,36,40,39,33,27,44,21,48,47,36,29,43,66,80,50,50,64,49,49,63,76,77,80,84,66,71,56,46,43,49,54,42,28,48,49,58,40,58,62,60,48,52,61,60,50,40,67,80,70,56,56,61,37,61,39,46,39,53,77,99,60,83,47,58,66,52,62,72,56,59,61,65,42,43,54,58,65,54,46,45,42,41,27,26,15,10,9,5,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+  { title: "Weight of the World", note: "featuring Sinchana Nama", src: "/assets/music/03-weight-of-the-world.m4a", dur: 148.37,
+    peaks: [21,14,3,6,29,23,13,8,12,49,58,37,22,53,60,55,43,37,39,30,43,75,76,72,65,56,79,78,77,60,70,63,53,74,68,73,82,77,67,56,75,76,79,73,63,70,67,69,64,69,67,74,63,62,59,39,63,85,73,60,71,71,67,71,73,56,71,68,62,47,62,62,54,54,54,78,84,73,64,55,83,82,86,50,56,69,68,57,50,71,72,92,50,35,83,82,62,73,70,72,82,80,60,77,78,61,78,67,73,68,71,76,77,81,74,82,75,65,80,85,88,72,83,77,66,76,68,71,72,79,75,86,92,66,85,85,99,83,54,75,81,82,41,62,77,86,88,27,92,77,94,47,13,11,10,5,1,0,0,0] },
+  { title: "A Center", note: "Based on the Ha Jin poem", src: "/assets/music/04-a-center.m4a", dur: 99.24,
+    peaks: [0,0,0,0,21,28,20,43,36,24,42,45,45,40,49,26,22,24,23,24,28,34,36,34,26,28,25,23,40,38,29,41,37,41,44,30,32,41,57,34,53,53,34,21,25,24,25,28,26,21,27,26,28,26,27,27,33,32,33,24,18,18,25,14,11,25,52,76,51,42,39,61,55,58,65,28,34,30,26,21,15,46,33,33,28,60,70,46,9,80,78,95,68,39,49,99,80,68,72,31,77,67,47,43,37,33,76,43,42,47,12,42,43,56,58,48,50,57,66,83,71,46,72,47,48,49,27,29,47,53,35,16,53,65,58,51,79,78,33,54,52,37,52,23,29,42,50,35,32,34,12,26,35,48,50,50,44,37,20,2] },
+  { title: "Fun and Games", note: "Harker Orchestra Senior Piece", src: "/assets/music/05-fun-and-games.m4a", dur: 281.17,
+    peaks: [43,48,55,57,25,12,27,38,71,44,42,54,82,85,97,81,71,75,90,69,75,97,92,77,32,30,28,27,29,36,32,29,33,31,24,25,38,41,47,71,64,63,60,56,57,50,70,78,78,72,76,69,67,70,59,68,64,59,45,52,46,48,47,51,36,45,45,52,57,51,57,86,88,76,80,84,85,79,43,39,38,29,36,34,47,58,51,33,42,58,65,81,99,92,90,98,85,91,69,63,32,30,55,33,32,46,44,46,26,37,44,43,43,41,32,27,26,33,30,37,40,45,49,49,55,56,48,47,32,49,39,35,34,36,31,32,29,32,35,36,25,19,51,57,79,77,68,68,68,69,56,47,72,92,92,88,89,83,58,1] },
+  { title: "Adventure Fantasy Game Theme", note: "With the forest day and night loop", src: "/assets/music/06-adventure-fantasy-game-theme.m4a", dur: 160.59,
+    peaks: [58,61,63,65,44,37,37,36,58,60,62,66,56,37,37,38,67,68,73,72,48,47,47,51,57,58,58,53,34,40,31,57,74,75,91,93,81,74,76,83,95,77,92,91,99,95,91,92,82,83,70,57,49,43,7,1,22,18,23,25,23,25,20,25,34,27,30,29,37,28,30,27,25,21,22,28,32,36,26,28,32,27,27,36,28,27,30,23,29,36,24,25,25,26,30,34,27,30,23,26,34,47,40,32,28,27,45,57,41,38,53,38,39,58,46,43,62,54,34,61,61,31,53,56,29,60,53,45,65,59,52,49,58,44,33,54,45,23,57,50,38,57,59,32,60,68,35,49,45,32,50,52,46,49,62,46,33,7,2,0] },
+  { title: "Sorcerer Smackdown", note: "Character select", src: "/assets/music/07-sorcerer-smackdown.m4a", dur: 68.59,
+    peaks: [70,67,73,61,71,64,72,59,69,63,73,63,70,61,71,60,81,70,89,87,83,86,82,63,73,69,58,61,54,61,80,73,82,75,81,70,74,63,73,59,73,68,75,66,77,66,80,66,76,71,80,69,76,71,74,68,74,68,75,64,71,67,75,63,75,69,76,66,70,64,76,62,76,69,78,64,72,61,75,68,75,68,76,64,72,67,78,63,78,73,83,76,78,73,81,68,64,61,41,30,34,19,38,31,41,42,40,35,31,20,33,31,40,42,38,32,33,40,35,40,40,39,36,34,42,49,52,48,41,56,38,40,42,39,56,39,47,40,39,34,37,16,51,20,72,60,60,62,60,56,57,55,57,66,88,77,96,99,97,77] },
+  { title: "Networking", note: "A joke song", src: "/assets/music/08-networking.m4a", dur: 218.41,
+    peaks: [49,53,71,33,51,42,60,52,56,40,53,39,62,66,72,54,59,55,57,64,52,53,75,73,45,71,58,71,50,70,73,47,70,70,64,85,83,75,93,80,86,70,50,57,74,64,76,62,49,62,81,66,67,64,63,90,75,82,62,80,54,82,84,76,84,69,63,77,68,51,65,65,39,75,75,48,31,22,52,45,19,26,38,47,70,51,71,51,33,58,42,62,40,49,31,41,26,35,26,41,20,60,52,44,39,38,22,23,74,85,92,78,64,54,99,83,90,80,79,64,83,80,64,74,61,94,90,99,77,86,73,68,66,72,86,75,54,76,70,54,63,74,50,65,75,54,50,72,62,58,70,66,47,70,60,49,52,25,11,0] }
+];
+
+// ---------- Music player ----------
+// One Audio for the whole page. The swallows, the track rows, the card under the staff and the dock
+// all start, pause and seek the same piece, and all redraw from the same state.
+(function () {
+  var site = document.getElementById("site");
+  var nowPlaying = document.getElementById("now-playing");
+  var buttons = document.querySelectorAll("[data-track]");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var audio = null;
+  var current = 0;      // the piece the players show; the first one is cued before anything plays
+  var loaded = null;    // the piece whose file is in the Audio
+  var startAt = 0;      // where the cued piece will start, if it was seeked before it was loaded
+  var pending = null;   // a seek made before the file's metadata arrived
+  var failed = false;   // the loaded file couldn't be played
+  var dismissed = false; // the dock was closed; playing anything brings it back
+  var cardSeen = true;  // at least half of the card under the staff is on screen
+  var colors = {};
+  var raf = 0;
+
+  // Sound that starts, stops or jumps at full level clicks. So it fades in when it starts, fades out
+  // before it pauses, and dips out and back in around a skip or a change of piece.
+  var FADE_IN = 0.08, FADE_OUT = 0.15, DIP = 0.04; // seconds
+  var actx = null, gain = null, stepper = 0;
+  var fading = 0;       // the timer that settles things once the sound has faded out
+  var want = false;     // whether the sound should come back after that
+  var swap = false;     // the file changes to the loaded piece after that
+
+  var ICON_PLAY = '<svg class="pl-play" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.6 L10.4 6 L3.2 10.4 Z" fill="currentColor"/></svg>';
+  var ICON_PAUSE = '<svg class="pl-pause" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"/></svg>';
+  var ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5 L11.5 11.5 M11.5 2.5 L2.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  // While the sound is fading out, the controls already show what comes next.
+  function isPlaying() { return !!(audio && loaded !== null && !failed && (fading ? want : !audio.paused)); }
+
+  // Where the shown piece is, in seconds, and how long it is.
+  function position() {
+    var t = TRACKS[current], live = audio && loaded === current;
+    var dur = live && isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (t.dur || 0);
+    var at = live ? (pending != null ? pending : audio.currentTime) : startAt;
+    return { dur: dur, at: clamp(at || 0, 0, dur) };
+  }
+
+  function makeAudio() {
+    audio = new Audio();
+    audio.preload = "auto";
+    ["play", "pause", "ended", "seeked", "durationchange"].forEach(function (type) {
+      audio.addEventListener(type, render);
+    });
+    audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("loadedmetadata", function () {
+      if (pending != null) { var t = pending; pending = null; audio.currentTime = t; }
+      render();
+    });
+    audio.addEventListener("ended", function () { say("Finished " + TRACKS[loaded].title + "."); });
+    audio.addEventListener("error", function () {
+      if (!audio.getAttribute("src")) return;
+      failed = true;
+      say("Couldn't play " + TRACKS[loaded].title + ".");
+      render();
+    });
+    // Bring the sound up once it's actually coming out: when playback starts or resumes after
+    // buffering, or when a skip lands with enough of the file to carry on.
+    audio.addEventListener("playing", function () { if (!fading) level(1, FADE_IN); });
+    audio.addEventListener("seeked", function () { if (!fading && !audio.paused && audio.readyState >= 3) level(1, FADE_IN); });
+    audio.addEventListener("waiting", function () { if (!fading) level(0, 0); });
+    route();
+  }
+
+  // Play through a Web Audio gain, so fades are smooth to the sample and work on iPhones,
+  // which ignore audio.volume. Without Web Audio, audio.volume is stepped instead.
+  function route() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      // so the iPhone's silent switch doesn't mute the music, as it would other web audio
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      var ctx = new AC(), g = ctx.createGain();
+      g.connect(ctx.destination);
+      ctx.createMediaElementSource(audio).connect(g);
+      actx = ctx;
+      gain = g;
+    } catch (_) {}
+  }
+
+  // Ramp the level to v (0 to 1) over secs, starting from wherever it is now. A Web Audio ramp
+  // starts at the previous scheduled point, so each one is pinned to the level it has reached.
+  var ramp = { a: 1, b: 1, t0: 0, t1: 0 };
+  function level(v, secs) {
+    if (gain) {
+      var g = gain.gain, now = actx.currentTime, r = ramp;
+      var from = now >= r.t1 ? r.b : r.a + (r.b - r.a) * Math.max(0, now - r.t0) / (r.t1 - r.t0);
+      g.cancelScheduledValues(now);
+      g.setValueAtTime(secs ? from : v, now);
+      if (secs) g.linearRampToValueAtTime(v, now + secs);
+      ramp = { a: secs ? from : v, b: v, t0: now, t1: now + secs };
+      return;
+    }
+    clearInterval(stepper);
+    var from = audio.volume, t0 = performance.now();
+    if (!secs) { audio.volume = v; return; }
+    stepper = setInterval(function () {
+      var f = Math.min(1, (performance.now() - t0) / (secs * 1000));
+      audio.volume = from + (v - from) * f;
+      if (f === 1) clearInterval(stepper);
+    }, 4);
+  }
+
+  function fadeOut(secs) {
+    level(0, secs);
+    fading = setTimeout(settle, secs * 1000 + 20);
+  }
+
+  // The sound has faded out: change the file or apply the skip, then pause or carry on.
+  function settle() {
+    fading = 0;
+    if (swap) {
+      swap = false;
+      if (!(pending > 0)) pending = null; // where the new piece starts; applied when its metadata arrives
+      audio.src = TRACKS[loaded].src;
+      if (want) start();
+    } else {
+      if (pending != null) { var t = pending; pending = null; audio.currentTime = t; }
+      if (!want) audio.pause(); // otherwise it comes back up when the skip lands
+    }
+    render();
+  }
+
+  // Start the file from silence; the "playing" event fades it in.
+  function start() {
+    level(0, 0);
+    var src = audio.src, p = audio.play();
+    if (p && p.catch) p.catch(function (err) {
+      // A newer track or a pause cancels this play; anything else means it couldn't start.
+      if (err && err.name === "AbortError") return;
+      if (audio.src === src) audio.pause();
+      render();
+    });
+  }
+
+  function play() {
+    want = true;
+    if (actx && actx.state !== "running") actx.resume();
+    if (fading) {
+      // Only a pause was fading out: turn round. A skip or a change of piece carries on and comes back.
+      if (!swap && pending == null) { clearTimeout(fading); fading = 0; level(1, FADE_IN); }
+    } else if (audio.paused) start();
+    render();
+  }
+
+  // Fade out, then pause. The controls show it paused straight away.
+  function stop() {
+    want = false;
+    if (!fading && audio && !audio.paused) fadeOut(FADE_OUT);
+    render();
+  }
+
+  function load(i, at) {
+    if (!audio) makeAudio();
+    current = i;
+    loaded = i;
+    startAt = 0;
+    failed = false;
+    pending = at > 0 ? at : 0;
+    want = true;
+    if (actx && actx.state !== "running") actx.resume();
+    swap = true;
+    if (!fading) { if (audio.paused) settle(); else fadeOut(FADE_OUT); }
+    var t = TRACKS[i];
+    say("Now playing " + t.title + (t.note ? ", " + t.note.charAt(0).toLowerCase() + t.note.slice(1) : "") + ".");
+    players.forEach(function (p) { p.reveal = still.matches ? 0 : performance.now(); p.path = null; });
+    render();
+  }
+
+  function toggle(i) {
+    dismissed = false;
+    if (loaded === i && !failed) {
+      if (isPlaying()) stop(); else play();
+      return;
+    }
+    load(i, i === current ? startAt : 0);
+  }
+
+  // Seek the shown piece. A click or drag also starts it; the keyboard only moves the playhead.
+  function seek(at, andPlay) {
+    var pos = position();
+    at = clamp(at, 0, pos.dur);
+    if (loaded !== current || failed) {
+      if (andPlay) { dismissed = false; load(current, at); }
+      else { startAt = at; paint(); }
+      return;
+    }
+    // Before the metadata arrives, or while the sound is fading out, the skip waits.
+    if (audio.readyState < 1 || fading) pending = at;
+    else if (!audio.paused) { pending = at; want = true; fadeOut(DIP); }
+    else audio.currentTime = at;
+    if (andPlay && !isPlaying()) { dismissed = false; play(); }
+    render();
+  }
+
+  function say(text) { nowPlaying.textContent = text; }
+
+  // ---- the two players: the card under the staff and the dock ----
+  function build(root, docked) {
+    root.innerHTML =
+      '<button type="button" class="pl-toggle">' + ICON_PLAY + ICON_PAUSE + '</button>' +
+      '<p class="pl-title">' + (docked ? '<a class="pl-name" href="#music"></a>' : '<span class="pl-name"></span>') +
+        '<span class="pl-note"></span></p>' +
+      '<div class="pl-wave" role="slider" tabindex="0" aria-valuemin="0"><canvas></canvas><span class="pl-tip" hidden></span></div>' +
+      '<p class="pl-times" aria-hidden="true"><span class="pl-at"></span><span class="pl-dur"></span></p>' +
+      (docked ? '<button type="button" class="pl-close" aria-label="Pause and close the player">' + ICON_CLOSE + '</button>' : "");
+    function $(sel) { return root.querySelector(sel); }
+    var p = {
+      root: root, docked: docked, toggle: $(".pl-toggle"), name: $(".pl-name"), note: $(".pl-note"),
+      wave: $(".pl-wave"), canvas: $("canvas"), tip: $(".pl-tip"), at: $(".pl-at"), dur: $(".pl-dur"),
+      w: 0, h: 0, dpr: 1, path: null, pathKey: "", drag: null, hover: null, reveal: 0, shown: !docked, text: {}
+    };
+    p.ctx = p.canvas.getContext("2d");
+    p.toggle.addEventListener("click", function () { toggle(current); });
+
+    function fraction(e) {
+      var r = p.wave.getBoundingClientRect();
+      return r.width ? clamp((e.clientX - r.left) / r.width, 0, 1) : 0;
+    }
+    p.wave.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      p.drag = fraction(e);
+      try { p.wave.setPointerCapture(e.pointerId); } catch (_) {}
+      paint();
+    });
+    p.wave.addEventListener("pointermove", function (e) {
+      var f = fraction(e);
+      if (p.drag != null) p.drag = f;
+      p.hover = e.pointerType === "mouse" ? f : null;
+      paint();
+    });
+    p.wave.addEventListener("pointerup", function () {
+      if (p.drag == null) return;
+      var f = p.drag;
+      p.drag = null;
+      seek(f * position().dur, true);
+    });
+    p.wave.addEventListener("pointercancel", function () { p.drag = null; p.hover = null; paint(); });
+    p.wave.addEventListener("pointerleave", function () { if (p.drag == null) { p.hover = null; paint(); } });
+    p.wave.addEventListener("keydown", function (e) {
+      var pos = position(), steps = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -30, PageUp: 30 };
+      var to = e.key in steps ? pos.at + steps[e.key] : e.key === "Home" ? 0 : e.key === "End" ? pos.dur : null;
+      if (to == null) return;
+      e.preventDefault();
+      seek(to, false);
+    });
+
+    if (docked) {
+      $(".pl-close").addEventListener("click", function () {
+        stop();
+        dismissed = true;
+        render();
+        players[0].toggle.focus({ preventScroll: true });
+      });
+    }
+
+    new ResizeObserver(function () {
+      var r = p.wave.getBoundingClientRect();
+      p.dpr = window.devicePixelRatio || 1;
+      p.w = r.width;
+      p.h = r.height;
+      p.canvas.width = Math.round(r.width * p.dpr);
+      p.canvas.height = Math.round(r.height * p.dpr);
+      p.path = null;
+      paint();
+    }).observe(p.wave);
+    return p;
+  }
+
+  // The waveform as one brush stroke: thick where the piece is loud, thin where it's quiet,
+  // tapered at both ends, with a little unevenness so it reads as ink rather than a chart.
+  function strokePath(p) {
+    var peaks = TRACKS[current].peaks, key = current + ":" + p.w + "x" + p.h;
+    if (p.path && p.pathKey === key) return p.path;
+    var path = new Path2D(), w = p.w, mid = p.h / 2;
+    if (peaks && peaks.length > 1) {
+      var thin = 1.2, thick = p.h / 2 - 1, n = peaks.length, top = [], bottom = [];
+      for (var x = 0; x <= w; x += 2) {
+        var u = (x / w) * (n - 1), k = Math.floor(u), f = u - k;
+        var level = (peaks[k] * (1 - f) + (peaks[Math.min(k + 1, n - 1)] || 0) * f) / 99;
+        var taper = Math.min(1, x / 10, (w - x) / 10);
+        var half = (thin + (thick - thin) * level) * Math.max(taper, 0.15);
+        top.push([x, mid - half * (1 + 0.05 * Math.sin(x * 0.37 + current))]);
+        bottom.push([x, mid + half * (1 + 0.05 * Math.sin(x * 0.23 + 2 * current))]);
+      }
+      path.moveTo(top[0][0], top[0][1]);
+      top.forEach(function (pt) { path.lineTo(pt[0], pt[1]); });
+      for (var j = bottom.length - 1; j >= 0; j--) path.lineTo(bottom[j][0], bottom[j][1]);
+      path.closePath();
+    } else {
+      // No peaks for this piece: a plain bar.
+      var r = 2;
+      path.moveTo(r, mid - r);
+      path.lineTo(w - r, mid - r);
+      path.arc(w - r, mid, r, -Math.PI / 2, Math.PI / 2);
+      path.lineTo(r, mid + r);
+      path.arc(r, mid, r, Math.PI / 2, Math.PI * 1.5);
+      path.closePath();
+    }
+    p.path = path;
+    p.pathKey = key;
+    return path;
+  }
+
+  function draw(p, pos, now) {
+    var ctx = p.ctx, w = p.w, h = p.h;
+    if (!w || !h) return;
+    var frac = p.drag != null ? p.drag : pos.dur ? pos.at / pos.dur : 0, x = frac * w;
+    var path = strokePath(p);
+    var reveal = p.reveal ? Math.min(1, (now - p.reveal) / 450) : 1;
+    if (reveal >= 1) p.reveal = 0;
+    ctx.setTransform(p.dpr, 0, 0, p.dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w * (1 - Math.pow(1 - reveal, 3)), h);
+    ctx.clip();
+    ctx.globalAlpha = 0.24;
+    ctx.fillStyle = colors.ink;
+    ctx.fill(path);
+    ctx.restore();
+    if (x > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, x, h);
+      ctx.clip();
+      ctx.fillStyle = colors.red;
+      ctx.fill(path);
+      ctx.restore();
+    }
+    ctx.fillStyle = colors.ink;
+    if (p.hover != null && p.drag == null) {
+      ctx.globalAlpha = 0.45;
+      ctx.fillRect(Math.round(p.hover * w) - 0.5, 0, 1, h);
+      ctx.globalAlpha = 1;
+    }
+    if (loaded === current || frac > 0) ctx.fillRect(clamp(x - 1, 0, w - 2), 0, 2, h);
+  }
+
+  function setText(p, key, el, text) { if (p.text[key] !== text) { el.textContent = text; p.text[key] = text; } }
+  function setAttr(p, key, value) { if (p.text[key] !== value) { p.wave.setAttribute(key, value); p.text[key] = value; } }
+
+  // Redraw the moving parts: times, slider values, waveform.
+  function paint() {
+    var pos = position(), now = performance.now();
+    players.forEach(function (p) {
+      var at = p.drag != null ? p.drag * pos.dur : pos.at;
+      setText(p, "at", p.at, fmt(at));
+      setText(p, "dur", p.dur, fmt(pos.dur));
+      setAttr(p, "aria-valuemax", String(Math.round(pos.dur)));
+      setAttr(p, "aria-valuenow", String(Math.floor(at)));
+      setAttr(p, "aria-valuetext", fmt(at) + " of " + fmt(pos.dur));
+      if (p.hover != null) {
+        p.tip.hidden = false;
+        p.tip.textContent = fmt(p.hover * pos.dur);
+        p.tip.style.left = clamp(p.hover * p.w, 18, p.w - 18) + "px";
+      } else p.tip.hidden = true;
+      if (p.shown) draw(p, pos, now);
+    });
+    loop();
+  }
+
+  function loop() {
+    if (raf) return;
+    var busy = players.some(function (p) { return p.shown && (p.reveal || p.drag != null || isPlaying()); });
+    if (busy) raf = requestAnimationFrame(function () { raf = 0; paint(); });
+  }
+
+  // Redraw everything that depends on which piece is loaded and whether it's playing.
+  function render() {
+    var on = isPlaying(), t = TRACKS[current];
+    buttons.forEach(function (b) {
+      var i = Number(b.dataset.track), sing = on && i === loaded;
+      b.classList.toggle("sing", sing);
+      b.setAttribute("aria-pressed", sing ? "true" : "false");
+      b.setAttribute("aria-label", (sing ? "Pause " : "Play ") + TRACKS[i].title);
+    });
+    players.forEach(function (p) {
+      p.root.classList.toggle("sing", on);
+      p.toggle.setAttribute("aria-label", (on ? "Pause " : "Play ") + t.title);
+      p.name.textContent = t.title;
+      p.note.textContent = failed && loaded === current ? "Couldn't load this piece." : (t.note || "");
+      setAttr(p, "aria-label", "Position in " + t.title);
+    });
+    var dock = players[1], show = loaded !== null && !cardSeen && !dismissed;
+    if (dock.shown !== show) {
+      dock.shown = show;
+      dock.root.classList.toggle("on", show);
+      document.documentElement.classList.toggle("dock-on", show);
+    }
+    paint();
+  }
+
+  var players = [build(document.getElementById("player"), false), build(document.getElementById("dock"), true)];
+
+  function readColors() {
+    var cs = getComputedStyle(site);
+    colors.ink = cs.getPropertyValue("--ink").trim() || "#1B1B1A";
+    colors.red = cs.getPropertyValue("--redtext").trim() || "#A32A22";
+  }
+  readColors();
+  new MutationObserver(function () { readColors(); paint(); }).observe(site, { attributes: true, attributeFilter: ["class"] });
+
+  new IntersectionObserver(function (entries) {
+    var e = entries[entries.length - 1];
+    players[0].shown = e.isIntersecting;
+    cardSeen = e.intersectionRatio >= 0.5;
+    render();
+  }, { threshold: [0, 0.5, 1] }).observe(players[0].root);
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { toggle(Number(b.dataset.track)); });
+  });
+  render();
+})();
+
+// ---------- City clock in the hero ----------
+// Hovering with a mouse, tapping, or Enter/Space flips it, departure-board style, to the next place,
+// and the sky repaints for that city's hour. One full lap brings it back to Los Angeles.
+(function () {
+  var site = document.getElementById("site");
+  var btn = document.getElementById("cityclock"), said = document.getElementById("cityclock-said");
+  if (!btn) return;
+  var CITIES = [
+    { code: "LAX", city: "Los Angeles", zh: "洛杉矶", tz: "America/Los_Angeles" },
+    { code: "SJC", city: "Cupertino", zh: "库比蒂诺", tz: "America/Los_Angeles" },
+    { code: "JFK", city: "New York", zh: "纽约", tz: "America/New_York" },
+    { code: "HKG", city: "Hong Kong", zh: "香港", tz: "Asia/Hong_Kong" },
+    { code: "PEK", city: "Beijing", zh: "北京", tz: "Asia/Shanghai" },
+    { code: "CGQ", city: "Changchun", zh: "长春", tz: "Asia/Shanghai" }
+  ];
+  var KEYS = ["code", "city", "zh", "time"];
+  var FLIP_MS = 600, STEP_MS = 45;
+  // While a letter is still flipping it shows another of the same kind: capital, small letter, digit or character.
+  var POOLS = [
+    [/[A-Z]/, "ABCDEFGHIJKLMNOPQRSTUVWXYZ"],
+    [/[a-z]/, "abcdefghijklmnopqrstuvwxyz"],
+    [/[0-9]/, "0123456789"],
+    [/[一-鿿]/, "时日月年天地人和山水风云雨春夏秋冬东南西北作乐社文我"]
+  ];
+  var el = {};
+  KEYS.forEach(function (k) { el[k] = btn.querySelector(".cc-" + k); });
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var at = 0, flipping = false, timer = 0;
+
+  function timeIn(tz) {
+    var h = hourIn(tz), hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+    return ((hh + 11) % 12 + 1) + ":" + (mm < 10 ? "0" : "") + mm + " " + (hh < 12 ? "AM" : "PM");
+  }
+  function words(c) { return { code: c.code, city: c.city, zh: c.zh, time: timeIn(c.tz) }; }
+  function paint(w) { KEYS.forEach(function (k) { el[k].textContent = w[k]; }); }
+  function spoken(c) { return c.city + ", " + timeIn(c.tz); }
+  function label() { btn.setAttribute("aria-label", spoken(CITIES[at]) + ". Show the next city's time"); }
+
+  // Letters before `landed` are final; the rest show a stand-in that changes every STEP_MS.
+  function scramble(s, landed, step) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i), pool = null;
+      for (var j = 0; j < POOLS.length; j++) if (POOLS[j][0].test(ch)) pool = POOLS[j][1];
+      if (!pool || i < landed) { out += ch; continue; }
+      var r = (Math.imul(i + 1, 2654435761) ^ Math.imul(step + 1, 40503)) >>> 0;
+      out += pool.charAt(r % pool.length);
+    }
+    return out;
+  }
+
+  function flip() {
+    if (flipping) return;
+    at = (at + 1) % CITIES.length;
+    var c = CITIES[at], to = words(c);
+    window.sceneZone = c.tz;
+    setSceneTime(site);
+    label();
+    said.textContent = spoken(c);
+    if (still.matches) { paint(to); return; }
+    flipping = true;
+    var start = performance.now(), total = 0, done = false;
+    KEYS.forEach(function (k) { total += to[k].length; });
+    function finish() {
+      if (done) return;
+      done = true; flipping = false;
+      paint(words(CITIES[at]));
+    }
+    // Nothing lands for the first quarter, then the letters settle from left to right.
+    function frame(now) {
+      if (done) return;
+      var p = Math.min(1, (now - start) / FLIP_MS);
+      var landed = Math.floor(total * Math.max(0, (p - 0.25) / 0.75)), step = Math.floor((now - start) / STEP_MS), off = 0, w = {};
+      KEYS.forEach(function (k) { w[k] = scramble(to[k], landed - off, step); off += to[k].length; });
+      paint(w);
+      if (p < 1) requestAnimationFrame(frame);
+      else finish();
+    }
+    // If frames stall (a background tab, a hidden pane), the letters still land on time.
+    setTimeout(finish, FLIP_MS + 150);
+    frame(start);
+  }
+
+  // The hover flip is for mice only, so a tap flips once (by its click) rather than twice.
+  // A click that lands while the hover flip is still running is ignored by flip() itself.
+  btn.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") flip(); });
+  btn.addEventListener("click", flip);
+
+  // Keep the time current, on the minute.
+  function tick() {
+    clearTimeout(timer);
+    if (!flipping) paint(words(CITIES[at]));
+    label();
+    setSceneTime(site);
+    timer = setTimeout(tick, 60000 - Date.now() % 60000 + 50);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+  tick();
+})();
+
+// ---------- Footer clocks, and sunrise/sunset in China (approximate, to the minute) ----------
+(function () {
+  var site = document.getElementById("site");
+
+  function clock(tz) {
+    try {
+      return new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date());
+    } catch (e) {
+      return "";
+    }
+  }
+
+  // Solar declination + equation of time, reported in China Standard Time (UTC+8).
+  function sun(lat, lon) {
+    var now = new Date(Date.now() + 8 * 3600000);
+    var start = Date.UTC(now.getUTCFullYear(), 0, 0);
+    var n = Math.floor((now.getTime() - start) / 86400000);
+    var rad = Math.PI / 180;
+    var decl = -23.44 * Math.cos((2 * Math.PI / 365) * (n + 10));
+    var b = (2 * Math.PI * (n - 81)) / 364;
+    var eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+    var cosH = (Math.cos(90.833 * rad) - Math.sin(lat * rad) * Math.sin(decl * rad)) / (Math.cos(lat * rad) * Math.cos(decl * rad));
+    var h = Math.acos(Math.max(-1, Math.min(1, cosH))) / rad;
+    var noon = 720 - 4 * lon - eot + 480;
+    function fmt(m) {
+      m = Math.round(m);
+      var hh = Math.floor(m / 60), mm = m % 60;
+      return hh + ":" + (mm < 10 ? "0" : "") + mm;
+    }
+    return { rise: fmt(noon - 4 * h), set: fmt(noon + 4 * h) };
+  }
+
+  function tick() {
+    document.querySelectorAll("[data-tz]").forEach(function (el) {
+      el.textContent = clock(el.dataset.tz) || " ";
+    });
+    document.querySelectorAll("[data-sun]").forEach(function (el) {
+      var ll = el.dataset.sun.split(",");
+      var s = sun(Number(ll[0]), Number(ll[1]));
+      el.textContent = "sunrise " + s.rise + ", sunset " + s.set;
+    });
+    setSceneTime(site);
+  }
+
+  tick();
+  setInterval(tick, 30000);
+})();
+
+// ---------- Preloader: stays until 时 is fully drawn and the page has loaded (at most 6 s) ----------
+(function () {
+  var root = document.documentElement;
+  var loader = document.getElementById("loader");
+  var site = document.getElementById("site");
+  if (!loader) return;
+
+  // The 时 strokes start when the mullet animation loads, so the two stay in step; the last stroke lands
+  // about 3.3 s after that. MIN_MS (from that start) gives the finished character a beat before the fade.
+  // MAX_MS (from the first painted frame) stops a slow image from holding the page.
+  // A tab opened in the background waits until it's shown.
+  var MIN_MS = 3800, MAX_MS = 6000, closed = false, loaded = false, startedAt = null;
+  var fish = document.getElementById("loader-fish"), strokes = document.getElementById("loader-strokes");
+  function startStrokes() {
+    if (startedAt !== null) return;
+    startedAt = performance.now();
+    strokes.classList.add("go");
+    maybeClose();
+  }
+  root.classList.add("loading");
+  site.inert = true;
+
+  function close(fast) {
+    if (closed) return;
+    closed = true;
+    site.inert = false;
+    loader.setAttribute("aria-hidden", "true");
+    if (!loader.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      loader.classList.add("done");
+      root.classList.remove("loading");
+      setTimeout(function () { loader.remove(); }, 600);
+      return;
+    }
+    leave(fast);
+  }
+
+  // Leaving the board. The 稍候 LOADING line drops off letter by letter, the mullet dives, and the grid and the name
+  // sink into the paper. Meanwhile the board takes on the page's time of day: paper, clouds, hills, 时 and clock turn
+  // to the day, dusk or night colours. Only then do the thin clouds part to the left and right and the paper
+  // dissolves into the page, while 时 flies up into the seal in the top bar and the clock glides onto the hero's
+  // clock. About 3.4 s, or 1.9 s after Enter →.
+  function leave(fast) {
+    var k = fast ? .55 : 1, anims = [];
+    function A(el, frames, at, dur, easing) {
+      anims.push(el.animate(frames, { delay: at * k, duration: dur * k, easing: easing || "ease", fill: "both" }));
+    }
+    var RISE = "cubic-bezier(.2,.7,.2,1)", FALL = "cubic-bezier(.5,0,.9,.45)";
+    var PART = "cubic-bezier(.45,0,.25,1)", GLIDE = "cubic-bezier(.5,0,.2,1)";
+    var ps = loader.querySelectorAll(":scope > p"), name = ps[0], line = ps[1];
+    var enter = document.getElementById("loader-enter");
+    var board = loader.querySelector(":scope > div");
+    var water = fish.parentNode.querySelector("svg");
+    var clock = document.getElementById("loader-clock"), heroClock = document.getElementById("cityclock");
+    var nav = [].slice.call(document.querySelectorAll(".topbar > *"));
+    var hero = [].slice.call(document.querySelectorAll(".herotext > :not(.cc-said):not(.cityclock), .graph"));
+    var cs = getComputedStyle(site);
+    function css(n, d) { return cs.getPropertyValue(n).trim() || d; }
+    var PAPER = cs.backgroundColor, MIST = css("--mist", "#FFFFFF"), WASH = css("--wash", "#3A3B3A"), INK = css("--ink", "#1B1B1A");
+    var grid = board.children[0], glyph = board.children[1], seal = document.getElementById("seal");
+
+    // 时 stays fully written. Enter → can come before the last stroke, or the loop may have begun to fade it.
+    strokes.classList.add("go");
+    strokes.getAnimations({ subtree: true }).forEach(function (a) { a.currentTime = 5960 * .8; a.pause(); });
+
+    // 1. Each letter of 稍候 LOADING falls on its own, like ink off a brush; Enter → goes with them.
+    var letters = [];
+    (function split(el) {
+      [].slice.call(el.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) return split(n);
+        var frag = document.createDocumentFragment();
+        n.textContent.split("").forEach(function (ch) {
+          if (/\s/.test(ch)) return frag.appendChild(document.createTextNode(ch));
+          var sp = document.createElement("span");
+          sp.textContent = ch;
+          sp.style.cssText = "display:inline-block;white-space:pre";
+          frag.appendChild(sp);
+          letters.push(sp);
+        });
+        el.replaceChild(frag, n);
+      });
+    })(line);
+    letters.forEach(function (sp, i) {
+      var y = 30 + Math.random() * 16, r = (Math.random() - .5) * 18;
+      A(sp, [{ transform: "none", opacity: 1 },
+             { transform: "translateY(" + y * .35 + "px) rotate(" + r * .4 + "deg)", opacity: 1, offset: .45 },
+             { transform: "translateY(" + y + "px) rotate(" + r + "deg)", opacity: 0 }], i * 30, 480, FALL);
+    });
+    A(enter, [{ transform: "none", opacity: 1 }, { transform: "translateY(26px)", opacity: 0 }], 90, 440, FALL);
+
+    // 2. The mullet dives below its line in the water, and the line ripples out.
+    var h = fish.offsetHeight;
+    A(fish, [{ transform: "none", clipPath: "inset(0 0 0 0)" },
+             { transform: "translateY(" + h + "px)", clipPath: "inset(0 0 " + h + "px 0)" }], 120, 560, FALL);
+    A(water, [{ transform: "none", opacity: 1 }, { transform: "scaleX(1.12)", opacity: 0 }], 500, 420, "ease-out");
+
+    // 3. The grid, the faint 时 under the strokes and the name sink into the paper. The written 时 stays, to fly up
+    //    to the seal in the top bar (step 6).
+    A(grid, [{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(6px)" }], 300, 700, "ease-in");
+    A(glyph.querySelector("g[opacity]"), [{ opacity: .05 }, { opacity: 0 }], 300, 700, "ease-in");
+    A(name, [{ opacity: 1 }, { opacity: 0 }], 350, 600, "ease-in");
+    loader.style.pointerEvents = "none";
+
+    // 4. The board turns to the page's time of day: the paper to --paper, the clouds to --mist, the hills to --wash
+    //    and the clock to the hero clock's colours. In daytime that's hardly a change.
+    var TINT_AT = 200, TINT_MS = 1000, PART_AT = 1250, PART_MS = 2000, FADE_MS = 1000;
+    var span = TINT_MS + (PART_AT - TINT_AT - TINT_MS) + FADE_MS;
+    // One animation for the paper, so the tint and the fade into the page don't fight: cream, the page's paper, gone.
+    A(loader, [{ backgroundColor: "#F3EFE6", easing: "ease-in-out" },
+               { backgroundColor: PAPER, offset: TINT_MS / span },
+               { backgroundColor: PAPER, offset: (PART_AT - TINT_AT) / span, easing: "ease-in-out" },
+               { backgroundColor: "rgba(0,0,0,0)" }], TINT_AT, span, "linear");
+    [].forEach.call(loader.querySelectorAll(":scope > svg ellipse"), function (el) {
+      A(el, [{ fill: "#FFFFFF" }, { fill: MIST }], TINT_AT, TINT_MS, "ease-in-out");
+    });
+    [].forEach.call(loader.querySelectorAll("#ld-hill stop"), function (el) {
+      A(el, [{ stopColor: "#3A3B3A" }, { stopColor: WASH }], TINT_AT, TINT_MS, "ease-in-out");
+    });
+    var hcs = function (sel) { return getComputedStyle(heroClock.querySelector(sel)).color; };
+    A(clock, [{ color: "#55534E" }, { color: getComputedStyle(heroClock).color }], TINT_AT, TINT_MS, "ease-in-out");
+    A(clock.querySelector(".cc-code"), [{ color: "#A32A22" }, { color: hcs(".cc-code") }], TINT_AT, TINT_MS, "ease-in-out");
+    A(clock.querySelector(".cc-time"), [{ color: "#1B1B1A" }, { color: hcs(".cc-time") }], TINT_AT, TINT_MS, "ease-in-out");
+    // 时's ink turns to the page's ink too, so it stays readable on the night paper.
+    [].forEach.call(strokes.querySelectorAll("path"), function (el) {
+      A(el, [{ stroke: "#1B1B1A" }, { stroke: INK }], TINT_AT, TINT_MS, "ease-in-out");
+    });
+
+    // 5. Then only the thin clouds part, each to the side its middle is on (translate leaves their own drift running),
+    //    and thin out past the edges. The hills just fade where they are.
+    var vw = innerWidth;
+    [].forEach.call(loader.querySelectorAll(":scope > svg"), function (svg) {
+      [].forEach.call(svg.querySelectorAll("ellipse"), function (el) {
+        var r = el.getBoundingClientRect(), side = r.left + r.width / 2 < vw / 2 ? -1 : 1;
+        A(el, [{ translate: "0px 0px" }, { translate: side * (1100 + Math.random() * 300) + "px 0px" }],
+          PART_AT + Math.random() * 160, PART_MS, PART);
+      });
+      [].forEach.call(svg.querySelectorAll("path"), function (el) {
+        A(el, [{ opacity: 1 }, { opacity: 0 }], PART_AT, 900, "ease-in");
+      });
+      A(svg, [{ opacity: 1 }, { opacity: 0 }], PART_AT + 300, PART_MS * .8, "ease-in");
+    });
+
+    // 6. 时 flies up into the red seal in the top bar, shrinking to the seal's own 时, and the seal stamps down as it
+    //    arrives (as in the A prototype). At the same moment the clock glides onto the hero's clock.
+    var FLY_AT = PART_AT + 100, FLY_MS = 1000;
+    var g = glyph.getBoundingClientRect(), sb = seal.firstElementChild.getBoundingClientRect();
+    if (sb.width && sb.bottom > 0) {
+      var sc = sb.width / g.width;
+      var gx = sb.left + sb.width / 2 - (g.left + g.width / 2), gy = sb.top + sb.height / 2 - (g.top + g.height / 2);
+      A(glyph, [{ transform: "none" }, { transform: "translate(" + gx + "px," + gy + "px) scale(" + sc + ")" }], FLY_AT, FLY_MS, GLIDE);
+      // It lands on the seal's own 时 as the seal comes down over it.
+      A(glyph, [{ opacity: 1 }, { opacity: 0 }], FLY_AT + FLY_MS - 120, 220, "ease-in");
+      A(seal, [{ opacity: 0, transform: "scale(1.55) rotate(-6deg)" },
+               { opacity: 1, transform: "scale(.88) rotate(0)", offset: .45 },
+               { opacity: 1, transform: "none" }], FLY_AT + FLY_MS - 170, 380, "cubic-bezier(.3,0,.3,1)");
+    } else {
+      A(glyph, [{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(6px)" }], 300, 700, "ease-in");
+    }
+
+    // The clock glides up onto the hero's clock and hands over to it as it lands. If the hero clock is off the
+    //    screen (a short window), the board's copy fades and the hero clock rises with the rest.
+    [].forEach.call(heroClock.querySelectorAll("[class^=cc-]"), function (el) {
+      var twin = clock.querySelector("." + el.className.split(" ")[0]);
+      if (twin) twin.textContent = el.textContent;
+    });
+    var from = clock.firstElementChild.getBoundingClientRect(), to = heroClock.firstElementChild.getBoundingClientRect();
+    if (to.top >= 0 && to.bottom <= innerHeight && to.width) {
+      var LAND = FLY_AT + FLY_MS;
+      A(clock, [{ transform: "none" }, { transform: "translate(" + (to.left - from.left) + "px," + (to.top - from.top) + "px)" }],
+        FLY_AT, FLY_MS, GLIDE);
+      A(clock, [{ opacity: 1 }, { opacity: 0 }], LAND, 1, "step-end");
+      A(heroClock, [{ opacity: 0 }, { opacity: 1 }], LAND, 1, "step-end");
+    } else {
+      A(clock, [{ opacity: 1 }, { opacity: 0 }], PART_AT, 500, "ease-in");
+      hero.push(heroClock);
+    }
+
+    // 7. The top bar and the hero come up as the paper dissolves.
+    nav.forEach(function (el, i) {
+      A(el, [{ transform: "translateY(-6px)", opacity: 0 }, { transform: "none", opacity: 1 }], PART_AT + 250 + i * 90, 700, RISE);
+    });
+    hero.forEach(function (el, i) {
+      A(el, [{ transform: "translateY(18px)", opacity: 0 }, { transform: "none", opacity: 1 }], PART_AT + 100 + i * 90, 900, RISE);
+    });
+
+    Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
+      loader.remove();
+      anims.forEach(function (a) { a.cancel(); });
+      root.classList.remove("loading");
+    });
+  }
+
+  function maybeClose() {
+    if (loaded && startedAt !== null) setTimeout(close, Math.max(0, startedAt + MIN_MS - performance.now()));
+  }
+
+  requestAnimationFrame(function () {
+    setTimeout(close, MAX_MS);
+    if (fish.complete) startStrokes();
+    else { fish.addEventListener("load", startStrokes); fish.addEventListener("error", startStrokes); }
+    setTimeout(startStrokes, 2000); // if the fish is slow, write the character anyway
+  });
+  if (document.readyState === "complete") loaded = true;
+  else window.addEventListener("load", function () { loaded = true; maybeClose(); });
+  document.getElementById("loader-enter").addEventListener("click", function (e) {
+    e.preventDefault();
+    close(true);
+  });
+})();
+</script>
+<script>
+/* Hero graph: the threads are drawn between the pins; a polaroid straightens while it, or its phrase in the bio, is hovered, focused or tapped. ?node=music opens one. */
+(function () {
+  var graph = document.querySelector(".graph");
+  if (!graph) return;
+  var svg = graph.querySelector(".edges"), nodes = {}, pins = {}, cues = {}, cur = null, tOff = 0, touch = false;
+  function collect(sel, root, into) { [].forEach.call(root.querySelectorAll(sel), function (el) { into[el.dataset.node] = el; }); }
+  collect(".node", graph, nodes); collect(".pin", graph, pins); collect(".cue[data-node]", document, cues);
+  var edges = graph.dataset.edges.split(/\s+/).map(function (s) { return s.split("-"); })
+    .filter(function (e) { return pins[e[0]] && pins[e[1]]; })
+    .map(function (e) {
+      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("class", "edge"); svg.appendChild(p);
+      return { a: e[0], b: e[1], el: p };
+    });
+  function draw() {
+    svg.setAttribute("viewBox", "0 0 " + graph.clientWidth + " " + graph.clientHeight);
+    edges.forEach(function (e) {
+      var a = pins[e.a], b = pins[e.b], x1 = a.offsetLeft, y1 = a.offsetTop, x2 = b.offsetLeft, y2 = b.offsetTop;
+      var sag = Math.hypot(x2 - x1, y2 - y1) * .14; // threads sag a little, like string between pins
+      e.el.setAttribute("d", "M" + x1 + " " + y1 + " Q" + (x1 + x2) / 2 + " " + ((y1 + y2) / 2 + sag) + " " + x2 + " " + y2);
+    });
+  }
+  function show(k) {
+    clearTimeout(tOff);
+    if (k === cur) return;
+    cur = k;
+    Object.keys(nodes).forEach(function (n) {
+      var on = n === k;
+      nodes[n].classList.toggle("on", on); pins[n].classList.toggle("on", on);
+      if (cues[n]) cues[n].classList.toggle("on", on);
+    });
+    edges.forEach(function (e) { e.el.classList.toggle("hot", e.a === k || e.b === k); });
+  }
+  function off() { clearTimeout(tOff); tOff = setTimeout(function () { show(null); }, 140); }
+  function hover(el, k) {
+    el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(k); });
+    el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") off(); });
+  }
+  Object.keys(nodes).forEach(function (k) {
+    hover(nodes[k], k);
+    nodes[k].addEventListener("focus", function () { show(k); });
+    nodes[k].addEventListener("blur", off);
+  });
+  Object.keys(cues).forEach(function (k) {
+    var c = cues[k];
+    hover(c, k);
+    c.addEventListener("pointerdown", function (e) { touch = e.pointerType !== "mouse"; });
+    c.addEventListener("click", function (e) { e.stopPropagation(); if (touch) show(cur === k ? null : k); });
+  });
+  document.addEventListener("click", function (e) { if (cur && !e.target.closest(".graph .node")) show(null); });
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(graph); else addEventListener("resize", draw);
+  draw();
+  var q = new URLSearchParams(location.search).get("node");
+  if (q && nodes[q]) show(q);
+})();
+
+/* Nav scrolls: a mouse resting on a section link (or the keyboard reaching it) unrolls its scroll, hung 8px under the top bar.
+   The photos load after the page, and only where a mouse can hover. ?ns=music opens one. */
+(function () {
+  var bar = document.querySelector(".topbar");
+  if (!bar) return;
+  var links = {}, cur = null, tOpen = 0, tClose = 0, filled = false;
+  [].forEach.call(bar.querySelectorAll("nav a[data-ns]"), function (a) { links[a.dataset.ns] = a; });
+  function fill() {
+    if (filled) return;
+    filled = true;
+    [].forEach.call(bar.querySelectorAll(".ns img[data-src]"), function (i) { i.src = i.dataset.src; });
+  }
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (document.readyState === "complete") setTimeout(fill, 600);
+    else addEventListener("load", function () { setTimeout(fill, 600); });
+  }
+  function place(a) {
+    var s = a.querySelector(".ns"), w = s.offsetWidth, r = a.getBoundingClientRect();
+    var barBottom = bar.getBoundingClientRect().bottom, vw = document.documentElement.clientWidth;
+    var left = r.width / 2 - w / 2, pageLeft = r.left + left;
+    if (pageLeft < 22) left += 22 - pageLeft;
+    if (pageLeft + w > vw - 22) left -= pageLeft + w - (vw - 22);
+    s.style.setProperty("--dx", Math.round(left) + "px");
+    s.style.setProperty("--dy", Math.round(barBottom - r.bottom + 8 - 20) + "px");
+    // The cord runs from the link down to both ends of the top rod.
+    var ax = Math.max(10, Math.min(w - 10, r.width / 2 - left)), cord = s.querySelector(".ns-cord"), nail = cord.querySelector("circle");
+    cord.setAttribute("viewBox", "0 0 " + w + " 20");
+    cord.querySelector("path").setAttribute("d", "M" + w * .2 + " 20 L" + ax + " 2.5 L" + w * .8 + " 20");
+    nail.setAttribute("cx", ax); nail.setAttribute("cy", 2.5);
+  }
+  function show(k) {
+    clearTimeout(tOpen); clearTimeout(tClose);
+    if (k === cur) return;
+    if (k) fill();
+    Object.keys(links).forEach(function (n) {
+      var on = n === k, a = links[n];
+      if (on) place(a);
+      a.querySelector(".ns").classList.toggle("on", on);
+      a.classList.toggle("ns-open", on);
+    });
+    cur = k;
+  }
+  // A short pause before the first one opens, so sweeping across the nav doesn't flash every scroll.
+  function soon(k) { clearTimeout(tClose); clearTimeout(tOpen); if (cur) show(k); else tOpen = setTimeout(function () { show(k); }, 110); }
+  function later() { clearTimeout(tOpen); clearTimeout(tClose); tClose = setTimeout(function () { show(null); }, 160); }
+  Object.keys(links).forEach(function (k) {
+    var a = links[k];
+    a.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") soon(k); });
+    a.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") later(); });
+    a.addEventListener("focus", function () { if (a.matches(":focus-visible")) show(k); });
+    a.addEventListener("blur", later);
+  });
+  document.addEventListener("click", function (e) { if (cur && !e.target.closest(".ns")) show(null); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(null); });
+  // Closed scrolls are placed too, so the last ones never reach past the right edge of the page.
+  function placeAll() { Object.keys(links).forEach(function (n) { place(links[n]); }); }
+  placeAll();
+  addEventListener("load", placeAll);
+  if (document.fonts) document.fonts.ready.then(placeAll);
+  addEventListener("resize", placeAll);
+  var q = new URLSearchParams(location.search).get("ns");
+  if (q && links[q]) show(q);
+})();
+</script>
+<script>
+/* Writing: latest posts. Reads the Substack feed (through rss2json, since Substack's feed doesn't allow other sites to read it) and swaps in the newest four posts, skipping the "Start here" one. If the fetch fails or is slow, the rows written in the HTML stay. */
+(function () {
+  var box = document.getElementById("posts");
+  if (!box || !window.fetch) return;
+  var SHOW = 4, home = "https://richardshizhang.substack.com/";
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+  fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(box.dataset.feed), ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      clearTimeout(timer);
+      var items = (d && d.status === "ok" && d.items || []).filter(function (it) {
+        return it.link && it.link.indexOf(home) === 0 && it.link.indexOf(box.dataset.skip) !== 0;
+      }).slice(0, SHOW);
+      if (!items.length) return;
+      var tpl = box.querySelector("a"), out = document.createDocumentFragment();
+      items.forEach(function (it, i) {
+        var a = tpl.cloneNode(true), spans = a.querySelectorAll("span");
+        var m = /^(\d{4})-(\d{2})/.exec(it.pubDate || "");
+        a.href = it.link;
+        spans[0].textContent = it.title;
+        spans[1].textContent = m ? months[+m[2] - 1] + " " + m[1] : "";
+        a.style.borderBottom = i === items.length - 1 ? "1px solid var(--line)" : "";
+        out.appendChild(a);
+      });
+      box.textContent = "";
+      box.appendChild(out);
+    })
+    .catch(function () {});
+})();
+</script>
+<script>
+/* Say hello: the email address is stored reversed in two pieces and only put together when someone clicks, so scrapers reading the page don't find it. */
+(function () {
+  var b = document.getElementById("email");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    var rev = function (t) { return t.split("").reverse().join(""); };
+    var addr = rev(b.dataset.u) + "@" + rev(b.dataset.d);
+    var a = document.createElement("a");
+    a.href = "mailto:" + addr;
+    a.textContent = addr;
+    a.className = "red";
+    a.style.cssText = "display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere";
+    b.replaceWith(a);
+    a.focus();
+  });
+})();
+</script>
+</body>
+</html>
