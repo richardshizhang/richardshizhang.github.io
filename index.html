@@ -386,6 +386,16 @@ html.dock-on footer { padding-bottom: 132px; }
   .dock, .dock.on { transition: none; transform: none; }
 }
 
+/* ---------- The koi cursor ----------
+   Only for a mouse. The script at the bottom adds html.fishing while the koi is standing in for the arrow. */
+#koi, .koi-ring { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+#koi { width: 300px; height: 300px; margin: -150px 0 0 -150px; visibility: hidden; }
+html.fishing #koi, #koi.leaving { visibility: visible; }
+html.fishing, html.fishing * { cursor: none !important; }
+.a-end button { margin: -10px 0; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.a-end button:hover { color: var(--redtext); }
+@media print { #koi, .koi-ring { display: none; } }
+
 /* ---------- Phones: the Quiet layout ----------
    Same markup, restyled as one narrow column of text. .q parts show only here and .ed parts only on bigger screens.
    The second condition is a phone held sideways. */
@@ -789,7 +799,7 @@ html.dock-on footer { padding-bottom: 132px; }
 <div class="swim" style="offset-path: path('M 2600 60 C 2000 30, 1500 120, 1100 80 S 500 30, -300 90'); animation-duration: 92s; animation-delay: -20s"><img loading="lazy" decoding="async" class="back" src="assets/img/koi-5.webp" alt="" style="width: 196px"></div>
 <div class="swim rise" style="offset-path: path('M 1500 40 C 1300 90, 1100 160, 900 120 S 640 60, 520 110'); animation-duration: 36s; animation-delay: -22s"><img loading="lazy" decoding="async" class="back" src="assets/img/koi-6.webp" alt="" style="width: 150px"></div>
   </div>
-  <p class="a-end"><span>After the pond at CUHK</span><a href="/archive/">Past versions</a><span>Updated fall 2026</span></p>
+  <p class="a-end"><span>After the pond at CUHK</span><a href="/archive/">Past versions</a><button type="button" id="koi-release" hidden></button><span>Updated fall 2026</span></p>
 </footer>
 <div class="player dock" id="dock" role="region" aria-label="Music player"></div>
 <div class="sky" aria-hidden="true">
@@ -803,6 +813,7 @@ html.dock-on footer { padding-bottom: 132px; }
 <img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 96px; offset-path: path('M 2600 8100 C 1800 8300, 1200 8600, 700 8500 S 100 8300, -240 8400'); animation-duration: 76s; animation-delay: -12s">
 </div>
 </div>
+<canvas id="koi" width="600" height="600" aria-hidden="true"></canvas>
 
 <script>
 // ---------- Music: the swallows on the staff and the track list share one player ----------
@@ -1624,6 +1635,317 @@ var TRACKS = [
     b.replaceWith(a);
     a.focus();
   });
+})();
+</script>
+<script>
+/* The koi cursor: with a mouse, a koi swims after the pointer and its nose is the pointing end. A click sends it round one lap and into a jump back.
+   The arrow stays on touch screens, with reduced motion, while the loading screen is up and until the drawing has loaded. Escape or the button in the
+   footer's last line lets it go, and that's remembered as "koi-cursor" in localStorage. */
+(function () {
+  var root = document.documentElement, site = document.getElementById("site");
+  var cv = document.getElementById("koi"), btn = document.getElementById("koi-release");
+  var mouse = window.matchMedia("(hover: hover) and (pointer: fine)"), still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!cv || !btn) return;
+  var g = cv.getContext("2d"), bench = document.createElement("canvas");
+  var HALF_PI = Math.PI / 2;
+  // LEN: its length in px. JOINTS: how many points its spine has. REST: the way it lies when the mouse stops, like an arrow cursor. BOX: the canvas's size in px.
+  var LEN = 82, JOINTS = 12, SEG = LEN / (JOINTS - 1), REST = 1.02, BOX = 300;
+  var NAP = 12000; // ms without the mouse before it stops swimming, so an open page isn't drawing for nothing
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mid(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function turn(from, to) { return Math.atan2(Math.sin(to - from), Math.cos(to - from)); } // the shortest way round
+
+  var ink = {};
+  function readInk() {
+    var cs = getComputedStyle(site);
+    ink = { line: cs.getPropertyValue("--ink").trim(), paper: cs.getPropertyValue("--paper").trim(), red: cs.getPropertyValue("--redtext").trim(), night: site.classList.contains("night") };
+  }
+
+  // ----- The drawing: koi-1.webp straightened along its spine so that it can bend, facing right, with one side fin beside it -----
+  var ART = { w: 240, h: 72, nose: 233, long: 228, fin: 48, ready: false, lost: false, img: new Image(), fill: null };
+  ART.img.onload = function () { ART.fill = g.createPattern(ART.img, "no-repeat"); ART.ready = !!ART.fill; };
+  ART.img.onerror = function () { ART.lost = true; label(); }; // no drawing: the arrow stays, and there's nothing to let go
+  // its outline: how far along it is from the nose, and half its width there, as shares of its length
+  var HULL = [[0, .011], [.012, .028], [.03, .059], [.06, .081], [.1, .094], [.16, .105], [.22, .107], [.3, .103], [.38, .097], [.46, .087], [.54, .075], [.62, .059], [.68, .041], [.72, .024], [.75, .015]];
+
+  // A smooth curve through the spine's joints: where it is, and which way it's heading, u of the way from nose to tail.
+  function along(spine, u) {
+    var last = spine.length - 1, f = mid(u, 0, 1) * last, j = Math.min(last - 1, Math.floor(f)), t = f - j;
+    var b = spine[j], c = spine[j + 1], a = spine[j - 1] || { x: 2 * b.x - c.x, y: 2 * b.y - c.y }, d = spine[j + 2] || { x: 2 * c.x - b.x, y: 2 * c.y - b.y };
+    function at(k) { return .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); }
+    function to(k) { return c[k] - a[k] + 2 * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t + 3 * (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t; }
+    var dx = to("x"), dy = to("y"), m = Math.hypot(dx, dy) || 1;
+    return { x: at("x"), y: at("y"), dx: dx / m, dy: dy / m };
+  }
+  // Side fins: folded back at speed, paddling at rest, and the one on the inside of a turn held out.
+  function finSweep(side, o) { return mid(.95 * o.speed - side * o.bank * 1.1 + (1 - o.speed) * .2 * Math.sin(o.phase * .55 + (side > 0 ? 0 : 1.1)), -.35, 1); }
+  // o: phase, speed (0 to 1), bank (which way it's turning), rim (a line of paper round it, to lift it off the text),
+  // squash (shorter along its length), shade (its shadow in the air: [alpha, x, y])
+  function drawKoi(spine, o) {
+    var k = LEN / ART.long, hip = along(spine, .155);
+    function off(p, out, back) { return [p.x - p.dy * out * LEN + p.dx * back * LEN, p.y + p.dx * out * LEN + p.dy * back * LEN]; }
+    if (o.rim || o.shade) {
+      var path = new Path2D(), ribs = HULL.map(function (h) { var p = along(spine, h[0]); p.w = h[1]; return p; }), pts = [], end = along(spine, 1), fork = along(spine, .93);
+      ribs.forEach(function (p) { pts.push(off(p, p.w, 0)); });
+      pts.push(off(end, .08, 0), off(fork, 0, 0), off(end, -.08, 0));
+      ribs.reverse().forEach(function (p) { pts.push(off(p, -p.w, 0)); });
+      pts.forEach(function (p, i) { path[i ? "lineTo" : "moveTo"](p[0], p[1]); });
+      path.closePath();
+      [1, -1].forEach(function (s) {
+        var a = finSweep(s, o) + .5, c = off(hip, s * (.0965 + .09 * Math.cos(a)), .09 * Math.sin(a)), r = Math.atan2(hip.dy, hip.dx) + s * (HALF_PI - a);
+        path.moveTo(c[0] + Math.cos(r) * .097 * LEN, c[1] + Math.sin(r) * .097 * LEN);
+        path.ellipse(c[0], c[1], .097 * LEN, .048 * LEN, r, 0, 7);
+      });
+      if (o.shade) { g.save(); g.translate(o.shade[1], o.shade[2]); g.globalAlpha = o.shade[0]; g.fillStyle = ink.night ? "#000" : ink.line; g.fill(path); g.restore(); }
+      if (o.rim) { g.strokeStyle = ink.paper; g.lineWidth = 3; g.lineJoin = "round"; g.stroke(path); }
+    }
+    [1, -1].forEach(function (s) {
+      var p = off(hip, s * .0965, 0);
+      g.save();
+      g.transform(-hip.dx * k, -hip.dy * k, -hip.dy * s * k, hip.dx * s * k, p[0], p[1]);
+      g.rotate(finSweep(s, o));
+      g.scale(1, -1);
+      g.drawImage(ART.img, ART.w, 12, ART.fin, ART.fin, -36, -42, ART.fin, ART.fin);
+      g.restore();
+    });
+    // The body is cut across into slices, each turned to lie along the spine. Neighbours that point the same way are drawn as one, so there are few joins.
+    var N = 24, step = ART.w / N, cuts = [], sq = o.squash || 1;
+    for (var i = 0; i < N; i++) {
+      var m = (i + .5) * step, u = (ART.nose - m) / ART.long, q = along(spine, u), past = (u - mid(u, 0, 1)) * LEN * sq, run = cuts[cuts.length - 1];
+      q.x += q.dx * past; q.y += q.dy * past; q.m = m; q.i = i;
+      if (run && Math.abs(run[0].dx * q.dy - run[0].dy * q.dx) < .06) run.push(q); else cuts.push([q]);
+    }
+    // The watercolour is a little see-through, so slices painted over each other would show as stripes. They're put together on a canvas of their own,
+    // where each one replaces what it overlaps, and the finished fish goes on the page in one piece.
+    var T = g.getTransform(), z = Math.hypot(T.a, T.b), pad = LEN * .16, xs = spine.map(function (p) { return p.x; }), ys = spine.map(function (p) { return p.y; });
+    var X = Math.floor((Math.min.apply(0, xs) - pad) * z + T.e), Y = Math.floor((Math.min.apply(0, ys) - pad) * z + T.f);
+    var W = Math.ceil((Math.max.apply(0, xs) + pad) * z + T.e) - X, H = Math.ceil((Math.max.apply(0, ys) + pad) * z + T.f) - Y, b = bench.getContext("2d");
+    if (bench.width < W) bench.width = W;
+    if (bench.height < H) bench.height = H;
+    b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = "source-over"; b.clearRect(0, 0, bench.width, bench.height);
+    cuts.forEach(function (run) {
+      var c = run[run.length >> 1], x0 = Math.max(0, run[0].i * step - 3), x1 = Math.min(ART.w, (run[run.length - 1].i + 1) * step + 3);
+      b.setTransform(-c.dx * k * z * sq, -c.dy * k * z * sq, c.dy * k * z, -c.dx * k * z, c.x * z + T.e - X, c.y * z + T.f - Y);
+      b.translate(-c.m, -ART.h / 2);
+      b.globalCompositeOperation = "destination-out"; b.fillStyle = "#000"; b.fillRect(x0, 0, x1 - x0, ART.h); // the same rectangle twice, so both have the same soft edge
+      b.globalCompositeOperation = "lighter"; b.fillStyle = ART.fill; b.fillRect(x0, 0, x1 - x0, ART.h);
+    });
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bench, 0, 0, W, H, X, Y, W, H); g.restore();
+  }
+
+  // ----- Swimming -----
+  // Each joint trails the one ahead of it and can only bend so far, so the body curves and never folds.
+  function trail(spine, theta) {
+    var a = theta;
+    for (var i = 1; i < JOINTS; i++) {
+      if (i > 1) a += mid(turn(a, Math.atan2(spine[i].y - spine[i - 1].y, spine[i].x - spine[i - 1].x)), -.17, .17);
+      spine[i].x = spine[i - 1].x + Math.cos(a) * SEG;
+      spine[i].y = spine[i - 1].y + Math.sin(a) * SEG;
+    }
+  }
+  // The same spine with the swimming wave on it. The nose never moves.
+  function wagged(spine, phase, amp) {
+    return spine.map(function (p, i) {
+      var q = spine[Math.max(0, i - 1)], r = spine[Math.min(JOINTS - 1, i + 1)], t = i / (JOINTS - 1);
+      var a = Math.atan2(r.y - q.y, r.x - q.x), off = amp * Math.pow(t, 2.4) * Math.sin(phase - t * 3);
+      return { x: p.x - Math.sin(a) * off, y: p.y + Math.cos(a) * off };
+    });
+  }
+
+  // ----- The click: one lap and a jump -----
+  // Its nose leaves the pointer, sprints round a loop that ends a body length behind it, and leaps the rest. One lap a click, held or not.
+  // A drag, or the mouse going off fast, calls it off and the koi catches up.
+  var LOOP = 264, TURNS = 120, LEAP_S = .27, TOP = 1000; // the loop's length in px, the points it's made of, the seconds in the air, the top speed in px/s
+  var path = [[0, 0]], gap = 0;
+  for (var i = 0, a = 0, px0 = 0, py0 = 0; i < TURNS; i++) { // it turns harder at both ends, so the loop closes short of the start
+    a = 2 * Math.PI * (i + .5) / TURNS; a += .75 * Math.sin(a);
+    px0 += Math.cos(a) * LOOP / TURNS; py0 += Math.sin(a) * LOOP / TURNS; path.push([px0, py0]);
+  }
+  gap = -px0;
+  // x, y: how far its nose is from the pointer. s: how far round it is. air: how far through the leap. d: the dip after it lands.
+  function newLap() { return { on: false, down: false, again: false, quit: false, side: 1, dir: 0, s: 0, v: 0, k: 1, t: 0, x: 0, y: 0, vx: 0, vy: 0, air: 0, lift: 0, tilt: 0, d: 0, dv: 0, px: 0, py: 0, drops: [] }; }
+  var lap = newLap();
+  function lapStart(dir) { lap.on = true; lap.again = lap.quit = false; lap.side = -lap.side; lap.dir = dir; lap.s = lap.t = lap.air = 0; lap.v = 60; lap.k = 1; lap.px = x; lap.py = y; }
+  function splash(at, n, v, spread) { // drops seen from above: they fly outwards and are gone
+    for (var j = 0; j < n; j++) {
+      var q = lap.dir + (j + .3 + Math.random() * .4 - n / 2) / n * spread, w = v * (.7 + Math.random() * .6);
+      lap.drops.push({ x: at.x + Math.cos(q) * 11, y: at.y + Math.sin(q) * 11, vx: Math.cos(q) * w, vy: Math.sin(q) * w, r: .8 + Math.random(), t: 0 });
+    }
+  }
+  function lapStep(dt, pointer) {
+    var l = lap, ox = l.x, oy = l.y, i, f, said = "";
+    l.t += dt;
+    l.drops = l.drops.filter(function (w) { var k = Math.exp(-dt * 7); w.x += w.vx * dt; w.y += w.vy * dt; w.vx *= k; w.vy *= k; return (w.t += dt) < .42; });
+    for (i = 0; i < 4; i++) { l.dv += (-l.d * 420 - l.dv * 30) * dt / 4; l.d += l.dv * dt / 4; }
+    if (!l.on) { l.vx = l.vy = 0; return; }
+    if ((l.down && Math.hypot(x - l.px, y - l.py) > 24) || pointer > 380) l.quit = true;
+    if (l.quit) l.k *= Math.exp(-dt * 14);
+    if (l.air) {
+      l.air = Math.min(1, l.air + dt / LEAP_S);
+      l.s = LOOP + gap * (l.air + .6 * l.air * (1 - l.air));
+      if (l.air === 1) { l.on = false; l.dv = 10; said = "in"; }
+    } else {
+      l.v = Math.min(TOP, l.v + (600 + 5200 * l.t) * dt);
+      l.s += l.v * dt;
+      if (!l.quit && l.s >= LOOP) { l.air = .001; said = "out"; }
+      else if (l.s >= LOOP + gap || (l.quit && l.k < .03)) l.on = false;
+    }
+    if (l.on) {
+      f = Math.min(l.s, LOOP) / LOOP * TURNS; i = Math.min(TURNS - 1, Math.floor(f)); f -= i;
+      var a = lerp(path[i][0], path[i + 1][0], f) + Math.max(0, l.s - LOOP), b = lerp(path[i][1], path[i + 1][1], f) * l.side, c = Math.cos(l.dir) * l.k, n = Math.sin(l.dir) * l.k;
+      l.x = a * c - b * n; l.y = a * n + b * c;
+    } else l.x = l.y = l.air = 0;
+    l.lift = Math.sin(Math.PI * l.air); l.tilt = Math.pow(Math.sin(2 * Math.PI * l.air), 2);
+    l.vx = (l.x - ox) / dt; l.vy = (l.y - oy) / dt;
+    if (said === "out") { splash({ x: x + ox, y: y + oy }, 5, 110, 1.6); ripple(x + l.x, y + l.y, 18, 480); }
+    if (said === "in") { splash({ x: x, y: y }, 9, 150, 7); ripple(x, y, 38, 680); ripple(x, y, 20, 560); }
+    if (!l.on && l.again) lapStart(l.dir);
+  }
+
+  // ----- Dashed rings on the water, as on the loading screen. Each stays where it was made, so it scrolls with the page. -----
+  var rings = [];
+  function ripple(cx, cy, r, ms) {
+    var c = document.createElement("canvas"), size = 2 * r + 4;
+    c.className = "koi-ring"; c.setAttribute("aria-hidden", "true");
+    c.width = c.height = size * 2; c.style.width = c.style.height = size + "px"; c.style.margin = -size / 2 + "px";
+    document.body.appendChild(c);
+    rings.push({ el: c, g: c.getContext("2d"), x: cx + scrollX, y: cy + scrollY, r: r, half: size / 2, t: 0, ms: ms });
+  }
+  function drawRings(dt) {
+    rings = rings.filter(function (r) {
+      var t = (r.t += dt * 1000) / r.ms, e = 1 - Math.pow(1 - Math.min(1, t), 2.4), c = r.g;
+      if (t >= 1) { r.el.remove(); return false; }
+      r.el.style.transform = "translate(" + (r.x - scrollX) + "px," + (r.y - scrollY) + "px)";
+      c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 2 * r.half, 2 * r.half);
+      c.globalAlpha = .6 * (1 - t); c.strokeStyle = ink.line; c.lineWidth = 1.2; c.setLineDash([r.r * .5 * e + 3, r.r * .1 * e + 3]);
+      c.beginPath(); c.arc(r.half, r.half, r.r * e, 0, 7); c.stroke();
+      return true;
+    });
+  }
+
+  // ----- The cursor -----
+  var x = 0, y = 0, px = 0, py = 0, vx = 0, vy = 0, theta = REST, was = REST, bank = 0, phase = 0, amp = 2, ring = 0, spine = null;
+  var on = false, over = false, inPond = false, free = false, leaving = 0, moved = 0, raf = 0, last = 0;
+  try { free = localStorage.getItem("koi-cursor") === "off"; } catch (e) {}
+
+  function frame(now) {
+    var dt = Math.min(.04, (now - last) / 1000 || .016), idle = now - moved;
+    last = now;
+    if (leaving) { // let go: it swims off the screen by itself
+      x -= Math.cos(theta) * 900 * dt; y -= Math.sin(theta) * 900 * dt;
+      if (x < -140 || y < -140 || x > innerWidth + 140 || y > innerHeight + 140 || now - leaving > 2500) return stop();
+    }
+    vx = lerp(vx, (x - px) / dt, .35); vy = lerp(vy, (y - py) / dt, .35);
+    lapStep(dt, Math.hypot(vx, vy));
+    var sx = vx + lap.vx, sy = vy + lap.vy, speed = Math.hypot(sx, sy), nx = x + lap.x, ny = y + lap.y;
+    if (!leaving) {
+      if (speed > 40) theta += turn(theta, Math.atan2(-sy, -sx)) * (1 - Math.exp(-dt * (lap.on ? 45 : mid(speed / 45, 3, 16))));
+      else if (idle > 350) theta += turn(theta, REST) * (1 - Math.exp(-dt * 2.2));
+    }
+    spine[0].x = nx; spine[0].y = ny; trail(spine, theta);
+    bank = lerp(bank, mid(-turn(was, theta) / dt * .09, -.5, .5), 1 - Math.exp(-dt * 7)); was = theta;
+    amp = idle > NAP - 1500 && !lap.on ? amp * .95 : lerp(amp, mid(2.2 + speed / 170, 2.2, 7), .12);
+    phase += dt * mid(5 + speed / 60, 5, 24);
+    ring = lerp(ring, over && !leaving ? 1 : 0, .22);
+    px = x; py = y;
+
+    cv.style.transform = "translate3d(" + nx + "px," + ny + "px,0)";
+    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, BOX, BOX); g.translate(BOX / 2 - nx, BOX / 2 - ny);
+    if (lap.on) { // a dot that keeps your place while it's away
+      g.save(); g.globalAlpha = mid(Math.hypot(lap.x, lap.y) / 26, 0, 1); g.beginPath(); g.arc(x, y, 2.6, 0, 7);
+      g.fillStyle = ink.red; g.strokeStyle = ink.paper; g.lineWidth = 2.4; g.stroke(); g.fill(); g.restore();
+    }
+    if (ring > .02) { // over anything you can click
+      [[ink.paper, 3.4], [ink.red, 1.5]].forEach(function (s) {
+        g.globalAlpha = ring; g.strokeStyle = s[0]; g.lineWidth = s[1]; g.setLineDash([6, 4]); g.lineDashOffset = -now / 60;
+        g.beginPath(); g.arc(x, y, 15 * (1.5 - .5 * ring), 0, 7); g.stroke();
+      });
+      g.setLineDash([]); g.globalAlpha = 1;
+    }
+    // In the air it's nearer to you, and shorter while its nose points up or down; as it lands it goes a little under.
+    var body = wagged(spine, phase, amp * (1 - .5 * lap.lift)), look = { phase: phase, speed: mid(speed / 900, 0, 1), bank: bank, rim: !inPond };
+    var size = (1 + .3 * lap.lift) * (1 - .17 * lap.d);
+    if (lap.air) {
+      var q = 1 - .24 * lap.tilt, a = Math.atan2(ny - body[3].y, nx - body[3].x), c = Math.cos(a), n = Math.sin(a);
+      body = body.map(function (p) { var u = ((p.x - nx) * c + (p.y - ny) * n) * (q - 1); return { x: p.x + u * c, y: p.y + u * n }; });
+      look.squash = q; look.speed *= 1 - .8 * lap.lift; look.shade = [.16, 9 * lap.lift, 22 * lap.lift];
+    }
+    g.save(); g.translate(nx, ny); g.scale(size, size); g.translate(-nx, -ny); g.globalAlpha = mid(1 - .35 * lap.d, 0, 1);
+    drawKoi(body, look);
+    g.restore();
+    g.save(); g.fillStyle = ink.line;
+    lap.drops.forEach(function (w) { g.globalAlpha = .6 * Math.min(1, w.t / .05) * (1 - w.t / .42); g.beginPath(); g.arc(w.x, w.y, w.r, 0, 7); g.fill(); });
+    g.restore();
+    drawRings(dt);
+    raf = idle > NAP && !lap.on && !rings.length && !leaving && Math.abs(ring - (over ? 1 : 0)) < .02 ? 0 : requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  function wants() { return ART.ready && mouse.matches && !still.matches && !free && !root.classList.contains("loading"); }
+  function start(e) {
+    on = true; leaving = 0; x = px = e.clientX; y = py = e.clientY; vx = vy = bank = 0; amp = 2; theta = was = REST;
+    spine = [];
+    for (var i = 0; i < JOINTS; i++) spine.push({ x: x + Math.cos(theta) * SEG * i, y: y + Math.sin(theta) * SEG * i });
+    readInk();
+    cv.classList.remove("leaving"); root.classList.add("fishing");
+    wake();
+  }
+  function stop() {
+    on = false; leaving = 0; lap = newLap();
+    cancelAnimationFrame(raf); raf = 0;
+    rings.forEach(function (r) { r.el.remove(); }); rings = [];
+    cv.classList.remove("leaving"); root.classList.remove("fishing");
+  }
+
+  addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse" || leaving) return;
+    if (!wants()) { if (on) stop(); return; }
+    if (!on) start(e);
+    x = e.clientX; y = e.clientY; moved = performance.now();
+    wake();
+  }, { passive: true });
+  addEventListener("pointerover", function (e) {
+    var t = e.target.closest ? e.target : null;
+    over = !!(t && t.closest("a,button,[role=slider]"));
+    inPond = !!(t && t.closest(".a-pond")); // no line of paper round it over the pond: it's in the water there
+    if (on) wake();
+  });
+  addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !on || leaving) return;
+    if (!lap.on) lapStart(theta + Math.PI);
+    else if (lap.quit) lap.again = true; // it had given that lap up; otherwise it finishes the one it's on
+    lap.down = true; lap.px = x; lap.py = y; moved = performance.now();
+    ripple(x, y, 18, 420);
+    wake();
+  });
+  ["pointerup", "pointercancel"].forEach(function (k) { addEventListener(k, function () { lap.down = false; }); });
+  // the system's own cursor takes over when the mouse leaves, drags a picture or link, or goes to another window
+  function away() { if (on && !leaving) stop(); }
+  document.addEventListener("mouseleave", away);
+  ["blur", "pagehide", "dragstart"].forEach(function (k) { addEventListener(k, away); });
+  new MutationObserver(function () { if (on) { readInk(); wake(); } }).observe(site, { attributes: true, attributeFilter: ["class"] });
+
+  // ----- Letting it go, and calling it back -----
+  function label() {
+    btn.hidden = !mouse.matches || still.matches || ART.lost;
+    btn.innerHTML = free ? "Call the koi back" : '<span class="zh" lang="zh">放生</span> Release the koi';
+    if (!btn.hidden && !free && !ART.img.src) ART.img.src = "assets/img/koi-cursor.webp";
+  }
+  function setFree(v) {
+    free = v;
+    try { v ? localStorage.setItem("koi-cursor", "off") : localStorage.removeItem("koi-cursor"); } catch (e) {}
+    if (v && on) { leaving = performance.now(); x = px = x + lap.x; y = py = y + lap.y; lap = newLap(); cv.classList.add("leaving"); root.classList.remove("fishing"); wake(); }
+    label();
+  }
+  btn.addEventListener("click", function (e) {
+    setFree(!free);
+    if (!free && e.detail && wants()) { stop(); start(e); moved = performance.now(); } // clicked with the mouse, so it can come straight back
+  });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && on && !free) setFree(true); });
+  function changed() { if (on && !wants()) stop(); label(); }
+  mouse.addEventListener("change", changed); still.addEventListener("change", changed);
+  label();
 })();
 </script>
 </body>
