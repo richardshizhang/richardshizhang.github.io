@@ -1830,8 +1830,9 @@ var TRACKS = [
   try { free = localStorage.getItem("koi-cursor") === "off"; } catch (e) {}
 
   function frame(now) {
-    var dt = Math.min(.04, (now - last) / 1000 || .016), idle = now - moved;
-    last = now;
+    // the first frame's time can be a little before the click that asked for it, so that gap isn't measured
+    var dt = last ? mid((now - last) / 1000, .001, .04) : .016, idle = now - moved;
+    last = now; raf = 0; // if a frame ever fails, the next move of the mouse starts it again
     if (leaving) { // let go: it swims off the screen by itself
       x -= Math.cos(theta) * 900 * dt; y -= Math.sin(theta) * 900 * dt;
       if (x < -140 || y < -140 || x > innerWidth + 140 || y > innerHeight + 140 || now - leaving > 2500) return stop();
@@ -1880,7 +1881,7 @@ var TRACKS = [
     drawRings(dt);
     raf = idle > NAP && !lap.on && !rings.length && !leaving && Math.abs(ring - (over ? 1 : 0)) < .02 ? 0 : requestAnimationFrame(frame);
   }
-  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function wake() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
 
   function wants() { return ART.ready && mouse.matches && !still.matches && !free && !root.classList.contains("loading"); }
   function start(e) {
