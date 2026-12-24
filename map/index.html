@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site map | Richard Shi Zhang 张时</title>
+<meta name="description" content="Every page on Richard Shi Zhang's website and what each one links to, as a graph and as a list.">
+<link rel="canonical" href="https://www.richardshizhang.com/map/">
+<!-- What shows when this page's link is shared. README.md, "Adding a page". -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Richard Shi Zhang">
+<meta property="og:url" content="https://www.richardshizhang.com/map/">
+<meta property="og:title" content="Map of my website">
+<meta property="og:description" content="Every page on Richard Shi Zhang's website and what each one links to, as a graph and as a list.">
+<meta property="og:image" content="https://www.richardshizhang.com/assets/img/share-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Richard Shi Zhang 张时, smiling on a beach, beside the words: quantitative biology at USC, film scores, and tools for groups I'm part of">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B5332A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2240%22%20font-weight%3D%22900%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F6F1E7%22%3E%E6%97%B6%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>
+// Same sky as the home page: day, dusk or night in Los Angeles. ?time=day|dusk|night forces one.
+(function () {
+  var t = (location.search.match(/[?&]time=(day|dusk|night)\b/) || [])[1];
+  if (!t) {
+    var h = new Date().getHours();
+    try { h = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23" }).format(new Date())) % 24; } catch (e) { /* the visitor's own hour will do */ }
+    t = h >= 7 && h < 17 ? "day" : (h >= 5 && h < 20 ? "dusk" : "night");
+  }
+  document.documentElement.classList.add(t);
+})();
+</script>
+<!-- Cookie-free visit counts: https://richardshizhang.goatcounter.com -->
+<script data-goatcounter="https://richardshizhang.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}
+html{--paper:#F3EFE6;--card:#F8F5EE;--ink:#1B1B1A;--ink2:#55534E;--ink3:#6C6860;--line:rgba(27,27,26,.14);--edge:rgba(27,27,26,.24);--red:#B5332A;--redtext:#A32A22;--pad:clamp(20px,5.5vw,88px);background:var(--paper)}
+html.dusk{--paper:#EFE4D8;--card:#F5ECE2;--ink:#201C1E;--ink2:#5A5053;--ink3:#685D60;--line:rgba(32,28,30,.18);--edge:rgba(32,28,30,.28)}
+html.night{--paper:#141618;--card:#1B1E20;--ink:#ECE8DE;--ink2:#ABA79D;--ink3:#8F8C83;--line:rgba(236,232,222,.14);--edge:rgba(236,232,222,.26);--redtext:#E67A6E;color-scheme:dark}
+body{margin:0;color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--redtext);outline-offset:3px;border-radius:4px}
+.zh{font-family:'Noto Serif SC',serif}
+header{padding:12px var(--pad);border-bottom:1px solid var(--line)}
+header a{display:inline-flex;align-items:center;gap:12px;min-height:40px;text-decoration:none;font-weight:500}
+.seal{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--red);color:#F6F1E7;border-radius:8px 11px 7px 12px;font-size:22px;font-weight:600;line-height:1}
+main{position:relative;overflow:clip;padding:48px var(--pad) 56px}
+.glyph{position:absolute;right:calc(var(--pad) - .08em);top:24px;font-size:clamp(120px,96px + 5vw,170px);line-height:1;font-weight:900;color:var(--red);opacity:.07;pointer-events:none}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(46px,6.4vw,92px);line-height:.95}
+.lede{position:relative;margin:18px 0 0;max-width:34rem;color:var(--ink2);font-size:18px}
+.go{display:inline-block;padding:8px 0;color:var(--redtext);font-weight:500;text-decoration:none}
+.go:hover{text-decoration:underline;text-underline-offset:4px}
+.graph{position:relative;margin:28px 0 0;height:clamp(520px,68vh,720px);border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.graph svg{display:block;width:100%;height:100%}
+.graph line{stroke:var(--edge);stroke-width:1.2;transition:opacity .18s,stroke .18s}
+.graph a{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .18s}
+.graph a:focus{outline:none}
+.graph .hit{fill:transparent}
+.graph circle{stroke-width:1.6;stroke:transparent;transition:fill .18s,stroke .18s}
+.graph text{font:13px 'Instrument Sans',system-ui,sans-serif;text-anchor:middle;fill:var(--ink2);stroke:var(--card);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;transition:fill .18s}
+.k-home circle{fill:var(--red)}
+.k-page circle{fill:var(--ink)}
+.k-part circle{fill:var(--ink3)}
+.k-out circle{fill:var(--card);stroke:var(--ink3)}
+.graph .k-home text,.graph .k-page text{font-weight:600;fill:var(--ink)}
+/* Pointing at a dot, or at its line in the list, keeps it and what it links to and fades the rest. */
+.some a:not(.lit){opacity:.18}
+.some line:not(.lit){opacity:.2}
+.some line.lit{stroke:var(--redtext)}
+.graph a.at circle{fill:var(--redtext);stroke:var(--redtext)}
+.graph a.at text{fill:var(--ink)}
+.dragging,.dragging a{cursor:grabbing}
+.key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.key .part{background:var(--ink3)}
+.key .out{background:none;border:1.6px solid var(--ink3)}
+[hidden]{display:none !important}
+.list{margin:72px 0 0;padding:36px 0 0;border-top:1px solid var(--line)}
+.list>h2{font-size:clamp(32px,3.4vw,48px);line-height:1}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:36px 56px;margin-top:32px}
+h3{margin:0 0 6px;font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{border-bottom:1px solid var(--line)}
+.cols a{display:block;padding:11px 0;line-height:1.4;font-weight:500;text-decoration:none}
+.cols a:hover{color:var(--redtext)}
+.cols a span{display:block;font-weight:400;font-size:15px;color:var(--ink2)}
+footer{padding:0 var(--pad) 48px}
+@media (max-width:640px){.glyph{display:none}.graph{height:600px;margin-left:calc(8px - var(--pad));margin-right:calc(8px - var(--pad));border-radius:12px}.graph text{font-size:12px}.list{margin-top:56px}}
+@media (prefers-reduced-motion:reduce){.graph *{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="/"><span class="seal zh" aria-hidden="true">时</span>Richard Shi Zhang</a></header>
+<main>
+  <span class="glyph zh" aria-hidden="true">图</span>
+  <h1>Site map</h1>
+  <p class="lede">Every page here, the parts of the home page, and what they link out to. <span id="how" hidden>A line means one links to the other. Pick any dot to open it.</span></p>
+
+  <div class="graph" id="graph" hidden></div>
+  <ul class="key" id="key" hidden><li><i></i>A page</li><li><i class="part"></i>A part of the home page</li><li><i class="out"></i>Another site</li></ul>
+
+  <!-- The graph is drawn from this list, so to add a page, add a line here and nothing else.
+       data-id: a short name for it. data-to: the names of the things it links to (one side is enough).
+       data-label: a shorter name for the graph, if the full one is long.
+       The list it sits in sets the dot: data-kind="page", "part" (of the home page) or "out" (another site). -->
+  <nav class="list" id="list" aria-labelledby="list-h">
+    <h2 id="list-h">The same thing as a list</h2>
+    <div class="cols">
+      <div><h3>Pages</h3><ul data-kind="page">
+        <li><a href="/" data-id="home" data-to="work music community writing about places hello archive">Home</a></li>
+        <li><a href="/sundays.html" data-id="sundays" data-to="work community">Sundays in LA<span>The coworking session I host, and its round timer</span></a></li>
+        <li><a href="/archive/" data-id="archive" data-to="polaroids maonshan">Past versions<span>My old homepages, kept working</span></a></li>
+        <li><a href="/archive/2026-11-28/" data-id="polaroids" data-label="Polaroids">Polaroids<span>The homepage from November 28, 2026</span></a></li>
+        <li><a href="/archive/2026-11-15/" data-id="maonshan" data-label="Ma On Shan">Ma On Shan <b class="zh" lang="zh" style="font-weight:600">马鞍山</b><span>The homepage from November 15, 2026</span></a></li>
+      </ul></div>
+      <div><h3>On the home page</h3><ul data-kind="part">
+        <li><a href="/#work" data-id="work" data-to="coursemap facultymap">Work</a></li>
+        <li><a href="/#music" data-id="music">Music</a></li>
+        <li><a href="/#community" data-id="community">Community</a></li>
+        <li><a href="/#writing" data-id="writing" data-to="substack words hk3 hk2 hk1 solo">Writing</a></li>
+        <li><a href="/#about" data-id="about" data-to="substack">About</a></li>
+        <li><a href="/#places" data-id="places">Places</a></li>
+        <li><a href="/#hello" data-id="hello" data-to="linkedin instagram github">Say hello</a></li>
+      </ul></div>
+      <div><h3>Writing, on Substack</h3><ul data-kind="out">
+        <li><a href="https://richardshizhang.substack.com" data-id="substack" data-label="timestamped">timestamped<span>All my posts</span></a></li>
+        <li><a href="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days" data-id="words" data-label="302,356 words">I wrote 302,356 words in 570 days</a></li>
+        <li><a href="https://richardshizhang.substack.com/p/hk-study-abroad-iii-weeks-3-6" data-id="hk3" data-label="HK III">HK Study Abroad III: Weeks 3-6</a></li>
+        <li><a href="https://richardshizhang.substack.com/p/hk-ii-change-of-scenery" data-id="hk2" data-label="HK II">HK II: Change of Scenery</a></li>
+        <li><a href="https://richardshizhang.substack.com/p/hk-i-why-i-chose-to-study-abroad" data-id="hk1" data-label="HK I">HK I: Why I Chose to Study Abroad in Hong Kong</a></li>
+        <li><a href="https://richardshizhang.substack.com/p/solo-traveling-east-asia" data-id="solo" data-label="Solo traveling">Solo Traveling East Asia</a></li>
+      </ul></div>
+      <div><h3>Elsewhere</h3><ul data-kind="out">
+        <li><a href="https://qbausc.org/course-dependency-graph/" data-id="coursemap" data-label="Course map">QBIO Course Map<span>On the QBA site</span></a></li>
+        <li><a href="https://qbausc.org/faculty-map/" data-id="facultymap" data-label="Faculty map">QCB Faculty Research Map<span>On the QBA site</span></a></li>
+        <li><a href="https://www.linkedin.com/in/richardshizhang/" data-id="linkedin">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/richardshizhang/" data-id="instagram">Instagram</a></li>
+        <li><a href="https://github.com/richardshizhang" data-id="github">GitHub</a></li>
+      </ul></div>
+    </div>
+  </nav>
+</main>
+<footer><a class="go" href="/">← Back to the home page</a></footer>
+<script>
+// Draws the list below as a graph of dots and lines. The dots are real links, so opening one in a new tab works, but
+// they're hidden from screen readers and skipped by Tab: the list has the same links, and pointing at or tabbing to
+// one there lights up its dot here.
+(function () {
+  var NS = "http://www.w3.org/2000/svg", box = document.getElementById("graph"), list = document.getElementById("list");
+  var still = matchMedia("(prefers-reduced-motion:reduce)");
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return parent.appendChild(e);
+  }
+
+  // 1. Read the list.
+  var nodes = [], byId = {}, lines = [];
+  list.querySelectorAll("a[data-id]").forEach(function (a) {
+    var id = a.dataset.id;
+    nodes.push(byId[id] = { id: id, a: a, kind: id === "home" ? "home" : a.closest("[data-kind]").dataset.kind,
+      label: a.dataset.label || a.firstChild.textContent.trim(), near: [], x: 0, y: 0, ux: 0, uy: 0, vx: 0, vy: 0 });
+  });
+  nodes.forEach(function (n) {
+    (n.a.dataset.to || "").split(/\s+/).forEach(function (id) {
+      var m = byId[id];
+      if (!m || m === n || n.near.indexOf(m) >= 0) return;
+      n.near.push(m); m.near.push(n); lines.push({ a: n, b: m });
+    });
+  });
+
+  // 2. Draw it.
+  box.hidden = document.getElementById("key").hidden = document.getElementById("how").hidden = false;
+  var svg = el("svg", { "aria-hidden": "true" }, box);
+  lines.forEach(function (l) { l.el = el("line", {}, svg); });
+  nodes.forEach(function (n) {
+    n.r = 4.5 + 1.9 * Math.sqrt(n.near.length) + (n.kind === "home" ? 3 : 0);
+    n.el = el("a", { href: n.a.getAttribute("href"), tabindex: "-1", "class": "k-" + n.kind }, svg);
+    n.hit = el("rect", { "class": "hit" }, n.el);
+    el("circle", { r: n.r }, n.el);
+    n.text = el("text", {}, n.el);
+    n.text.textContent = n.label;
+  });
+
+  function place(n) {
+    var x = n.x + n.ux, y = n.y + n.uy;
+    n.el.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+  }
+  function draw() {
+    nodes.forEach(place);
+    lines.forEach(function (l) {
+      l.el.setAttribute("x1", l.a.x + l.a.ux); l.el.setAttribute("y1", l.a.y + l.a.uy);
+      l.el.setAttribute("x2", l.b.x + l.b.ux); l.el.setAttribute("y2", l.b.y + l.b.uy);
+    });
+  }
+
+  // 3. Find each dot its place: dots push apart, lines pull together, then any labels that touch are moved off each
+  //    other. Nothing here is random, so the map looks the same on every visit.
+  function settle() {
+    var W = box.clientWidth, H = box.clientHeight, size = Math.sqrt(W * H), sx = W / size, sy = H / size;
+    nodes.forEach(function (n) {
+      var w = n.text.getComputedTextLength(), h = 17;
+      n.w = Math.max(w, n.r * 2) / 2 + 5; n.up = n.r + 5; n.down = n.r + h + 5;
+      n.text.setAttribute("y", n.r + 14);
+      n.hit.setAttribute("x", -n.w); n.hit.setAttribute("y", -n.up);
+      n.hit.setAttribute("width", n.w * 2); n.hit.setAttribute("height", n.up + n.down);
+      n.seen = false;
+    });
+    // Start as a tree, with the home page in the middle and each branch in its own slice of the circle.
+    var home = byId.home || nodes[0], queue = [home];
+    home.seen = true; home.kids = []; home.deep = 0;
+    for (var q = 0; q < queue.length; q++) queue[q].near.forEach(function (m) {
+      if (!m.seen) { m.seen = true; m.kids = []; m.deep = queue[q].deep + 1; queue[q].kids.push(m); queue.push(m); }
+    });
+    nodes.forEach(function (n) { if (!n.seen) { n.kids = []; n.deep = 1; home.kids.push(n); } });
+    (function weigh(n) { n.leaves = n.kids.reduce(function (s, k) { return s + weigh(k); }, 0) || 1; return n.leaves; })(home);
+    (function spread(n, from, to) {
+      var mid = (from + to) / 2, d = n.deep * size * .2;
+      n.x = Math.cos(mid) * d; n.y = Math.sin(mid) * d;
+      n.kids.forEach(function (k) { var step = (to - from) * k.leaves / n.leaves; spread(k, from, from + step); from += step; });
+    })(home, -Math.PI, Math.PI);
+
+    var k = .8 * size / Math.sqrt(nodes.length), i, j, a, b, dx, dy, d, f;
+    for (var t = 0; t < 400; t++) {
+      var heat = size * .04 * (1 - t / 400);
+      nodes.forEach(function (n) { n.fx = -n.x * .25; n.fy = -n.y * .25; });
+      for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
+        a = nodes[i]; b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.max(1, Math.hypot(dx, dy)); f = k * k / d / d;
+        a.fx += dx * f; a.fy += dy * f; b.fx -= dx * f; b.fy -= dy * f;
+      }
+      lines.forEach(function (l) {
+        dx = l.a.x - l.b.x; dy = l.a.y - l.b.y; f = Math.hypot(dx, dy) / k;
+        l.a.fx -= dx * f; l.a.fy -= dy * f; l.b.fx += dx * f; l.b.fy += dy * f;
+      });
+      nodes.forEach(function (n) {
+        d = Math.max(1, Math.hypot(n.fx, n.fy)); f = Math.min(d, heat) / d;
+        n.x += n.fx * f; n.y += n.fy * f;
+      });
+    }
+    // Fill the frame, then part the labels.
+    var L = 1e9, R = -1e9, T = 1e9, B = -1e9;
+    nodes.forEach(function (n) { L = Math.min(L, n.x); R = Math.max(R, n.x); T = Math.min(T, n.y); B = Math.max(B, n.y); });
+    var edge = 14, side = 44;
+    nodes.forEach(function (n) {
+      n.x = side + (n.x - L) / (R - L || 1) * (W - 2 * side); n.y = 26 + (n.y - T) / (B - T || 1) * (H - 70);
+    });
+    for (t = 0; t < 500; t++) {
+      var moved = false;
+      for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
+        a = nodes[i]; b = nodes[j];
+        var ox = a.w + b.w - Math.abs(a.x - b.x), up = a.y < b.y ? a.down + b.up : a.up + b.down, oy = up - Math.abs(a.y - b.y);
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        if (ox < oy) { f = (a.x < b.x ? -1 : 1) * (ox / 4 + .5); a.x += f; b.x -= f; }
+        else { f = (a.y < b.y ? -1 : 1) * (oy / 4 + .5); a.y += f; b.y -= f; }
+      }
+      nodes.forEach(function (n) {
+        n.x = Math.max(edge + n.w, Math.min(W - edge - n.w, n.x)); n.y = Math.max(edge + n.up, Math.min(H - edge - n.down, n.y));
+      });
+      if (!moved) break;
+    }
+  }
+
+  // 4. Movement. Each dot is on a spring to its place, and pulls the ones it links to along with it.
+  var held = null, frame = 0, last = 0;
+  function step(dt) {
+    nodes.forEach(function (n) {
+      n.fx = -26 * n.ux; n.fy = -26 * n.uy;
+      n.near.forEach(function (m) { var f = 60 / n.near.length; n.fx += f * (m.ux - n.ux); n.fy += f * (m.uy - n.uy); });
+    });
+    nodes.forEach(function (n) {
+      if (n === held) return;
+      n.vx = (n.vx + n.fx * dt) * (1 - 7 * dt); n.vy = (n.vy + n.fy * dt) * (1 - 7 * dt);
+      n.ux += n.vx * dt; n.uy += n.vy * dt;
+    });
+  }
+  function tick(now) {
+    var ms = Math.min(250, now - last); last = now;
+    for (var s = Math.max(1, Math.round(ms / 8)), i = 0; i < s; i++) step(ms / s / 1000);
+    var busy = nodes.some(function (n) { return Math.abs(n.ux) + Math.abs(n.uy) > .1 || Math.abs(n.vx) + Math.abs(n.vy) > 1; });
+    if (!busy) nodes.forEach(function (n) { n.ux = n.uy = n.vx = n.vy = 0; });
+    draw();
+    frame = busy ? requestAnimationFrame(tick) : 0;
+  }
+  function wake() {
+    if (still.matches) { nodes.forEach(function (n) { if (n !== held) n.ux = n.uy = n.vx = n.vy = 0; }); draw(); }
+    else if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }
+
+  // 5. Pointing at a dot or a list line lights up what it links to.
+  function light(n) {
+    svg.classList.toggle("some", !!n);
+    nodes.forEach(function (m) {
+      m.el.classList.toggle("lit", !!n && (m === n || n.near.indexOf(m) >= 0));
+      m.el.classList.toggle("at", m === n);
+    });
+    lines.forEach(function (l) { l.el.classList.toggle("lit", !!n && (l.a === n || l.b === n)); });
+  }
+  nodes.forEach(function (n) {
+    n.a.addEventListener("pointerenter", function () { light(n); });
+    n.a.addEventListener("pointerleave", function () { light(null); });
+    n.a.addEventListener("focus", function () { if (n.a.matches(":focus-visible")) light(n); });
+    n.a.addEventListener("blur", function () { light(null); });
+    n.el.addEventListener("pointerenter", function (e) { if (!held && e.pointerType !== "touch") light(n); });
+    n.el.addEventListener("pointerleave", function () { if (!held) light(null); });
+
+    // Dragging is for mice and pens. A finger scrolls the page or taps the link, as anywhere else.
+    var from = null, dragged = false;
+    n.el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    n.el.addEventListener("pointerdown", function (e) {
+      dragged = false;
+      if (e.button !== 0 || e.pointerType === "touch") return;
+      from = { x: e.clientX - n.ux, y: e.clientY - n.uy, cx: e.clientX, cy: e.clientY };
+    });
+    n.el.addEventListener("pointermove", function (e) {
+      if (!from) return;
+      if (!(e.buttons & 1)) { from = null; return; }
+      if (!held) {
+        if (Math.hypot(e.clientX - from.cx, e.clientY - from.cy) < 4) return;
+        held = n; dragged = true; n.vx = n.vy = 0;
+        n.el.setPointerCapture(e.pointerId);
+        svg.appendChild(n.el);
+        svg.classList.add("dragging");
+      }
+      n.ux = Math.max(n.w, Math.min(box.clientWidth - n.w, n.x + e.clientX - from.x)) - n.x;
+      n.uy = Math.max(n.up, Math.min(box.clientHeight - n.down, n.y + e.clientY - from.y)) - n.y;
+      wake();
+    });
+    function drop() {
+      from = null;
+      if (held !== n) return;
+      held = null;
+      svg.classList.remove("dragging");
+      if (!n.el.matches(":hover")) light(null);
+      wake();
+    }
+    n.el.addEventListener("pointerup", drop);
+    n.el.addEventListener("pointercancel", drop);
+    n.el.addEventListener("lostpointercapture", drop);
+    n.el.addEventListener("click", function (e) { if (dragged) e.preventDefault(); dragged = false; });
+  });
+
+  // 6. Start once the labels' font is in (or after 1.5 s without it), opening out from the middle.
+  var width = 0;
+  Promise.race([document.fonts.ready, new Promise(function (go) { setTimeout(go, 1500); })]).then(function () {
+    settle();
+    width = box.clientWidth;
+    if (!still.matches) nodes.forEach(function (n) { n.ux = (box.clientWidth / 2 - n.x) * .8; n.uy = (box.clientHeight / 2 - n.y) * .8; });
+    wake();
+    new ResizeObserver(function () {
+      if (Math.abs(box.clientWidth - width) < 1) return;
+      width = box.clientWidth; settle(); draw();
+    }).observe(box);
+    // The font can arrive after the 1.5 s, and it changes how wide the labels are.
+    document.fonts.ready.then(function () { settle(); draw(); });
+  });
+})();
+</script>
+</body>
+</html>

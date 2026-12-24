@@ -1,6 +1,6 @@
 # Richard Shi Zhang 张时
 
-My personal website, live at [richardshizhang.com](https://richardshizhang.com/). Static pages with no build step: the home page is [index.html](index.html), the Sundays in LA page is [sundays.html](sundays.html), and the photos, video and music are in [assets/](assets/). Each page keeps its markup, styles and scripts in the one file.
+My personal website, live at [richardshizhang.com](https://richardshizhang.com/). Static pages with no build step: the home page is [index.html](index.html), the Sundays in LA page is [sundays.html](sundays.html), the site map is [map/](map/), and the photos, video and music are in [assets/](assets/). Each page keeps its markup, styles and scripts in the one file.
 
 ## Preview it
 
@@ -28,8 +28,29 @@ Then open http://localhost:8642. This is Python's built-in file server plus byte
 | Say hello | At the bottom of the page, above the pond. The Email button shows "tap to show"; clicking it puts the address together and turns the button into a mailto link. The address is stored reversed in two pieces (`data-u` and `data-d` on `#email`), so it never appears in the page source for scrapers to find. |
 | Scroll fade-ins | Blocks with the class `rv` fade up as they scroll into view, in browsers that support CSS scroll-driven animations; elsewhere they just show. Any box around one needs `overflow: clip`, not `hidden`, or the fade stops working. |
 | Flying swallows | Eight swallows cross the page in `.sky`, each on its own `offset-path`. Reduced motion hides them. |
-| Koi cursor | With a mouse, a koi swims after the pointer; its nose is the pointing end, and a dashed red ring shows over anything clickable. Each click sends it round one lap and into a jump back, with a red dot holding the place. "放生 Release the koi" in the footer's last line (or Escape) brings the normal arrow back, and the browser remembers that until "Call the koi back". Touch screens and reduced motion never get it, and the arrow stays while the loading screen is up. It stops drawing after 12 seconds without the mouse. The drawing is `assets/img/koi-cursor.webp` (the pond's `koi-1.webp`, straightened, with one side fin beside it); the script is the last one in `index.html`. |
+| Koi cursor | With a mouse, a koi swims after the pointer; its nose is the pointing end, and a dashed red ring shows over anything clickable. Each click sends it round one lap and into a jump back, with a red dot holding the place. The small round koi in the bottom-left corner opens to "放生 Release the koi" when you point at it or tab to it; that (or Escape) brings the normal arrow back while the koi swims off the far side of the window, and the browser remembers it until "Call the koi back". Then it swims in from the far side, and the arrow stays until it reaches the mouse. Touch screens and reduced motion never get it, and the arrow stays while the loading screen is up. It stops drawing after 12 seconds without the mouse. The drawing is `assets/img/koi-cursor.webp` (the pond's `koi-1.webp`, straightened, with one side fin beside it); the script is the last one in `index.html`. |
+| Site map | [map/index.html](map/index.html), linked from the footer as "Site map" and from the 404 page. The graph is drawn from the list under it, so the list is the only thing to edit: one `<li>` per dot, where `data-id` names it, `data-to` lists the dots it links to and `data-label` is a shorter name for the graph. The heading a line sits under decides the kind of dot (page, part of the home page, another site). Hovering or tabbing to a dot or a list line lights up what it links to, dots can be dragged with a mouse and spring back, and clicking opens them. The positions are worked out on each load and come out the same every time. The Substack posts there are written by hand, so refresh them along with the four rows on the home page. |
+| Missing pages | [404.html](404.html) shows for any address that doesn't exist. Python's preview server doesn't do that, so open `/404.html` to see it. |
 | Visit counts | Cookie-free counts from [GoatCounter](https://richardshizhang.goatcounter.com). |
+
+## Adding a page
+
+1. In its `<head>`, copy the block of tags from [sundays.html](sundays.html) that starts at `rel="canonical"`, and change the address, title, description and picture. The canonical line tells search engines that www.richardshizhang.com is the original, because the same pages are also on richardshizhang.github.io. The `og:` and `twitter:` lines are the title, description and picture that show when someone pastes the link into a message or post.
+2. Add a line for it in [map/index.html](map/index.html), and one in [sitemap.xml](sitemap.xml), which is the list search engines read.
+
+Pages that shouldn't turn up in search, like the past versions, get `<meta name="robots" content="noindex">` and stay out of sitemap.xml.
+
+### Link preview pictures
+
+`assets/img/share-home.jpg` and `share-sundays.jpg` are 1200×630 pictures of [tools/share-cards.html](tools/share-cards.html). After changing a card there, with the preview server running, remake it (`home` or `sundays`):
+
+```bash
+card=home; tmp=$(mktemp -d)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir="$tmp/profile" --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot="$tmp/card.png" "http://localhost:8642/tools/share-cards.html?card=$card"
+sips -s format jpeg -s formatOptions 86 "$tmp/card.png" --out "assets/img/share-$card.jpg"
+```
+
+Apps keep a copy of a preview for a while, so a changed picture can take time to show.
 
 ## Still to fill in
 

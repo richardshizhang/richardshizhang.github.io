@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Share pictures</title>
+<!-- The 1200 x 630 pictures that show when a link to the site is shared. ?card=home or ?card=sundays.
+     README.md ("Link preview pictures") has the command that turns them into assets/img/share-*.jpg. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Noto+Serif+SC:wght@400;600;900&display=block">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3EFE6}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;background:#F3EFE6;color:#1B1B1A;font:30px/1.4 'Instrument Sans',sans-serif;display:none}
+.card.on{display:grid}
+.zh{font-family:'Noto Serif SC',serif}
+.seal{width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:#B5332A;color:#F6F1E7;border-radius:15px 21px 13px 23px;font-size:42px;font-weight:600;line-height:1}
+h1{font:400 118px/.94 'Instrument Serif',serif;letter-spacing:-.02em;margin:0}
+p{margin:0;color:#55534E}
+.text{display:flex;flex-direction:column;justify-content:space-between;padding:64px}
+#home{grid-template-columns:690px 510px}
+#home .zh.name{font-size:46px;color:#A32A22;letter-spacing:0;margin-left:14px;font-weight:400}
+#home .photo{background:url(/assets/img/about-beach.jpg) 50% 100%/auto 112%}
+#sundays{grid-template-columns:560px 640px;align-items:center}
+#sundays .mark{padding-left:64px}
+#sundays .mark svg{display:block;width:480px;height:480px}
+#sundays .text{height:100%;justify-content:center;gap:28px;padding-left:40px}
+/* The mark from sundays.html, held on its last frame. */
+.m0,.m1,.m2,.m3,.m4,.m5,.m6{stroke-dashoffset:0}
+.ri{opacity:0}
+</style>
+</head>
+<body>
+<div class="card" id="home">
+  <div class="text"><span class="seal zh">时</span><div><h1>Richard<br>Shi Zhang<span class="zh name">张时</span></h1><p style="margin-top:30px">Quantitative biology at USC, film scores, and tools for groups I'm part of.</p></div></div>
+  <div class="photo"></div>
+</div>
+<div class="card" id="sundays">
+  <div class="mark"></div>
+  <div class="text"><h1>Sundays<br>in LA</h1><p>A creative coworking session for students at USC and UCLA.</p></div>
+</div>
+<script>
+var card = (location.search.match(/[?&]card=(home|sundays)\b/) || [])[1] || "home";
+document.getElementById(card).classList.add("on");
+if (card === "sundays") fetch("/sundays.html").then(function (r) { return r.text(); }).then(function (html) {
+  var svg = new DOMParser().parseFromString(html, "text/html").querySelector("#mark svg");
+  svg.removeAttribute("style");
+  document.querySelector(".mark").appendChild(svg);
+});
+</script>
+</body>
+</html>
