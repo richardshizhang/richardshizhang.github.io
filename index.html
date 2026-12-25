@@ -120,26 +120,7 @@ button{font:inherit;color:inherit}
 html.loading { overflow: hidden; }
 .loader a { color: #A32A22; }
 .loader a:hover { color: #1B1B1A; }
-/* 时 is written in time with the mullet loop (5.96 s): 日 across the first, upright belly-flop hop, the long horizontal ends as the
-   second leap leaves the water, the hook flicks as it lands on its side, and the dot lands last. Starts when the fish loads. */
-@keyframes w0{0%,7.70%{stroke-dashoffset:1;opacity:0}7.72%{stroke-dashoffset:1;opacity:1}13.09%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w0{animation:w0 5.96s linear infinite}
-@keyframes w1{0%,14.07%{stroke-dashoffset:1;opacity:0}14.09%{stroke-dashoffset:1;opacity:1}19.97%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w1{animation:w1 5.96s linear infinite}
-@keyframes w2{0%,20.95%{stroke-dashoffset:1;opacity:0}20.97%{stroke-dashoffset:1;opacity:1}23.99%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w2{animation:w2 5.96s linear infinite}
-@keyframes w3{0%,24.98%{stroke-dashoffset:1;opacity:0}25.00%{stroke-dashoffset:1;opacity:1}28.02%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w3{animation:w3 5.96s linear infinite}
-@keyframes w4{0%,29.01%{stroke-dashoffset:1;opacity:0}29.03%{stroke-dashoffset:1;opacity:1}36.07%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w4{animation:w4 5.96s linear infinite}
-@keyframes w5{0%,37.06%{stroke-dashoffset:1;opacity:0}37.08%{stroke-dashoffset:1;opacity:1}49.50%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w5{animation:w5 5.96s linear infinite}
-@keyframes w6{0%,51.99%{stroke-dashoffset:1;opacity:0}52.01%{stroke-dashoffset:1;opacity:1}55.37%,83.89%{stroke-dashoffset:0;opacity:1}93.12%,100%{stroke-dashoffset:0;opacity:0}}
-.go .w6{animation:w6 5.96s linear infinite}
-@media (prefers-reduced-motion: reduce) {
-  .w0, .w1, .w2, .w3, .w4, .w5, .w6, .go .w0, .go .w1, .go .w2, .go .w3, .go .w4, .go .w5, .go .w6 { animation: none; stroke-dashoffset: 0; opacity: 1; }
-  .loader { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .loader { transition: none; } }
 .map-asia,.map-list{display:none}
 @media (prefers-reduced-motion:reduce){.route,.bankA,.bankB{animation:none}.wisp,.wispR{animation:none}.swim,.swim.rise{animation:none}}
 
@@ -529,7 +510,7 @@ html.fishing, html.fishing * { cursor: none !important; }
 </head>
 <body>
 <!-- Loading screen: first visit only (localStorage "loader-seen"), or any time with ?loader=1. It waits in a template,
-     so returning visitors don't download the fish. -->
+     so returning visitors don't get it at all. -->
 <template id="loader-tpl">
 <div class="loader" id="loader" role="status" aria-label="Loading" style="overflow: hidden; min-height: 100vh; box-sizing: border-box; background: #F3EFE6; color: #1B1B1A; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px">
 <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
@@ -565,22 +546,19 @@ html.fishing, html.fishing * { cursor: none !important; }
 <g transform="translate(0 900) scale(1 -1)">
 <g fill="#1B1B1A" opacity=".05"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g>
 <g filter="url(#ld-inkedge)" id="loader-strokes">
-<path class="w0" d="M141 689 L170 652 L178 600 L180 464 L163 228 L168 160" pathLength="1" clip-path="url(#ld-shi0)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
-<path class="w1" d="M204 667 L221 662 L318 689 L357 664 L360 338 L355 225 L348 201 L352 155" pathLength="1" clip-path="url(#ld-shi1)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
-<path class="w2" d="M204 427 L216 441 L235 449 L297 451" pathLength="1" clip-path="url(#ld-shi2)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
-<path class="w3" d="M196 194 L212 211 L303 222" pathLength="1" clip-path="url(#ld-shi3)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
-<path class="w4" d="M419 524 L475 515 L835 576 L888 577 L916 569" pathLength="1" clip-path="url(#ld-shi4)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
-<path class="w5" d="M681 805 L710 787 L730 762 L723 587 L731 104 L730 40 L724 6 L706 22 L640 66 L578 91" pathLength="1" clip-path="url(#ld-shi5)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
-<path class="w6" d="M464 392 L552 324 L571 286" pathLength="1" clip-path="url(#ld-shi6)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M141 689 L170 652 L178 600 L180 464 L163 228 L168 160" pathLength="1" clip-path="url(#ld-shi0)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M204 667 L221 662 L318 689 L357 664 L360 338 L355 225 L348 201 L352 155" pathLength="1" clip-path="url(#ld-shi1)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M204 427 L216 441 L235 449 L297 451" pathLength="1" clip-path="url(#ld-shi2)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M196 194 L212 211 L303 222" pathLength="1" clip-path="url(#ld-shi3)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M419 524 L475 515 L835 576 L888 577 L916 569" pathLength="1" clip-path="url(#ld-shi4)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M681 805 L710 787 L730 762 L723 587 L731 104 L730 40 L724 6 L706 22 L640 66 L578 91" pathLength="1" clip-path="url(#ld-shi5)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M464 392 L552 324 L571 286" pathLength="1" clip-path="url(#ld-shi6)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
 </g>
 </g>
 </svg>
 </div>
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 0">
-<img src="assets/img/mullet-loader.webp" id="loader-fish" alt="" style="width: min(486px, 92vw); height: auto; display: block">
-<svg viewBox="0 0 300 10" aria-hidden="true" style="width: min(540px, 96vw); height: 10px; display: block; margin-top: -24px">
-<path d="M6 5 C 60 3.6, 120 6.2, 180 4.6 S 260 5.6, 294 4.8" fill="none" stroke="#1B1B1A" stroke-width="1.2" stroke-linecap="round" opacity=".22"></path>
-</svg>
+<canvas id="loader-fish" aria-hidden="true" style="width: min(1000px, 100vw); height: 212px; display: block; margin: -116px 0 -23px; pointer-events: none; color: #1B1B1A"></canvas>
 </div>
 <p style="position: relative; margin: 0; font-size: 17px; font-weight: 500">Richard Shi Zhang</p>
 <div id="loader-clock" aria-hidden="true" style="position: relative; margin-top: -16px; font-size: 15px; line-height: 1.55; color: #55534E; font-variant-numeric: tabular-nums; white-space: nowrap"><span><span class="cc-code" style="color: #A32A22; letter-spacing: .06em">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh" style="font-size: .95em">洛杉矶</span> <span class="cc-time" style="color: #1B1B1A"></span></span></div>
@@ -1404,6 +1382,190 @@ var TRACKS = [
   setInterval(tick, 30000);
 })();
 
+// ---------- The koi's drawing, for the loading screen and the cursor: koi-1.webp straightened along its spine so that it can bend, facing right, with
+// one side fin beside it. g: the canvas to draw on. LEN: the koi's length in px. A spine is a list of points from its nose to its tail. ----------
+function koiFish(g, LEN, onready, onlost) {
+  var bench = document.createElement("canvas");
+  function mid(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  // the size of the drawing, its middle line, where its nose is, how long it is, and the size of the fin beside it
+  var ART = { w: 240, h: 72, mid: 36, nose: 233, long: 228, fin: 48, ready: false, lost: false, img: new Image() };
+  ART.img.onload = function () { ART.fill = g.createPattern(ART.img, "no-repeat"); ART.ready = !!ART.fill; if (onready) onready(); };
+  ART.img.onerror = function () { ART.lost = true; if (onlost) onlost(); };
+  // its outline: how far along it is from the nose, and half its width there, as shares of its length
+  var HULL = [[0, .011], [.012, .028], [.03, .059], [.06, .081], [.1, .094], [.16, .105], [.22, .107], [.3, .103], [.38, .097], [.46, .087], [.54, .075], [.62, .059], [.68, .041], [.72, .024], [.75, .015]];
+
+  // A smooth curve through the spine's joints: where it is, and which way it's heading, u of the way from nose to tail.
+  function along(spine, u) {
+    var last = spine.length - 1, f = mid(u, 0, 1) * last, j = Math.min(last - 1, Math.floor(f)), t = f - j;
+    var b = spine[j], c = spine[j + 1], a = spine[j - 1] || { x: 2 * b.x - c.x, y: 2 * b.y - c.y }, d = spine[j + 2] || { x: 2 * c.x - b.x, y: 2 * c.y - b.y };
+    function at(k) { return .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); }
+    function to(k) { return c[k] - a[k] + 2 * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t + 3 * (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t; }
+    var dx = to("x"), dy = to("y"), m = Math.hypot(dx, dy) || 1;
+    return { x: at("x"), y: at("y"), dx: dx / m, dy: dy / m };
+  }
+  // Side fins: folded back at speed, paddling at rest, and the one on the inside of a turn held out.
+  function finSweep(side, o) { return mid(.95 * o.speed - side * o.bank * 1.1 + (1 - o.speed) * .2 * Math.sin(o.phase * .55 + (side > 0 ? 0 : 1.1)), -.35, 1); }
+  // o: phase, speed (0 to 1), bank (which way it's turning), squash (shorter along its length), shade (its shadow in the air: [alpha, x, y, colour]),
+  // smooth (every slice bent by itself: for the loading screen, where the koi is bigger and swims slowly enough to see slices snap)
+  function drawKoi(spine, o) {
+    var k = LEN / ART.long, hip = along(spine, .155);
+    function off(p, out, back) { return [p.x - p.dy * out * LEN + p.dx * back * LEN, p.y + p.dx * out * LEN + p.dy * back * LEN]; }
+    if (o.shade) {
+      var path = new Path2D(), ribs = HULL.map(function (h) { var p = along(spine, h[0]); p.w = h[1]; return p; }), pts = [], end = along(spine, 1), fork = along(spine, .93);
+      ribs.forEach(function (p) { pts.push(off(p, p.w, 0)); });
+      pts.push(off(end, .08, 0), off(fork, 0, 0), off(end, -.08, 0));
+      ribs.reverse().forEach(function (p) { pts.push(off(p, -p.w, 0)); });
+      pts.forEach(function (p, i) { path[i ? "lineTo" : "moveTo"](p[0], p[1]); });
+      path.closePath();
+      [1, -1].forEach(function (s) {
+        var a = finSweep(s, o) + .5, c = off(hip, s * (.0965 + .09 * Math.cos(a)), .09 * Math.sin(a)), r = Math.atan2(hip.dy, hip.dx) + s * (Math.PI / 2 - a);
+        path.moveTo(c[0] + Math.cos(r) * .097 * LEN, c[1] + Math.sin(r) * .097 * LEN);
+        path.ellipse(c[0], c[1], .097 * LEN, .048 * LEN, r, 0, 7);
+      });
+      g.save(); g.translate(o.shade[1], o.shade[2]); g.globalAlpha = o.shade[0]; g.fillStyle = o.shade[3]; g.fill(path); g.restore();
+    }
+    [1, -1].forEach(function (s) {
+      var p = off(hip, s * .0965, 0);
+      g.save();
+      g.transform(-hip.dx * k, -hip.dy * k, -hip.dy * s * k, hip.dx * s * k, p[0], p[1]);
+      g.rotate(finSweep(s, o));
+      g.scale(1, -1);
+      g.drawImage(ART.img, ART.w, 12, ART.fin, ART.fin, -36, -42, ART.fin, ART.fin);
+      g.restore();
+    });
+    // The body is cut across into slices, each turned to lie along the spine. Neighbours that point the same way are drawn as one, so there are few joins.
+    var N = o.smooth ? 48 : 24, step = ART.w / N, cuts = [], sq = o.squash || 1;
+    for (var i = 0; i < N; i++) {
+      var m = (i + .5) * step, u = (ART.nose - m) / ART.long, q = along(spine, u), past = (u - mid(u, 0, 1)) * LEN * sq, run = cuts[cuts.length - 1];
+      q.x += q.dx * past; q.y += q.dy * past; q.m = m; q.i = i;
+      if (run && !o.smooth && Math.abs(run[0].dx * q.dy - run[0].dy * q.dx) < .06) run.push(q); else cuts.push([q]);
+    }
+    // The watercolour is a little see-through, so slices painted over each other would show as stripes. They're put together on a canvas of their own,
+    // where each one replaces what it overlaps, and the finished fish goes on the page in one piece.
+    var T = g.getTransform(), z = Math.hypot(T.a, T.b), pad = LEN * .16, xs = spine.map(function (p) { return p.x; }), ys = spine.map(function (p) { return p.y; });
+    var X = Math.floor((Math.min.apply(0, xs) - pad) * z + T.e), Y = Math.floor((Math.min.apply(0, ys) - pad) * z + T.f);
+    var W = Math.ceil((Math.max.apply(0, xs) + pad) * z + T.e) - X, H = Math.ceil((Math.max.apply(0, ys) + pad) * z + T.f) - Y, b = bench.getContext("2d");
+    if (bench.width < W) bench.width = W;
+    if (bench.height < H) bench.height = H;
+    b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = "source-over"; b.clearRect(0, 0, bench.width, bench.height);
+    cuts.forEach(function (run) {
+      var c = run[run.length >> 1], x0 = Math.max(0, run[0].i * step - 3), x1 = Math.min(ART.w, (run[run.length - 1].i + 1) * step + 3);
+      b.setTransform(-c.dx * k * z * sq, -c.dy * k * z * sq, c.dy * k * z, -c.dx * k * z, c.x * z + T.e - X, c.y * z + T.f - Y);
+      b.translate(-c.m, -ART.mid);
+      b.globalCompositeOperation = "destination-out"; b.fillStyle = "#000"; b.fillRect(x0, 0, x1 - x0, ART.h); // the same rectangle twice, so both have the same soft edge
+      b.globalCompositeOperation = "lighter"; b.fillStyle = ART.fill; b.fillRect(x0, 0, x1 - x0, ART.h);
+    });
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bench, 0, 0, W, H, X, Y, W, H); g.restore();
+  }
+  // Swimming: each joint trails the one ahead of it and can only bend so far, so the body curves and never folds. theta: which way the body lies from the nose.
+  function trail(spine, theta) {
+    var a = theta, seg = LEN / (spine.length - 1);
+    for (var i = 1; i < spine.length; i++) {
+      if (i > 1) { var to = Math.atan2(spine[i].y - spine[i - 1].y, spine[i].x - spine[i - 1].x) - a; a += mid(Math.atan2(Math.sin(to), Math.cos(to)), -.17, .17); }
+      spine[i].x = spine[i - 1].x + Math.cos(a) * seg;
+      spine[i].y = spine[i - 1].y + Math.sin(a) * seg;
+    }
+  }
+  // The same spine with the swimming wave on it. The nose never moves.
+  function wagged(spine, phase, amp) {
+    var last = spine.length - 1;
+    return spine.map(function (p, i) {
+      var q = spine[Math.max(0, i - 1)], r = spine[Math.min(last, i + 1)], t = i / last;
+      var a = Math.atan2(r.y - q.y, r.x - q.x), off = amp * Math.pow(t, 2.4) * Math.sin(phase - t * 3);
+      return { x: p.x - Math.sin(a) * off, y: p.y + Math.cos(a) * off };
+    });
+  }
+  return { art: ART, draw: drawKoi, wagged: wagged, trail: trail, load: function () { if (!ART.img.src) ART.img.src = "assets/img/koi-cursor.webp"; } };
+}
+
+// ---------- The loading screen's koi. It swims along a bar at a steady pace, inking it in, and round a loop at the end: once, or until the page has loaded.
+// Then it swims off and sinks.
+// draw(dt, go, out): dt is the seconds since the last frame, go says the page is ready, out is the seconds since the board began to leave, or null. ----------
+function loaderKoi(cv) {
+  var g = cv.getContext("2d"), small = innerWidth < 600, LEN = small ? 72 : 110, JOINTS = 12;
+  // The canvas reaches above and below its place in the column, so the koi has room. H: its height. Y: how far down it the water is. DOWN: how far down the place itself (73 px) that is.
+  var W = 0, H = 212, Y = 162, DOWN = 46;
+  var began, koi = koiFish(g, LEN, function () { began(); }, function () { began(); });
+  var ink = "#1B1B1A", phase = 0, up = 0; // up: seconds since it appeared
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mid(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function ease(v) { v = mid(v, 0, 1); return v * v * (3 - 2 * v); }
+  function size() {
+    cv.style.height = H + "px"; cv.style.margin = DOWN - Y + "px 0 " + (73 - DOWN - H + Y) + "px";
+    W = cv.clientWidth; cv.width = W * 2; cv.height = H * 2;
+  }
+  // a dashed ring on the water, as the cursor's koi makes
+  function ring(x, y, r, age, secs) {
+    var u = age / secs, e = 1 - Math.pow(1 - u, 2.4);
+    if (u <= 0 || u >= 1) return;
+    g.save(); g.globalAlpha = .6 * (1 - u); g.strokeStyle = ink; g.lineWidth = 1.2; g.setLineDash([r * .5 * e + 3, r * .1 * e + 3]);
+    g.beginPath(); g.arc(x, y, r * e, 0, 7); g.stroke(); g.restore();
+  }
+
+  // HALF: half the bar. TURN: where its nose is when it starts the loop, a little before the end on a phone, so the loop fits. ROUND: the loop's radius.
+  // PACE: its speed along the bar in px/s, which gets it there just before the last stroke of 时.
+  var HALF = Math.min(243, innerWidth * (small ? .34 : .38)), TURN = HALF - (small ? 26 : 0), ROUND = LEN * .56, PACE = (HALF + TURN - LEN) / 3.1;
+  // x, y: its nose. head: which way it's heading, counted on round the loops (0 is right, and it turns upwards). goal: where the turn ends. inked: how far the line is.
+  var x = LEN - HALF, y = 0, head = 0, spin = 0, v = PACE * .6, amp = 5, goal = 0, off = false, sunk = 0, inked = -HALF, lapped = 0, dive = null, spine = [];
+  for (var i = 0; i < JOINTS; i++) spine.push({ x: x - i * LEN / (JOINTS - 1), y: 0 });
+  function swim(h, go, out) {
+    if (!goal && out !== null) off = true; // Enter → while it's still on the bar: it makes a dash for it, with no loop
+    if (!goal && !off && x >= TURN) goal = 2 * Math.PI;
+    if (goal && !go && goal - head < 1.3) goal += 2 * Math.PI; // still loading, so round again
+    v = lerp(v, off ? 620 : goal ? (go ? 310 : 230) : PACE, 1 - Math.exp(-h * 4));
+    spin = lerp(spin, Math.min(v / ROUND, (goal - head) * 7), 1 - Math.exp(-h * 11));
+    head += spin * h; x += Math.cos(head) * v * h; y -= Math.sin(head) * v * h;
+    amp = lerp(amp, mid(3 + v / 34, 3, 9), 1 - Math.exp(-h * 6)); phase += h * mid(5 + v / 24, 5, 19);
+    if (goal) lapped += h;
+    if (off ? out > .25 : goal && go && goal - head < .5) { sunk += h; dive = dive || [x + 60, y]; }
+    spine[0].x = x; spine[0].y = y; koi.trail(spine, Math.PI - head + .05 * Math.sin(phase));
+    var tail = spine[JOINTS - 1];
+    inked = goal && head > 1 ? lerp(inked, HALF, 1 - Math.exp(-h * 12)) : Math.max(inked, Math.min(HALF, tail.x + LEN * .1));
+  }
+  function bar(dt, go, out) {
+    for (var n = Math.ceil(dt / .008), j = 0; j < n; j++) swim(dt / n, go, out);
+    // The line: ink behind the koi, still rocking where its tail has just been, and faint ahead of it, right from its nose. It's reeled in when the koi leaves.
+    var gone = out === null ? 0 : out, tail = spine[JOINTS - 1], sway = -.78 * amp * Math.exp(-Math.max(0, Math.hypot(tail.x - inked, tail.y) - LEN * .1) / 14), start = lerp(-HALF, inked, ease(gone / .6)), d;
+    g.lineCap = g.lineJoin = "round"; g.strokeStyle = ink;
+    g.lineWidth = 1.2; g.globalAlpha = .24 * (1 - ease(gone / .35)) * mid((TURN - x) / 24, 0, 1);
+    if (!goal && HALF > x) { g.beginPath(); g.moveTo(x - 1, 0); g.lineTo(HALF, 0); g.stroke(); }
+    g.lineWidth = 2.2; g.globalAlpha = .9 * ease(up / .5);
+    if (inked - start > 1) {
+      g.beginPath();
+      for (d = 0; d < inked - start; d += 3) g.lineTo(inked - d, sway * Math.exp(-d / 38) * Math.sin(phase - 2.7 - d / 15));
+      g.lineTo(start, 0); g.stroke();
+    }
+    ring(LEN * .6 - HALF, 0, 30, up - .05, .8);
+    ring(TURN, 0, 20, lapped, .6);
+    if (dive) { ring(dive[0], dive[1], 36, sunk - .12, .7); ring(dive[0], dive[1], 19, sunk - .12, .55); }
+    // It comes up from under the water at the start of the bar, and goes back under as it swims off.
+    var rise = ease(up / .5), sink = ease(sunk / .5), z = (.8 + .2 * rise) * (1 - .22 * sink);
+    g.save(); g.translate(x, y); g.scale(z, z); g.translate(-x, -y); g.globalAlpha = rise * (1 - sink);
+    if (koi.art.ready && g.globalAlpha > .01) koi.draw(koi.wagged(spine, phase, amp), { phase: phase, speed: mid(v / 480, 0, 1), bank: mid(spin * .09, -.5, .5), smooth: true });
+    g.restore();
+  }
+
+  function draw(dt, go, out) {
+    ink = getComputedStyle(cv).color;
+    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, W, H); g.translate(W / 2, Y);
+    if (koi.art.ready) up += dt;
+    bar(dt, go, out);
+  }
+  addEventListener("resize", function () { if (cv.isConnected) size(); });
+  size();
+  return {
+    load: function (then) { began = then; koi.load(); },
+    draw: draw,
+    // One still picture, for reduced motion: at the end of the bar.
+    pose: function () {
+      up = 9; x = HALF - 1; inked = HALF - LEN * .9;
+      spine.forEach(function (p, i) { p.x = x - i * LEN / (JOINTS - 1); });
+      draw(0, true, null);
+    }
+  };
+}
+
 // ---------- Preloader: stays until 时 is fully drawn and the page has loaded (at most 6 s) ----------
 (function () {
   var root = document.documentElement;
@@ -1411,20 +1573,47 @@ var TRACKS = [
   var site = document.getElementById("site");
   if (!loader) return;
 
-  // The 时 strokes start when the mullet animation loads, so the two stay in step; the last stroke lands
-  // about 3.3 s after that. MIN_MS (from that start) gives the finished character a beat before the fade.
-  // MAX_MS (from the first painted frame) stops a slow image from holding the page.
+  // The strokes of 时 run on a clock, t, in seconds. It starts when the koi's drawing has loaded, and while the page is still loading it eases off at HOLD,
+  // before the last stroke; the koi swims round at the end of its bar meanwhile. The last stroke lands at 3.3 s; END gives the finished character a
+  // beat before the board leaves. MAX_MS (from the first painted frame) stops a slow image from holding the page.
   // A tab opened in the background waits until it's shown.
-  var MIN_MS = 3800, MAX_MS = 6000, closed = false, loaded = false, startedAt = null;
-  var fish = document.getElementById("loader-fish"), strokes = document.getElementById("loader-strokes");
-  function startStrokes() {
-    if (startedAt !== null) return;
-    startedAt = performance.now();
-    strokes.classList.add("go");
-    maybeClose();
-  }
+  var HOLD = 3, END = 3.8, MAX_MS = 6000, closed = false, loaded = false, shown = 0;
+  var WRITE = [[.46, .78], [.84, 1.19], [1.25, 1.43], [1.49, 1.67], [1.73, 2.15], [2.21, 2.95], [3.1, 3.3]]; // when each stroke starts and ends
+  var still = !loader.animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fish = document.getElementById("loader-fish"), strokes = [].slice.call(document.querySelectorAll("#loader-strokes path"));
+  var koi = loaderKoi(fish);
+  var t = 0, rate = 1, last = null, out = null, pace = 1; // out: seconds since the board began to leave. pace: how fast it leaves
   root.classList.add("loading");
   site.inert = true;
+
+  function mid(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  // Writes 时 as far as t.
+  function write() {
+    strokes.forEach(function (el, i) {
+      var w = WRITE[i], u = mid((t - w[0]) / (w[1] - w[0]), 0, 1);
+      el.style.strokeDashoffset = 1 - u; el.style.opacity = u ? 1 : 0;
+    });
+  }
+  function frame(now) {
+    if (!loader.isConnected) return;
+    var dt = Math.max(0, (now - last) / 1000), go = loaded || out !== null || now - shown > MAX_MS - 1100;
+    last = now;
+    if (out !== null) { out += dt * pace; rate = 9; }
+    else rate += ((go ? 1 : mid((HOLD - t) / .5, 0, 1)) - rate) * (1 - Math.exp(-dt * 9));
+    t = Math.min(go ? END : Math.max(t, HOLD), t + dt * rate);
+    write();
+    koi.draw(out === null ? dt : dt * pace, go, out);
+    if (t >= END && out === null) close();
+    requestAnimationFrame(frame);
+  }
+  function begin() {
+    if (still) { t = END; write(); return koi.pose(); }
+    if (last !== null) return;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  // With reduced motion nothing moves: 时 is written and the koi holds its pose, for as long as the board would have taken.
+  function settle() { if (still && loaded && performance.now() - shown >= END * 1000) close(); }
 
   function close(fast) {
     if (closed) return;
@@ -1432,7 +1621,7 @@ var TRACKS = [
     try { localStorage.setItem("loader-seen", "1"); } catch (e) {}
     site.inert = false;
     loader.setAttribute("aria-hidden", "true");
-    if (!loader.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (still) {
       loader.classList.add("done");
       root.classList.remove("loading");
       setTimeout(function () { loader.remove(); }, 600);
@@ -1441,7 +1630,7 @@ var TRACKS = [
     leave(fast);
   }
 
-  // Leaving the board. The 稍候 LOADING line drops off letter by letter, the mullet dives, and the grid and the name
+  // Leaving the board. The 稍候 LOADING line drops off letter by letter, the koi swims off from the end of its bar, and the grid and the name
   // sink into the paper. Meanwhile the board takes on the page's time of day: paper, clouds, hills, 时 and clock turn
   // to the day, dusk or night colours. Only then do the thin clouds part to the left and right and the paper
   // dissolves into the page, while 时 flies up into the seal in the top bar and the clock glides onto the hero's
@@ -1456,7 +1645,6 @@ var TRACKS = [
     var ps = loader.querySelectorAll(":scope > p"), name = ps[0], line = ps[1];
     var enter = document.getElementById("loader-enter");
     var board = loader.querySelector(":scope > div");
-    var water = fish.parentNode.querySelector("svg");
     var clock = document.getElementById("loader-clock"), heroClock = document.getElementById("cityclock");
     var nav = [].slice.call(document.querySelectorAll(".a-top > *"));
     var hero = [].slice.call(document.querySelectorAll(".a-hero-row > div > :not(.a-cta), .a-cta > .btn, .a-portrait, .a-index"));
@@ -1465,9 +1653,8 @@ var TRACKS = [
     var PAPER = cs.backgroundColor, MIST = css("--mist", "#FFFFFF"), WASH = css("--wash", "#3A3B3A"), INK = css("--ink", "#1B1B1A");
     var grid = board.children[0], glyph = board.children[1], seal = document.getElementById("seal");
 
-    // 时 stays fully written. Enter → can come before the last stroke, or the loop may have begun to fade it.
-    strokes.classList.add("go");
-    strokes.getAnimations({ subtree: true }).forEach(function (a) { a.currentTime = 5960 * .8; a.pause(); });
+    // From here the koi and the strokes run on the exit's time (see frame()): 时 rushes through whatever Enter → left unwritten.
+    out = 0; pace = 1 / k;
 
     // 1. Each letter of 稍候 LOADING falls on its own, like ink off a brush; Enter → goes with them.
     var letters = [];
@@ -1494,11 +1681,8 @@ var TRACKS = [
     });
     A(enter, [{ transform: "none", opacity: 1 }, { transform: "translateY(26px)", opacity: 0 }], 90, 440, FALL);
 
-    // 2. The mullet dives below its line in the water, and the line ripples out.
-    var h = fish.offsetHeight;
-    A(fish, [{ transform: "none", clipPath: "inset(0 0 0 0)" },
-             { transform: "translateY(" + h + "px)", clipPath: "inset(0 0 " + h + "px 0)" }], 120, 560, FALL);
-    A(water, [{ transform: "none", opacity: 1 }, { transform: "scaleX(1.12)", opacity: 0 }], 500, 420, "ease-out");
+    // 2. The koi leaves by itself, on its canvas: it finishes its loop, swims off and sinks, and its line is reeled in. The ink there follows the page's.
+    A(fish, [{ color: "#1B1B1A" }, { color: INK }], 200, 1000, "ease-in-out");
 
     // 3. The grid, the faint 时 under the strokes and the name sink into the paper. The written 时 stays, to fly up
     //    to the seal in the top bar (step 6).
@@ -1527,7 +1711,7 @@ var TRACKS = [
     A(clock.querySelector(".cc-code"), [{ color: "#A32A22" }, { color: hcs(".cc-code") }], TINT_AT, TINT_MS, "ease-in-out");
     A(clock.querySelector(".cc-time"), [{ color: "#1B1B1A" }, { color: hcs(".cc-time") }], TINT_AT, TINT_MS, "ease-in-out");
     // 时's ink turns to the page's ink too, so it stays readable on the night paper.
-    [].forEach.call(strokes.querySelectorAll("path"), function (el) {
+    strokes.forEach(function (el) {
       A(el, [{ stroke: "#1B1B1A" }, { stroke: INK }], TINT_AT, TINT_MS, "ease-in-out");
     });
 
@@ -1596,18 +1780,15 @@ var TRACKS = [
     });
   }
 
-  function maybeClose() {
-    if (loaded && startedAt !== null) setTimeout(close, Math.max(0, startedAt + MIN_MS - performance.now()));
-  }
-
-  requestAnimationFrame(function () {
+  requestAnimationFrame(function (now) {
+    shown = now;
     setTimeout(close, MAX_MS);
-    if (fish.complete) startStrokes();
-    else { fish.addEventListener("load", startStrokes); fish.addEventListener("error", startStrokes); }
-    setTimeout(startStrokes, 2000); // if the fish is slow, write the character anyway
+    setTimeout(begin, 2000); // if the drawing is slow, write the character anyway
+    if (still) setTimeout(settle, END * 1000 + 50);
+    koi.load(begin);
   });
   if (document.readyState === "complete") loaded = true;
-  else window.addEventListener("load", function () { loaded = true; maybeClose(); });
+  else window.addEventListener("load", function () { loaded = true; settle(); });
   document.getElementById("loader-enter").addEventListener("click", function (e) {
     e.preventDefault();
     close(true);
@@ -1672,7 +1853,7 @@ var TRACKS = [
   var cv = document.getElementById("koi"), btn = document.getElementById("koi-release");
   var mouse = window.matchMedia("(hover: hover) and (pointer: fine)"), still = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (!cv || !btn) return;
-  var g = cv.getContext("2d"), bench = document.createElement("canvas");
+  var g = cv.getContext("2d");
   var HALF_PI = Math.PI / 2;
   // LEN: its length in px. JOINTS: how many points its spine has. REST: the way it lies when the mouse stops, like an arrow cursor. BOX: the canvas's size in px.
   var LEN = 82, JOINTS = 12, SEG = LEN / (JOINTS - 1), REST = 1.02, BOX = 300;
@@ -1688,94 +1869,8 @@ var TRACKS = [
     ink = { line: cs.getPropertyValue("--ink").trim(), paper: cs.getPropertyValue("--paper").trim(), red: cs.getPropertyValue("--redtext").trim(), night: site.classList.contains("night") };
   }
 
-  // ----- The drawing: koi-1.webp straightened along its spine so that it can bend, facing right, with one side fin beside it -----
-  var ART = { w: 240, h: 72, nose: 233, long: 228, fin: 48, ready: false, lost: false, img: new Image(), fill: null };
-  ART.img.onload = function () { ART.fill = g.createPattern(ART.img, "no-repeat"); ART.ready = !!ART.fill; comeBack(); };
-  ART.img.onerror = function () { ART.lost = true; label(); }; // no drawing: the arrow stays, and there's nothing to let go
-  // its outline: how far along it is from the nose, and half its width there, as shares of its length
-  var HULL = [[0, .011], [.012, .028], [.03, .059], [.06, .081], [.1, .094], [.16, .105], [.22, .107], [.3, .103], [.38, .097], [.46, .087], [.54, .075], [.62, .059], [.68, .041], [.72, .024], [.75, .015]];
-
-  // A smooth curve through the spine's joints: where it is, and which way it's heading, u of the way from nose to tail.
-  function along(spine, u) {
-    var last = spine.length - 1, f = mid(u, 0, 1) * last, j = Math.min(last - 1, Math.floor(f)), t = f - j;
-    var b = spine[j], c = spine[j + 1], a = spine[j - 1] || { x: 2 * b.x - c.x, y: 2 * b.y - c.y }, d = spine[j + 2] || { x: 2 * c.x - b.x, y: 2 * c.y - b.y };
-    function at(k) { return .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); }
-    function to(k) { return c[k] - a[k] + 2 * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t + 3 * (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t; }
-    var dx = to("x"), dy = to("y"), m = Math.hypot(dx, dy) || 1;
-    return { x: at("x"), y: at("y"), dx: dx / m, dy: dy / m };
-  }
-  // Side fins: folded back at speed, paddling at rest, and the one on the inside of a turn held out.
-  function finSweep(side, o) { return mid(.95 * o.speed - side * o.bank * 1.1 + (1 - o.speed) * .2 * Math.sin(o.phase * .55 + (side > 0 ? 0 : 1.1)), -.35, 1); }
-  // o: phase, speed (0 to 1), bank (which way it's turning), squash (shorter along its length), shade (its shadow in the air: [alpha, x, y])
-  function drawKoi(spine, o) {
-    var k = LEN / ART.long, hip = along(spine, .155);
-    function off(p, out, back) { return [p.x - p.dy * out * LEN + p.dx * back * LEN, p.y + p.dx * out * LEN + p.dy * back * LEN]; }
-    if (o.shade) {
-      var path = new Path2D(), ribs = HULL.map(function (h) { var p = along(spine, h[0]); p.w = h[1]; return p; }), pts = [], end = along(spine, 1), fork = along(spine, .93);
-      ribs.forEach(function (p) { pts.push(off(p, p.w, 0)); });
-      pts.push(off(end, .08, 0), off(fork, 0, 0), off(end, -.08, 0));
-      ribs.reverse().forEach(function (p) { pts.push(off(p, -p.w, 0)); });
-      pts.forEach(function (p, i) { path[i ? "lineTo" : "moveTo"](p[0], p[1]); });
-      path.closePath();
-      [1, -1].forEach(function (s) {
-        var a = finSweep(s, o) + .5, c = off(hip, s * (.0965 + .09 * Math.cos(a)), .09 * Math.sin(a)), r = Math.atan2(hip.dy, hip.dx) + s * (HALF_PI - a);
-        path.moveTo(c[0] + Math.cos(r) * .097 * LEN, c[1] + Math.sin(r) * .097 * LEN);
-        path.ellipse(c[0], c[1], .097 * LEN, .048 * LEN, r, 0, 7);
-      });
-      g.save(); g.translate(o.shade[1], o.shade[2]); g.globalAlpha = o.shade[0]; g.fillStyle = ink.night ? "#000" : ink.line; g.fill(path); g.restore();
-    }
-    [1, -1].forEach(function (s) {
-      var p = off(hip, s * .0965, 0);
-      g.save();
-      g.transform(-hip.dx * k, -hip.dy * k, -hip.dy * s * k, hip.dx * s * k, p[0], p[1]);
-      g.rotate(finSweep(s, o));
-      g.scale(1, -1);
-      g.drawImage(ART.img, ART.w, 12, ART.fin, ART.fin, -36, -42, ART.fin, ART.fin);
-      g.restore();
-    });
-    // The body is cut across into slices, each turned to lie along the spine. Neighbours that point the same way are drawn as one, so there are few joins.
-    var N = 24, step = ART.w / N, cuts = [], sq = o.squash || 1;
-    for (var i = 0; i < N; i++) {
-      var m = (i + .5) * step, u = (ART.nose - m) / ART.long, q = along(spine, u), past = (u - mid(u, 0, 1)) * LEN * sq, run = cuts[cuts.length - 1];
-      q.x += q.dx * past; q.y += q.dy * past; q.m = m; q.i = i;
-      if (run && Math.abs(run[0].dx * q.dy - run[0].dy * q.dx) < .06) run.push(q); else cuts.push([q]);
-    }
-    // The watercolour is a little see-through, so slices painted over each other would show as stripes. They're put together on a canvas of their own,
-    // where each one replaces what it overlaps, and the finished fish goes on the page in one piece.
-    var T = g.getTransform(), z = Math.hypot(T.a, T.b), pad = LEN * .16, xs = spine.map(function (p) { return p.x; }), ys = spine.map(function (p) { return p.y; });
-    var X = Math.floor((Math.min.apply(0, xs) - pad) * z + T.e), Y = Math.floor((Math.min.apply(0, ys) - pad) * z + T.f);
-    var W = Math.ceil((Math.max.apply(0, xs) + pad) * z + T.e) - X, H = Math.ceil((Math.max.apply(0, ys) + pad) * z + T.f) - Y, b = bench.getContext("2d");
-    if (bench.width < W) bench.width = W;
-    if (bench.height < H) bench.height = H;
-    b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = "source-over"; b.clearRect(0, 0, bench.width, bench.height);
-    cuts.forEach(function (run) {
-      var c = run[run.length >> 1], x0 = Math.max(0, run[0].i * step - 3), x1 = Math.min(ART.w, (run[run.length - 1].i + 1) * step + 3);
-      b.setTransform(-c.dx * k * z * sq, -c.dy * k * z * sq, c.dy * k * z, -c.dx * k * z, c.x * z + T.e - X, c.y * z + T.f - Y);
-      b.translate(-c.m, -ART.h / 2);
-      b.globalCompositeOperation = "destination-out"; b.fillStyle = "#000"; b.fillRect(x0, 0, x1 - x0, ART.h); // the same rectangle twice, so both have the same soft edge
-      b.globalCompositeOperation = "lighter"; b.fillStyle = ART.fill; b.fillRect(x0, 0, x1 - x0, ART.h);
-    });
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bench, 0, 0, W, H, X, Y, W, H); g.restore();
-  }
-
-  // ----- Swimming -----
-  // Each joint trails the one ahead of it and can only bend so far, so the body curves and never folds.
-  function trail(spine, theta) {
-    var a = theta;
-    for (var i = 1; i < JOINTS; i++) {
-      if (i > 1) a += mid(turn(a, Math.atan2(spine[i].y - spine[i - 1].y, spine[i].x - spine[i - 1].x)), -.17, .17);
-      spine[i].x = spine[i - 1].x + Math.cos(a) * SEG;
-      spine[i].y = spine[i - 1].y + Math.sin(a) * SEG;
-    }
-  }
-  // The same spine with the swimming wave on it. The nose never moves.
-  function wagged(spine, phase, amp) {
-    return spine.map(function (p, i) {
-      var q = spine[Math.max(0, i - 1)], r = spine[Math.min(JOINTS - 1, i + 1)], t = i / (JOINTS - 1);
-      var a = Math.atan2(r.y - q.y, r.x - q.x), off = amp * Math.pow(t, 2.4) * Math.sin(phase - t * 3);
-      return { x: p.x - Math.sin(a) * off, y: p.y + Math.cos(a) * off };
-    });
-  }
+  // ----- The drawing is koiFish(), above the loading screen's script, which draws its koi with it too -----
+  var koi = koiFish(g, LEN, comeBack, label), ART = koi.art, drawKoi = koi.draw, wagged = koi.wagged, trail = koi.trail; // no drawing: the arrow stays, and there's nothing to let go
 
   // ----- The click: one lap and a jump -----
   // Its nose leaves the pointer, sprints round a loop that ends a body length behind it, and leaps the rest. One lap a click, held or not.
@@ -1914,7 +2009,7 @@ var TRACKS = [
     if (lap.air) {
       var q = 1 - .24 * lap.tilt, a = Math.atan2(ny - body[3].y, nx - body[3].x), c = Math.cos(a), n = Math.sin(a);
       body = body.map(function (p) { var u = ((p.x - nx) * c + (p.y - ny) * n) * (q - 1); return { x: p.x + u * c, y: p.y + u * n }; });
-      look.squash = q; look.speed *= 1 - .8 * lap.lift; look.shade = [.16, 9 * lap.lift, 22 * lap.lift];
+      look.squash = q; look.speed *= 1 - .8 * lap.lift; look.shade = [.16, 9 * lap.lift, 22 * lap.lift, ink.night ? "#000" : ink.line];
     }
     g.save(); g.translate(nx, ny); g.scale(size, size); g.translate(-nx, -ny); g.globalAlpha = mid(1 - .35 * lap.d, 0, 1);
     drawKoi(body, look);
@@ -1981,7 +2076,7 @@ var TRACKS = [
     btn.hidden = !mouse.matches || still.matches || ART.lost;
     btn.classList.toggle("gone", free);
     btn.lastElementChild.innerHTML = free ? "Call the koi back" : '<span class="zh" lang="zh">放生</span> Release the koi';
-    if (!btn.hidden && !free && !ART.img.src) ART.img.src = "assets/img/koi-cursor.webp";
+    if (!btn.hidden && !free) koi.load();
   }
   function setFree(v) {
     free = v;
