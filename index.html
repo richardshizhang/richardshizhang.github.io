@@ -17,10 +17,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Richard Shi Zhang 张时, smiling on a beach, beside the words: quantitative biology at USC, film scores, and tools for groups I'm part of">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3EFE6">
+<meta name="theme-color" content="#F6F1E7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B5332A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2240%22%20font-weight%3D%22900%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F6F1E7%22%3E%E6%97%B6%3C%2Ftext%3E%3C%2Fsvg%3E">
 <script>
 // Here in the head so the preloader and the time-of-day palette are right on first paint.
@@ -64,7 +64,7 @@ function setSceneTime(site) {
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-html { background: #F3EFE6; }
+html { background: #F6F1E7; }
 html:has(.site.dusk) { background: #EFE4D8; }
 html:has(.site.night) { background: #141618; color-scheme: dark; }
 img{display:block;max-width:100%}
@@ -73,20 +73,25 @@ button{font:inherit;color:inherit}
 .zh{font-family:'Noto Serif SC',serif}
 
 /* Palette. Day is the default; .dusk and .night swap the tokens on .site.
-   --paper page, --card raised surfaces, --pond footer water, --wash hills and --mist clouds on the loading screen,
-   --ink text, --ink2 and --ink3 quieter text, --line hairlines, --red seal and fills, --redtext red for text. */
-.site{--mist:#FFFFFF;--wash:#3A3B3A;--pond:#E2DFD5;--paper:#F3EFE6;--card:#F8F5EE;--ink:#1B1B1A;--ink2:#55534E;--ink3:#6C6860;--line:rgba(27,27,26,.14);--red:#B5332A;--redtext:#A32A22;--cream:#F6F1E7;--glass:rgba(243,239,230,.72);
+   --paper page, --deep every other chapter, --pond footer water, --wash hills and --mist clouds on the loading screen,
+   --ink text, --ink2 and --ink3 quieter text, --line hairlines, --rule the strong lines, --red seal and fills, --redtext red for text.
+   --song is the reading face, English and Chinese; --label is the small print. */
+.site{--mist:#FFFFFF;--wash:#3A3B3A;--pond:#E6DECB;--paper:#F6F1E7;--deep:#EDE5D3;--ink:#1C1B17;--ink2:#4A463C;--ink3:#6A6456;--line:rgba(28,27,23,.24);--rule:#1C1B17;--red:#B5332A;--redtext:#A32A22;--cream:#F6F1E7;
+  --song:'Cardo','Noto Serif SC','Songti SC',Georgia,serif;--label:'Instrument Sans','PingFang SC',system-ui,sans-serif;
   position:relative;background:var(--paper);color:var(--ink);min-height:100vh}
-.site.dusk{--mist:#FFF7EE;--wash:#4A3F4A;--pond:#DDD0C6;--paper:#EFE4D8;--card:#F5ECE2;--ink:#201C1E;--ink2:#5A5053;--ink3:#685D60;--line:rgba(32,28,30,.18);--glass:rgba(239,228,216,.72)}
-.site.night{--mist:#8E8C86;--wash:#C9C6BC;--pond:#0D0F10;--paper:#141618;--card:#1B1E20;--ink:#ECE8DE;--ink2:#ABA79D;--ink3:#8F8C83;--line:rgba(236,232,222,.14);--redtext:#E67A6E;--glass:rgba(20,22,24,.72)}
-.night .ink{filter:invert(.88)}
+.site.dusk{--mist:#FFF7EE;--wash:#4A3F4A;--pond:#DDD0C6;--paper:#EFE4D8;--deep:#E5D6C7;--ink:#201C1E;--ink2:#524649;--ink3:#655A5D;--line:rgba(32,28,30,.26);--rule:#201C1E}
+.site.night{--mist:#8E8C86;--wash:#C9C6BC;--pond:#0D0F10;--paper:#141618;--deep:#1B1D1F;--ink:#ECE8DE;--ink2:#B4B0A6;--ink3:#96938A;--line:rgba(236,232,222,.22);--rule:rgba(236,232,222,.6);--redtext:#E67A6E}
 .site{transition:background-color .6s,color .6s}
-.red-link{color:var(--redtext);text-decoration:none;font-weight:500}
-.red-link:hover{text-decoration:underline;text-underline-offset:3px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line);background:none;cursor:pointer;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn.red{background:var(--red);border-color:var(--red);color:var(--cream)}
-.btn.ghost:hover{background:var(--card)}
+.a-top,.rail,.a-sec,.a-foot{transition:background-color .6s}
+.site ::selection{background:var(--red);color:var(--cream)}
+/* Links that stand alone, and buttons: small capitals over a red line. */
+.red-link,.btn{display:inline-flex;align-items:center;gap:8px;padding:0 0 3px;border:0;border-bottom:1px solid var(--red);background:none;color:var(--ink);font:400 12.5px/1.7 var(--label);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.red-link:hover,.btn:hover{color:var(--redtext)}
+/* the words are short, so the part you can press reaches past them */
+.btn{position:relative}
+.btn::before{content:"";position:absolute;inset:-14px -6px}
+.btn small{font-size:11px;letter-spacing:.06em;text-transform:none;color:var(--ink2)}
+.btn[href^="mailto:"]{letter-spacing:.04em;text-transform:none}
 .play-ico{width:10px;height:10px;flex:none;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 [aria-pressed=true] .play-ico{clip-path:none;width:9px;background:linear-gradient(90deg,currentColor 0 35%,transparent 35% 65%,currentColor 65%)}
 :focus-visible{outline:2px solid var(--redtext,#A32A22);outline-offset:3px;border-radius:4px}
@@ -124,123 +129,113 @@ html.loading { overflow: hidden; }
 .map-asia,.map-list{display:none}
 @media (prefers-reduced-motion:reduce){.route,.bankA,.bankB{animation:none}.wisp,.wispR{animation:none}.swim,.swim.rise{animation:none}}
 
-/* ---------- Swallows that fly over the page ---------- */
-.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-.fly{position:absolute;left:0;top:0;height:auto;offset-rotate:auto;offset-distance:100%;animation:pass linear infinite}
-.fly.back{transform:scaleY(-1)}
-.night .inkdark{filter:invert(1) hue-rotate(180deg)}
-@keyframes pass{0%{offset-distance:0%}14%{offset-distance:100%}100%{offset-distance:100%}}
-@media (prefers-reduced-motion:reduce){.sky{display:none}}
-
-/* ---------- Page layout, in page order (a- is for the Editorial design) ---------- */
-.site{--pad:clamp(20px,5.5vw,88px);font-size:17px;line-height:1.6}
-.site .serif{font-family:'Instrument Serif',serif;font-weight:400}
-.a-top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:12px var(--pad);
-  background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
-.a-brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;min-height:44px}
-#seal{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--red);border-radius:8px 11px 7px 12px}
+/* ---------- Page layout, in page order (the a- classes are the layout for computers and tablets) ----------
+   The look follows a handscroll: one serif for English and Chinese, a rail down the side, ruled lines instead of cards,
+   and chapters on alternating paper. Phones restyle this same markup at the end of these styles. */
+.site{--pad:clamp(24px,6vw,120px);--top:clamp(64px,11vh,112px);font:18px/1.7 var(--song);counter-reset:sec}
+.a-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;background:var(--paper);border-bottom:1px solid var(--rule)}
+/* the seal is the logo; the name beside it is only for screen readers here, and shows on phones */
+.a-brand{display:flex;align-items:center;min-height:44px;font-size:0;text-decoration:none}
+#seal{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--red);border-radius:6px 8px 6px 9px}
 #seal svg{width:70%;height:70%;display:block}
-.q{display:none}
-.a-top nav{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:15px}
-.a-top nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;gap:6px}
-.a-top nav a i{font:normal 11px 'JetBrains Mono',monospace;color:var(--redtext)}
-.a-top nav a:hover{color:var(--redtext)}
-.site section,.site footer{scroll-margin-top:72px}
-.a-hero{position:relative;padding:clamp(32px,4vw,56px) var(--pad) 72px;overflow:hidden}
-.site .eyebrow .sp{margin-left:1.6em;white-space:nowrap}
-.site .eyebrow{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0}
-.a-hero h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(58px,min(8.6vw,15vh),140px);line-height:.88;letter-spacing:-.025em;margin:14px 0 24px}
-.a-hero h1 .zh{font-size:.3em;font-weight:600;color:var(--redtext);letter-spacing:0;vertical-align:.35em;margin-left:.15em}
-.a-hero-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,50vw - 230px,900px);gap:40px 64px;align-items:end}
-.a-bio{font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin:0;max-width:38ch;color:var(--ink)}
-.a-bio a{text-decoration:underline;text-decoration-color:var(--redtext);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.q,.rail{display:none}
+.a-top nav{display:flex;font:400 12px/1.7 var(--label);letter-spacing:.13em;text-transform:uppercase;overflow-x:auto;scrollbar-width:none}
+.a-top nav a{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 clamp(10px,1.5vw,22px);border-right:1px solid var(--line);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.a-top nav a i{font:600 13px var(--song);letter-spacing:0;color:var(--redtext);transition:color .2s}
+.a-top nav a:hover,.a-top nav a:hover i{background:var(--ink);color:var(--paper)}
+.a-top nav a:focus-visible{outline-offset:-4px}
+.site section,.site footer{scroll-margin-top:48px}
+.site .eyebrow{font:400 12px/1.4 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--redtext);margin:0}
+.a-hero{position:relative;padding:clamp(40px,8vh,88px) var(--pad) 0;overflow:hidden}
+.a-hero .eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.22em;color:var(--ink2)}
+.a-hero .eyebrow::before{content:"";flex:none;width:44px;height:1px;background:var(--red)}
+.a-hero .eyebrow .sp{margin-left:1.6em;white-space:nowrap}
+.a-hero h1{font-weight:700;font-size:clamp(44px,5.7vw,112px);line-height:1.06;letter-spacing:-.01em;white-space:nowrap;margin:clamp(16px,3vh,32px) 0 clamp(20px,3.6vh,40px)}
+.a-hero-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,25vw,440px);gap:40px clamp(32px,4vw,72px);align-items:end}
+.a-bio{font-size:clamp(18px,1.4vw,22px);margin:0;max-width:44ch;color:var(--ink2)}
+.a-bio a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--redtext);text-decoration-thickness:1px;text-underline-offset:5px}
 .a-bio a:hover{color:var(--redtext)}
-/* as tall as the text beside it, taller only when the window has room; the img is out of flow so it never sets the row height. The swallows pass behind it. */
-.a-portrait{position:relative;z-index:6;align-self:stretch;margin:0;min-height:min(50vh,600px)}
-.a-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;border-radius:18px}
+/* as tall as the text beside it, taller only when the window has room; the img is out of flow so it never sets the row height. */
+.a-portrait{position:relative;align-self:stretch;margin:0;min-height:min(52vh,620px)}
+.a-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
 .a-avatar{display:none}
+.a-cta{display:flex;gap:14px 30px;flex-wrap:wrap;align-items:center;margin-top:clamp(24px,4vh,40px)}
+/* Same type as the loading screen's clock, which glides onto this one. */
+.clock{min-height:44px;padding:0;border:0;background:none;font:15px/1.55 var(--label);font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap;color:var(--ink2);cursor:pointer}
+.clock .cc-code{color:var(--redtext);letter-spacing:.06em}
+.clock .cc-zh{font-size:.95em}
+.clock .cc-time{color:var(--ink)}
+.cc-time{margin-left:.45em}
 .a-cta .clock{margin-left:8px}
-.a-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
-.a-index .it{padding:18px 24px 4px 0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.a-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(36px,6vh,64px) calc(var(--pad) * -1) 0;padding:0 var(--pad);border-top:1px solid var(--rule)}
+.a-index .it{padding:22px 24px 30px 0;display:flex;flex-direction:column;gap:12px;min-width:0}
 .a-index .it+.it{padding-left:24px;border-left:1px solid var(--line)}
 .a-index a{display:grid;gap:4px;text-decoration:none}
-.a-index .n{font:12px 'JetBrains Mono',monospace;color:var(--redtext)}
-.a-index .k{font-family:'Instrument Serif',serif;font-size:30px;line-height:1.05;transition:color .2s}
-.a-index .d{font-size:14px;line-height:1.45;color:var(--ink2)}
+.a-index .n{font:600 14px var(--song);color:var(--redtext)}
+.a-index .k{font-weight:700;font-size:22px;line-height:1.05;transition:color .2s}
+.a-index .d{font-size:15.5px;line-height:1.5;color:var(--ink2)}
 .a-index a:hover .k{color:var(--redtext)}
-.a-mini{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;transition:border-color .2s}
-.a-mini:hover,.a-mini[aria-pressed=true]{border-color:var(--redtext);color:var(--redtext)}
-.a-mini .dur{font:12px 'JetBrains Mono',monospace;color:var(--ink3)}
-.clock{border:0;background:none;padding:0;cursor:pointer;text-align:left;font:13px/1.4 'JetBrains Mono',monospace;color:var(--ink2);min-height:32px;white-space:nowrap}
-.cc-time{margin-left:.45em}
-.clock .cc-code{color:var(--redtext);letter-spacing:.06em}
-.clock .cc-time{color:var(--ink)}
-/* Same type as the loading screen's clock, which glides onto this one. */
-.site .clock{font:15px/1.55 'Instrument Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:44px}
-.site .clock .cc-zh{font-size:.95em}
-.a-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.a-mini{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:0 0 2px;border:0;border-bottom:1px solid var(--red);background:none;font:13px/1.7 var(--label);cursor:pointer}
+.a-mini:hover,.a-mini[aria-pressed=true]{color:var(--redtext)}
+.a-mini .dur{font-size:12px;color:var(--ink3)}
 /* clip, not hidden: a hidden box counts as a scroller, and the .rv fade-ins would follow it instead of the page. */
-.a-sec{position:relative;padding:96px var(--pad);border-top:1px solid var(--line);overflow:clip}
-.a-head{position:relative;display:grid;gap:10px;margin-bottom:56px;max-width:46rem}
-.a-head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,6.4vw,92px);line-height:.95;letter-spacing:-.02em;margin:0}
-.a-head p{margin:6px 0 0;color:var(--ink2);font-size:18px}
-.a-glyph{position:absolute;right:calc(var(--pad) - .08em);top:40px;font-size:clamp(160px,24vw,340px);line-height:1;color:var(--red);opacity:.07;pointer-events:none;font-weight:900}
-/* sized to finish above what follows the heading: the photos, the map, the writing card */
-#community .a-glyph,#places .a-glyph{top:32px;font-size:clamp(140px,112px + 6.1vw,200px)}
-#writing .a-glyph{font-size:clamp(160px,24vw,285px)}
-.a-proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;align-items:center;padding:28px 0}
+.a-sec{position:relative;padding:var(--top) var(--pad);border-top:1px solid var(--line);overflow:clip;counter-increment:sec}
+#work{border-top-color:var(--rule)}
+#music,#writing,#places{background:var(--deep)}
+/* The chapter number is counted here, not typed: add or move a section and the numbers follow. */
+.a-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(24px,3vw,52px);align-items:baseline;margin-bottom:clamp(36px,6vh,60px)}
+.a-head::before{content:counter(sec,decimal-leading-zero);font:700 clamp(60px,7.6vw,122px)/.9 var(--song);color:transparent;-webkit-text-stroke:1.3px var(--ink)}
+.a-head::after{content:"";order:1;grid-column:1/-1;height:1px;margin-top:clamp(18px,3vh,30px);background:var(--rule)}
+.a-head h2{font-weight:700;font-size:clamp(32px,3.7vw,58px);line-height:1.1;margin:0}
+.a-head p{order:2;grid-column:1/-1;margin:clamp(28px,5vh,46px) 0 0;max-width:52ch;color:var(--ink2)}
+#writing .a-head p{font-size:clamp(22px,2.1vw,32px);line-height:1.6;max-width:34ch;color:var(--ink)}
+.a-glyph{position:absolute;right:var(--pad);top:calc(var(--top) + 2.6vw);font-size:clamp(22px,2vw,30px);font-weight:600;line-height:1;color:var(--redtext);pointer-events:none}
+.a-proj{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,5fr);gap:28px clamp(36px,4.4vw,80px);align-items:center;padding:clamp(32px,5vh,52px) 0}
+.a-head+.a-proj{padding-top:0}
 .a-proj+.a-proj{border-top:1px solid var(--line)}
-.a-proj:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.a-proj:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,9fr)}
 .a-proj:nth-of-type(even) .a-proj-img{order:2}
-.a-proj-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.a-proj-img{overflow:hidden;border:1px solid var(--line)}
 .a-proj-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .2s ease-out}
 /* on the image, not the row: rows touch, so leaving one would shrink it while the next one grew */
 .a-proj-img:hover img{transform:scale(1.03);transition:transform .6s .12s cubic-bezier(.2,.7,.2,1)}
 /* the QBA maps have a dark screenshot for night; being lazy, the hidden one never downloads */
 .site:not(.night) .by-night,.site.night .by-day{display:none}
-.a-proj h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1;margin:12px 0 14px;letter-spacing:-.01em}
-.a-proj p{margin:0 0 18px;color:var(--ink2)}
-.a-lede{font-family:'Instrument Serif',serif;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;margin:0;max-width:24ch}
-.a-player{margin:0 0 64px}
-.a-staff{position:relative;height:150px;margin:56px calc(var(--pad) * -1);background:repeating-linear-gradient(to bottom,transparent 0 22px,var(--line) 22px 23px);background-size:100% 115px;background-repeat:no-repeat;background-position:0 20px}
-.a-staff .bird{position:absolute;bottom:calc(var(--y) * 1px + 22px);left:var(--x);width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer;transform:translateX(-50%);transition:transform .3s}
-.a-staff .bird img{width:46px}
-.a-staff .bird:hover,.a-staff .bird[aria-pressed=true]{transform:translateX(-50%) translateY(-8px) rotate(-6deg)}
-.a-staff .bird[aria-pressed=true] img{filter:drop-shadow(0 0 0 var(--red)) sepia(1) saturate(6) hue-rotate(-20deg)}
-.night .a-staff .bird[aria-pressed=true] img{filter:invert(.88) sepia(1) saturate(6) hue-rotate(-20deg)}
+.a-proj h3{font-weight:700;font-size:clamp(26px,2.6vw,42px);line-height:1.2;margin:12px 0 14px}
+.a-proj p{margin:0 0 18px;line-height:1.65;max-width:44ch;color:var(--ink2)}
+.a-lede{font-size:clamp(21px,1.9vw,29px);line-height:1.6;margin:0;max-width:36ch}
+.a-player{margin:clamp(28px,4vh,44px) 0 clamp(44px,7vh,72px)}
 .a-music-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 72px;align-items:start}
-.a-music-grid img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:380px}
 .a-music-grid .side p{color:var(--ink2);margin:0 0 28px;max-width:36ch}
-.a-films{list-style:none;margin:0 0 32px;padding:0;font-size:15px}
-.a-films li{display:grid;grid-template-columns:52px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--line)}
+/* Small print beside things: years, captions, track notes, dates. */
+.a-films span,.tracks .n,.tracks .note,.a-photos figcaption,.a-pair figcaption,.a-posts .d,.film .dur{font:13px/1.5 var(--label);letter-spacing:.03em;color:var(--ink3)}
+.a-films{list-style:none;margin:0 0 32px;padding:0;font-size:17px}
+.a-films li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
 .a-films p{margin:0 0 2px !important;max-width:none !important;color:var(--ink) !important}
 .a-films li:last-child{border-bottom:1px solid var(--line)}
-.a-films span{font:12px/1.9 'JetBrains Mono',monospace;color:var(--ink3)}
 .a-films b{font-weight:400;white-space:nowrap}
 .a-films em{color:var(--ink3);font-style:normal;font-size:13px}
-.tracks{list-style:none;margin:0;padding:0;counter-reset:t}
+.tracks{list-style:none;margin:0;padding:0}
 .tracks li{border-top:1px solid var(--line)}
 .tracks li:last-child{border-bottom:1px solid var(--line)}
-.tracks button{display:grid;grid-template-columns:32px minmax(0,1fr) auto 18px;gap:14px;align-items:center;width:100%;padding:16px 4px;border:0;background:none;text-align:left;cursor:pointer;min-height:56px}
-.tracks .n{font:12px 'JetBrains Mono',monospace;color:var(--ink3)}
+.tracks button{display:grid;grid-template-columns:32px minmax(0,1fr) auto 18px;gap:14px;align-items:center;width:100%;padding:14px 4px;border:0;background:none;text-align:left;cursor:pointer;min-height:54px}
 .tracks .t{font-size:19px}
-.tracks .note{font:12px 'JetBrains Mono',monospace;color:var(--ink3);text-align:right}
+.tracks .note{text-align:right}
 .tracks button:hover .t,.tracks button[aria-pressed=true] .t{color:var(--redtext)}
 .tracks button[aria-pressed=true] .play-ico{color:var(--redtext)}
 .a-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
 .a-photos figure{margin:0}
-.a-photos img{aspect-ratio:4/5;object-fit:cover;border-radius:16px;width:100%}
-.a-photos figcaption{font:12px 'JetBrains Mono',monospace;color:var(--ink3);margin-top:10px}
+.a-photos img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.a-photos figcaption,.a-pair figcaption{margin-top:10px}
 .a-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;color:var(--ink2)}
 .a-cols p{margin:0}
-.a-start{display:block;text-decoration:none;padding:36px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:24px;transition:border-color .2s}
-.a-start:hover{border-color:var(--redtext)}
-.a-start .serif{display:block;font-size:clamp(30px,3.6vw,50px);line-height:1.05;margin:14px 0 12px;letter-spacing:-.01em}
-.a-start .meta{color:var(--ink2)}
+.a-start{display:block;padding:28px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--line);text-decoration:none}
+.a-start .serif{display:block;font-weight:700;font-size:clamp(24px,2.3vw,34px);line-height:1.3;margin:8px 0 6px;transition:color .2s}
+.a-start:hover .serif{color:var(--redtext)}
+.a-start .meta{font-size:17px;color:var(--ink2)}
 .a-posts{list-style:none;margin:0;padding:0}
 .a-posts a{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s}
-.a-posts .t{font-size:clamp(19px,2vw,24px)}
-.a-posts .d{font:13px 'JetBrains Mono',monospace;color:var(--ink3)}
+.a-posts .t{font-size:clamp(19px,1.5vw,23px)}
 .a-posts .ar{color:var(--redtext);opacity:0;transition:opacity .2s,transform .25s;transform:translateX(-6px)}
 .a-posts a:hover{padding-left:10px}
 .a-posts a:hover .ar{opacity:1;transform:none}
@@ -248,101 +243,98 @@ html.loading { overflow: hidden; }
 .a-about .side p{color:var(--ink2);margin:0 0 18px}
 .a-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
 .a-pair figure{margin:0}
-.a-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
-.a-pair figcaption{font:12px/1.5 'JetBrains Mono',monospace;color:var(--ink3);margin-top:10px}
-.a-quote{margin:32px 0;padding:0}
-.a-quote .zh{font-size:34px;color:var(--redtext);letter-spacing:.06em;margin:0}
-.a-quote p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.a-pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.a-quote{margin:36px 0;padding-left:26px;border-left:3px solid var(--red)}
+.a-quote p{margin:6px 0 0;color:var(--ink2);font-size:17px;font-style:italic}
+.a-quote .zh{font-size:clamp(26px,2.5vw,38px);font-weight:700;font-style:normal;letter-spacing:.14em;margin:0;color:var(--ink)}
 .a-map{margin:0 calc(var(--pad) * -1)}
 .a-map svg{display:block;width:100%;height:auto}
 .a-map .map-asia{display:none}
-.a-key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:14px;color:var(--ink2)}
+.a-key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font:14px/1.7 var(--label);color:var(--ink2)}
 .a-key span{display:inline-flex;align-items:center;gap:8px}
-.a-foot{position:relative;padding:112px 0 0;border-top:1px solid var(--line);overflow:hidden;background:var(--pond)}
+.a-foot{position:relative;padding:var(--top) 0 0;border-top:1px solid var(--rule);overflow:hidden;background:var(--pond)}
 .a-foot .in{padding:0 var(--pad)}
 .a-pond{position:relative;height:300px;margin-top:48px}
 .a-pond>svg{position:absolute;inset:0;width:100%;height:100%}
-.a-end{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:0;padding:0 var(--pad) 28px;font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+.a-end{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:0;padding:0 var(--pad) 28px;font:13px/1.7 var(--label);letter-spacing:.04em;color:var(--ink2)}
 .a-end a{margin:-10px 0;padding:10px 0;text-underline-offset:3px}
 .a-end a:hover{color:var(--redtext)}
-.a-hello{display:inline-block;font-family:'Instrument Serif',serif;font-size:clamp(64px,11vw,176px);line-height:.95;letter-spacing:-.025em;text-decoration:none;margin:20px 0 32px}
+.a-hello{display:inline-block;font-weight:700;font-size:clamp(40px,4.6vw,72px);line-height:1.2;text-decoration:none;margin:14px 0 18px;border-bottom:2px solid var(--red)}
 .a-hello span{display:inline-block;color:var(--redtext);transition:transform .3s}
 .a-hello:hover span{transform:translateX(16px)}
 .a-say{color:var(--ink2);max-width:38ch;margin:0 0 20px}
-.a-links{display:flex;flex-wrap:wrap;gap:8px}
-.a-links small{font-size:13px;font-weight:400;color:var(--ink2)}
-.a-foot .times{display:flex;flex-wrap:wrap;gap:4px 32px;margin:48px 0 0;font:13px/1.8 'JetBrains Mono',monospace;color:var(--ink2)}
+.a-links{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:28px}
+.a-foot .times{display:flex;flex-wrap:wrap;gap:4px 32px;margin:48px 0 0;font:13px/1.8 var(--label);color:var(--ink2)}
 .a-foot .times b{color:var(--ink);font-weight:500}
+
+/* Computers: the rail down the left edge. The logo sits in the corner where it meets the top bar, and the whole rail is the link home. */
+@media (min-width:961px){
+  .site{--rail:clamp(62px,6.5vw,104px);padding-left:var(--rail)}
+  .rail{position:fixed;left:0;top:0;bottom:0;z-index:10;width:var(--rail);display:flex;align-items:center;justify-content:center;background:var(--paper);border-right:1px solid var(--line)}
+  .rail p{display:flex;gap:2.6em;margin:0;writing-mode:vertical-rl;text-orientation:upright;font:400 clamp(15px,1.25vw,19px)/1 'Noto Serif SC','Songti SC',serif;letter-spacing:.7em;color:var(--ink2);white-space:nowrap}
+  .rail b{font-weight:600;color:var(--redtext)}
+  .a-brand{position:fixed;z-index:1;left:0;top:0;bottom:90px;width:var(--rail);align-items:flex-start;justify-content:center} /* stops above the koi button */
+  .a-brand::before{content:"";position:absolute;left:0;right:0;top:48px;height:1px;background:var(--rule)}
+  #seal{margin-top:7px}
+}
+@media (min-width:961px) and (max-height:620px){.rail p{gap:1.4em;letter-spacing:.35em}}
+/* Tablets and narrow windows: no rail, so the logo joins the bar, and the bar drops "Say hello" to fit. */
+@media (max-width:960px){
+  .a-top{padding-left:var(--pad);justify-content:space-between}
+  .a-top nav{border-left:1px solid var(--line);font-size:11px;letter-spacing:.08em}
+  .a-top nav a{padding:0 clamp(9px,1.7vw,18px)}
+  .a-top nav a:last-child{display:none}
+  .a-hero-row{grid-template-columns:minmax(0,1fr)}
+  .a-hero .eyebrow{white-space:nowrap}
+  .a-hero h1{font-size:max(44px,6.35vw)}
+}
 @media (max-width:820px){
   .a-top nav a i{display:none}
   .a-top{position:relative}
-  .a-top nav{gap:0 12px;font-size:14px}
   .site section,.site footer{scroll-margin-top:0}
   .map-wide{display:none !important}
   .a-map .map-asia{display:block}
   .map-list{display:block;margin:24px 0 0;padding:0;list-style:none}
   .map-list b{font-weight:400}
   .map-list li:not(.q){display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
-  .a-foot{padding-top:80px}
   .a-pond{height:240px}
-  .a-hero-row,.a-proj,.a-music-grid,.a-about,.a-cols{grid-template-columns:1fr}
+  .a-proj,.a-proj:nth-of-type(even),.a-music-grid,.a-about,.a-cols{grid-template-columns:minmax(0,1fr)}
+  .a-proj:nth-of-type(even) .a-proj-img{order:0}
   .a-portrait{display:none}
-  .a-avatar{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 25%;margin-bottom:20px}
+  .a-avatar{display:block;width:72px;height:72px;object-fit:cover;object-position:50% 25%;margin-bottom:20px}
   .a-cta .clock{margin-left:0;flex-basis:100%}
-  .a-index{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+  .a-index{grid-template-columns:repeat(2,minmax(0,1fr))}
   .a-index .it:nth-child(3){padding-left:0;border-left:0}
   .a-index .it:nth-child(n+3){border-top:1px solid var(--line)}
-  .a-proj:nth-of-type(even){grid-template-columns:1fr}
-  .a-proj:nth-of-type(even) .a-proj-img{order:0}
   .a-photos{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1);padding-right:var(--pad)}
   .a-photos figure{scroll-snap-align:start}
-  .a-sec{padding:72px var(--pad)}
-  .a-staff .bird img{width:34px}
   .a-pair{grid-template-columns:minmax(0,1fr)}
   .tracks button{grid-template-columns:32px minmax(0,1fr) 18px;gap:2px 14px}
   .tracks .note{grid-column:2;grid-row:2;text-align:left}
   .tracks .play-ico{grid-column:3;grid-row:1}
 }
-
-@media (max-width:520px){
-  .a-index{grid-template-columns:minmax(0,1fr)}
-  .a-index .it,.a-index .it+.it{padding:16px 0 4px;border-left:0}
-  .a-index .it+.it{border-top:1px solid var(--line)}
-  .a-index .k{font-size:26px}
-}
 html:not(.js) .cityclock{display:none}
 .cc-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- Featured score ---------- */
-.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer;flex:none}
-.prog{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--red)}
-.film{border-radius:20px;margin-top:48px;position:relative;isolation:isolate;overflow:hidden;background:#0D0A08;color:#F3EFE6;padding:clamp(24px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
-.film::before{content:"";position:absolute;inset:-60px;z-index:-2;background:url(assets/img/poster-all-the-time.webp) 50% 42%/cover;filter:blur(44px) saturate(1.15)}
-.film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,10,8,.82),rgba(13,10,8,.5))}
-.film .poster{display:block;width:clamp(230px,25vw,340px);height:auto;border-radius:8px;box-shadow:0 24px 60px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
-.site .film .eyebrow{color:rgba(243,239,230,.72)}
-.film .ttl{font-size:clamp(52px,7vw,108px);line-height:.92;letter-spacing:-.02em;margin:12px 0 12px;color:#F9C478}
-.film .by{margin:0 0 2px;font-size:clamp(18px,1.6vw,22px);font-weight:500;color:#F3EFE6}
-.film .sub{margin:0 0 26px;color:rgba(243,239,230,.75)}
+.film{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px clamp(32px,4vw,64px);align-items:center;margin-top:44px;padding:clamp(24px,3vw,44px);background:var(--paper);border:1px solid var(--rule)}
+.film .poster{display:block;width:clamp(170px,17vw,260px);height:auto;box-shadow:0 0 0 1px var(--line)}
+.film .ttl{font-weight:700;font-size:clamp(34px,4vw,64px);line-height:1.1;margin:12px 0 14px}
+.film .by{margin:0 0 2px}
+.film .sub{margin:0 0 26px;color:var(--ink2)}
 .film .ctrl{display:flex;align-items:center;gap:14px;max-width:440px}
-.film .pbtn{background:#F9C478;color:#0D0A08;width:52px;height:52px}
-.film .prog{background:rgba(243,239,230,.24)}
-.film .prog i{background:#F9C478}
+.film .dur{white-space:nowrap;color:var(--ink2)}
 .film .dur b{font-weight:400;margin-left:10px}
-.film .dur{white-space:nowrap;font:12px 'JetBrains Mono',monospace;color:rgba(243,239,230,.75)}
-@media (max-width:640px){
-  .film{grid-template-columns:minmax(0,1fr);padding:22px}
-  .film .poster{order:-1;width:min(100%,260px)}
-  .film::after{background:linear-gradient(180deg,rgba(13,10,8,.5),rgba(13,10,8,.82))}
-}
+.pbtn{width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:var(--cream);display:grid;place-items:center;cursor:pointer;flex:none}
+.prog{flex:1;height:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red)}
 
 /* ---------- Music player ----------
-   The card under the staff shows the piece as an ink stroke: thick where it's loud, red as far as you've listened.
+   The card under the featured score shows the piece as an ink stroke: thick where it's loud, red as far as you've listened.
    When the card scrolls out of view while a piece is loaded, the same controls dock in the corner
    (a bar along the bottom on phones). The script builds both from the same markup. */
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.player { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "toggle title" "wave wave" "times times"; align-items: center; gap: 12px 14px; padding: 16px 18px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+.player { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "toggle title" "wave wave" "times times"; align-items: center; gap: 12px 14px; padding: 16px 18px 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
 .player:empty { display: none; }
 .pl-toggle { grid-area: toggle; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--redtext); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .pl-toggle:hover { border-color: var(--redtext); }
@@ -386,7 +378,7 @@ html.dock-on footer { padding-bottom: 132px; }
 html.fishing #koi, #koi.out { visibility: visible; }
 html.fishing, html.fishing * { cursor: none !important; }
 /* The button that lets it go and calls it back: a small round koi in the page's left margin, which opens to its words when you point at it or tab to it. */
-.koi-call { position: fixed; left: max(8px, calc(var(--pad) / 2 - 20px)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 7; box-sizing: border-box; display: flex; align-items: center; min-height: 40px; padding: 0 6px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--ink2); font: 13px/1.4 'Instrument Sans', system-ui, sans-serif; letter-spacing: .02em; cursor: pointer; }
+.koi-call { position: fixed; left: max(8px, calc(var(--pad) / 2 - 20px)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 7; box-sizing: border-box; display: flex; align-items: center; min-height: 40px; padding: 0 6px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); color: var(--ink2); font: 13px/1.4 var(--label); letter-spacing: .02em; cursor: pointer; }
 .koi-call[hidden] { display: none; }
 .koi-call i { flex: none; width: 30px; height: 9px; margin: 0 -2px; background: url(assets/img/koi-cursor.webp) 0 0 / 36px 9px no-repeat; transform: rotate(-32deg); transition: opacity .3s, filter .3s; } /* the drawing without the loose fin beside it */
 .koi-call.gone i { opacity: .4; filter: grayscale(1); }
@@ -395,6 +387,7 @@ html.fishing, html.fishing * { cursor: none !important; }
 .koi-call:hover > span, .koi-call:focus-visible > span { max-width: 170px; margin: 0 8px; opacity: 1; }
 .koi-call:hover { color: var(--redtext); }
 .koi-call:focus-visible { outline: 2px solid var(--redtext); outline-offset: 3px; }
+@media (min-width: 961px) { .koi-call { left: calc(var(--rail) / 2 - 21px); z-index: 11; } } /* at the foot of the rail, over it */
 @media (max-width: 820px) { /* the margin is thinner than the button here, and the music player takes the whole bottom edge */
   .site:has(.koi-call:not([hidden])) .a-end { padding-bottom: 76px; }
   html.dock-on .koi-call { bottom: calc(132px + env(safe-area-inset-bottom)); }
@@ -406,53 +399,59 @@ html.fishing, html.fishing * { cursor: none !important; }
    Same markup, restyled as one narrow column of text. .q parts show only here and .ed parts only on bigger screens.
    The second condition is a phone held sideways. */
 @media (max-width:640px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
-  .site{--pad:24px;line-height:1.7}
-  .site .ed,.a-top nav,.a-avatar,.a-portrait,.a-index,.a-cta .btn,.a-glyph,.a-head .eyebrow,.a-head p,.a-proj-img,
-  .film,.a-staff,#player,.a-films,.a-music-grid img,.a-map,.a-key,.a-foot .eyebrow,.a-hello,.a-pond>svg{display:none !important}
+  .site{--pad:24px;font-size:17px}
+  .site .ed,.a-top nav,.a-avatar,.a-portrait,.a-index,.a-cta .btn,.a-glyph,.a-head p,.a-proj-img,
+  .film,#player,.a-films,.a-map,.a-key,.a-foot .eyebrow,.a-hello,.a-pond>svg{display:none !important}
   .site .q{display:inline}
   .a-top,.a-hero,.a-sec,.a-foot .in,.a-pond,.a-end{max-width:688px;margin-left:auto;margin-right:auto}
+  /* Small print is typewriter here. */
+  .site .eyebrow,.tracks .n,.tracks .note,.a-photos figcaption,.a-pair figcaption,.a-posts .d{font:12px/1.5 'JetBrains Mono',monospace;letter-spacing:0}
+  .site .eyebrow{text-transform:none;color:var(--ink3)}
 
-  .a-top{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:48px var(--pad) 0}
-  .a-brand{font-weight:600;letter-spacing:-.01em}
+  .a-top{position:static;background:none;border:0;padding:48px var(--pad) 0}
+  .a-brand{gap:12px;font-size:17px;font-weight:600;letter-spacing:-.01em}
   .a-brand .zh{font-weight:400;color:var(--redtext)}
-  #seal{width:32px;height:32px}
-  .site .a-hero{padding:0 var(--pad);overflow:visible}
+  #seal{width:32px;height:32px;border-radius:8px 11px 7px 12px}
+  .a-hero{padding:0 var(--pad);overflow:visible}
   .a-hero-row{display:block}
   .a-hero-row>div{display:flex;flex-direction:column}
   .a-hero .eyebrow,.a-hero h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .a-cta{order:-1;margin:0 0 28px;justify-content:flex-end}
-  .site .a-cta .clock{flex:none}
-  .a-bio{font-size:20px;line-height:1.55;letter-spacing:-.01em;max-width:none;color:var(--ink2)}
-  .a-bio a{text-decoration-color:var(--ink3)}
+  .a-cta .clock{flex:none}
+  .a-bio{font-size:20px;line-height:1.55;letter-spacing:-.01em;max-width:none}
+  .a-bio a{color:inherit;text-decoration-color:var(--ink3);text-decoration-thickness:1.5px;text-underline-offset:4px}
   .site .q-nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:20px;font-size:15px}
   .q-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none}
 
-  .site .a-sec{padding:88px var(--pad) 0;border:0}
   .site section,.site footer{scroll-margin-top:0}
   .site .a-sec{scroll-margin-top:-48px}
-  .a-head{display:block;margin:0 0 20px;max-width:none}
+  .a-sec{padding:88px var(--pad) 0;border:0}
+  #music,#writing,#places{background:none}
+  .a-head{display:block;margin:0 0 20px}
+  .a-head::before,.a-head::after{content:none}
   .a-head h2{display:flex;align-items:center;gap:10px;font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
   .a-head h2 .zh{font-size:14px;letter-spacing:0;color:var(--redtext)}
   .a-head h2::after{content:"";flex:1;height:1px;background:var(--line)}
-  .a-lede{font:inherit;letter-spacing:0;max-width:none;margin:0 0 16px;color:var(--ink2)}
+  .a-lede{font:inherit;max-width:none;margin:0 0 16px;color:var(--ink2)}
+  .red-link{display:inline;padding:0;border:0;color:var(--redtext);font:inherit;font-weight:500;letter-spacing:0;text-transform:none}
+  .red-link:hover{text-decoration:underline;text-underline-offset:3px}
 
   /* Work: the whole row is the link. */
-  .site .a-proj,.site .a-proj:nth-of-type(even){position:relative;display:block;padding:16px 0;border:0;border-bottom:1px solid var(--line)}
+  .site .a-proj{position:relative;display:block;padding:16px 0;border:0;border-bottom:1px solid var(--line)}
   .a-proj>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
-  .a-proj h3{grid-area:1/1;margin:0;font:500 17px/1.5 'Instrument Sans',system-ui,sans-serif;letter-spacing:0}
-  .a-proj .eyebrow{grid-area:1/2;margin:0;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .a-proj h3{grid-area:1/1;margin:0;font-size:17px;line-height:1.5}
+  .a-proj .eyebrow{grid-area:1/2;margin:0}
   .a-proj h3::after,.a-start .serif::after,.a-posts .t::after{content:" ↗";color:var(--ink3)}
-  .a-proj p:not(.eyebrow){grid-column:1/-1;margin:0;font-size:15px;line-height:1.55}
+  .a-proj p:not(.eyebrow){grid-column:1/-1;margin:0;font-size:15px;line-height:1.55;max-width:none}
   .a-proj .red-link{position:absolute;inset:0;overflow:hidden;color:transparent}
 
-  .site .q-swallow{display:block;width:40px;margin:0 0 18px auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
-  html:has(.dock.sing) .q-swallow{transform:translate(160px,-60px) rotate(-12deg);opacity:0}
   .a-music-grid{display:block}
   .a-music-grid .side p{margin:0 0 20px;max-width:none}
   .tracks button{grid-template-columns:28px minmax(0,1fr) 18px;gap:0 14px;padding:12px 2px;min-height:52px}
   .tracks .t{font-size:16px;line-height:1.5}
-  .tracks .note{grid-column:2;grid-row:2;text-align:left;line-height:1.5}
+  .tracks .note{grid-column:2;grid-row:2;text-align:left}
   .tracks .play-ico{grid-column:3;grid-row:1}
+  .player{border-radius:12px}
 
   #community{display:flex;flex-direction:column}
   #community .a-cols{display:contents}
@@ -461,36 +460,36 @@ html.fishing, html.fishing * { cursor: none !important; }
   .a-photos,.a-pair{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;gap:12px;margin:20px 0 18px;padding:0 0 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
   .a-photos figure,.a-pair figure{scroll-snap-align:start}
   .a-photos img,.a-pair img{aspect-ratio:4/3;border-radius:12px}
-  .a-photos figcaption,.a-pair figcaption{margin-top:8px;line-height:1.5}
+  .a-photos figcaption,.a-pair figcaption{margin-top:8px}
 
-  .a-start{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin:0;padding:16px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-  .site .a-start .serif{grid-area:1/1;margin:0;font:500 17px/1.5 'Instrument Sans',system-ui,sans-serif;letter-spacing:0}
-  .site .a-start .eyebrow{grid-area:1/2;font-weight:400;letter-spacing:0;text-transform:none}
+  .a-start{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-top:0}
+  .a-start .serif{grid-area:1/1;margin:0;font-size:17px;line-height:1.5}
+  .a-start .eyebrow{grid-area:1/2}
   .a-start .meta{grid-column:1/-1;font-size:15px;line-height:1.55}
   .a-posts a{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:16px 0}
   .a-posts a:hover{padding-left:0}
-  .a-posts .t{font-size:17px;font-weight:500;line-height:1.5}
-  .a-posts .d{font-size:12px}
+  .a-posts .t{font-size:17px;line-height:1.5}
   .a-posts .ar{display:none}
 
   .a-about{display:block}
   .a-about .side p{margin:0 0 16px}
-  .a-quote{margin:28px 0;padding-left:18px;border-left:2px solid var(--red)}
-  .a-quote .zh{font-size:24px;color:var(--ink)}
-  .a-quote p{font-size:14px;margin-top:4px}
+  .a-quote{margin:28px 0;padding-left:18px;border-left-width:2px}
+  .a-quote p{font-size:14px;font-style:normal;margin-top:4px}
+  .a-quote .zh{font-size:24px;font-weight:400;letter-spacing:.06em}
   .map-list{display:block;margin:0;padding:0;list-style:none}
   .site .map-list li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border:0;border-bottom:1px solid var(--line);font-size:15px}
   .map-list b{font-weight:400}
   .map-list .zh{color:var(--redtext);margin-right:8px}
   .map-list li>span{font:13px/1.9 'JetBrains Mono',monospace;color:var(--ink3);text-align:right}
 
-  .site .a-foot{margin-top:104px;padding:0;border:0;background:none}
+  .a-foot{margin-top:104px;padding:0;border:0;background:none}
   .a-foot .in::before{content:"";display:block;height:1px;margin-bottom:28px;background:var(--line)}
   .a-say{font-size:22px;line-height:1.5;letter-spacing:-.01em;color:var(--ink);margin:0 0 10px}
-  .a-links{gap:0 16px}
-  .a-links .btn{border:0;border-radius:0;padding:0;font-weight:400;text-decoration:underline;text-decoration-color:var(--ink3);text-underline-offset:4px}
-  .a-links .btn:hover{transform:none;background:none}
-  .a-foot .times{margin-top:18px;gap:0 18px;font-size:12px}
+  .a-links{gap:0 16px;margin-top:0}
+  .a-links .btn{min-height:44px;padding:0;border:0;color:inherit;font:400 15px/1.7 var(--song);letter-spacing:0;text-transform:none;text-decoration:underline;text-decoration-color:var(--ink3);text-underline-offset:4px}
+  .a-links .btn::before{content:none}
+  .a-links .btn small{font-size:13px;letter-spacing:0}
+  .a-foot .times{margin-top:18px;gap:0 18px;font:12px/1.8 'JetBrains Mono',monospace}
   /* The pond: two koi that cross the column, whatever its width. The big pond's paths are sized for a computer. */
   .a-pond{height:120px;margin-top:40px;overflow:hidden}
   .a-pond .swim{display:none}
@@ -498,11 +497,10 @@ html.fishing, html.fishing * { cursor: none !important; }
   .a-pond .swim:nth-of-type(4){top:62px;animation-duration:34s !important;animation-delay:-24s !important}
   .a-pond .swim img{width:96px !important;transform:none}
   .a-pond .swim:nth-of-type(4) img{width:70px !important}
-  .a-end{padding-top:12px}
+  .a-end{padding-top:12px;font-family:var(--song)}
 }
 @keyframes cross{from{left:-110px}to{left:100%}}
 @media (prefers-reduced-motion:reduce){
-  .q-swallow{transition:none !important}
   .a-pond .swim{animation:none !important;left:30%}
   .a-pond .swim:nth-of-type(4){left:62%}
 }
@@ -512,7 +510,7 @@ html.fishing, html.fishing * { cursor: none !important; }
 <!-- Loading screen: first visit only (localStorage "loader-seen"), or any time with ?loader=1. It waits in a template,
      so returning visitors don't get it at all. -->
 <template id="loader-tpl">
-<div class="loader" id="loader" role="status" aria-label="Loading" style="overflow: hidden; min-height: 100vh; box-sizing: border-box; background: #F3EFE6; color: #1B1B1A; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px">
+<div class="loader" id="loader" role="status" aria-label="Loading" style="overflow: hidden; min-height: 100vh; box-sizing: border-box; background: #F6F1E7; color: #1B1B1A; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px">
 <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <defs><filter id="ld-haze" filterUnits="userSpaceOnUse" x="-600" y="-400" width="2800" height="1800"><feGaussianBlur stdDeviation="34"></feGaussianBlur></filter></defs>
 <ellipse class="wisp" cx="720" cy="430" rx="460" ry="26" filter="url(#ld-haze)" fill="#FFFFFF" opacity=".8" style="animation-duration: 44s; animation-delay: -10s"></ellipse>
@@ -582,34 +580,35 @@ html.fishing, html.fishing * { cursor: none !important; }
 <script>setSceneTime(document.getElementById("site"));</script>
 <header class="a-top">
   <a class="a-brand" href="#top"><span id="seal" aria-hidden="true"><svg viewBox="0 0 1024 1024"><g transform="translate(0 900) scale(1 -1)" fill="#F6F1E7"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g></svg></span>Richard Shi Zhang<span class="q zh">张时</span></a>
-  <nav aria-label="Sections"><a href="#work"><i>01</i>Work</a><a href="#music"><i>02</i>Music</a><a href="#community"><i>03</i>Community</a><a href="#writing"><i>04</i>Writing</a><a href="#about"><i>05</i>About</a><a href="#places"><i>06</i>Places</a></nav>
+  <nav aria-label="Sections"><a href="#work"><i aria-hidden="true">作</i>Work</a><a href="#music"><i aria-hidden="true">乐</i>Music</a><a href="#community"><i aria-hidden="true">聚</i>Community</a><a href="#writing"><i aria-hidden="true">文</i>Writing</a><a href="#about"><i aria-hidden="true">我</i>About</a><a href="#places"><i aria-hidden="true">地</i>Places</a><a href="#hello"><i aria-hidden="true">你好</i>Say hello</a></nav>
 </header>
+<div class="rail" aria-hidden="true"><p lang="zh"><b>张时</b><span>定量生物</span><span>音乐</span><span>社群</span></p></div>
 
 <section class="a-hero" id="top">
   <div class="a-hero-row">
     <div>
       <img class="a-avatar" loading="lazy" src="assets/img/about-beach.jpg" alt="Richard, smiling, on an overcast beach">
       <p class="eyebrow">Quantitative biology at USC<span class="sp">Bay, HK &amp; LA</span></p>
-      <h1>Richard<br>Shi Zhang<span class="zh">张时</span></h1>
+      <h1>Richard Shi Zhang</h1>
       <p class="a-bio">I study quantitative biology at USC, with finance and <a href="#music">music production</a> on the side. These days I'm in Xiaojiang Chen's structural biology lab, building <a href="#work">tools for my major's student club</a>, hosting <a href="#community">Sundays in LA</a>, and keeping <a href="https://richardshizhang.substack.com">a very long journal</a>.</p>
       <nav class="q q-nav" aria-label="Sections"><a href="#work">Work</a><a href="#music">Music</a><a href="#community">Community</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#places">Places</a><a href="#hello">Say hello</a></nav>
-      <div class="a-cta"><a class="btn red" href="#work">See the work ↓</a><a class="btn ghost" href="#hello">Say hello</a><button type="button" class="clock cityclock" id="cityclock"><span aria-hidden="true"><span class="cc-code">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh">洛杉矶</span> <span class="cc-time"></span></span></button><span class="cc-said" id="cityclock-said" aria-live="polite"></span></div>
+      <div class="a-cta"><a class="btn" href="#work">See the work ↓</a><a class="btn" href="#hello">Say hello</a><button type="button" class="clock cityclock" id="cityclock"><span aria-hidden="true"><span class="cc-code">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh">洛杉矶</span> <span class="cc-time"></span></span></button><span class="cc-said" id="cityclock-said" aria-live="polite"></span></div>
     </div>
     <figure class="a-portrait"><img loading="lazy" src="assets/img/about-beach.jpg" alt="Richard, smiling, on an overcast beach"></figure>
   </div>
   <!-- A table of contents, magazine style: every side of the site, and a track to play, before any scrolling. -->
   <nav class="a-index" aria-label="On this page">
-    <div class="it"><a href="#work"><span class="n">01</span><span class="k">Work</span><span class="d">A course map and a faculty map for QBA, and the Sundays portal</span></a></div>
-    <div class="it"><a href="#music"><span class="n">02</span><span class="k">Music</span><span class="d">Scores for short films since 2023</span></a>
+    <div class="it"><a href="#work"><span class="n" aria-hidden="true">作</span><span class="k">Work</span><span class="d">A course map and a faculty map for QBA, and the Sundays portal</span></a></div>
+    <div class="it"><a href="#music"><span class="n" aria-hidden="true">乐</span><span class="k">Music</span><span class="d">Scores for short films since 2023</span></a>
       <button type="button" class="a-mini" data-track="0" aria-pressed="false" aria-label="Play All the Time, main theme"><span class="play-ico"></span>All the Time <span class="dur">0:42</span></button></div>
-    <div class="it"><a href="#community"><span class="n">03</span><span class="k">Community</span><span class="d">Sundays in LA, a weekly coworking session across USC and UCLA</span></a></div>
-    <div class="it"><a href="#writing"><span class="n">04</span><span class="k">Writing</span><span class="d">302,356 words in 570 days, on timestamped</span></a></div>
+    <div class="it"><a href="#community"><span class="n" aria-hidden="true">聚</span><span class="k">Community</span><span class="d">Sundays in LA, a weekly coworking session across USC and UCLA</span></a></div>
+    <div class="it"><a href="#writing"><span class="n" aria-hidden="true">文</span><span class="k">Writing</span><span class="d">302,356 words in 570 days, on timestamped</span></a></div>
   </nav>
 </section>
 
 <section class="a-sec" id="work">
   <span class="a-glyph zh" aria-hidden="true">作</span>
-  <div class="a-head rv"><p class="eyebrow">01 — Work</p><h2><span class="ed">Selected work</span><span class="q">Work</span><span class="q zh" aria-hidden="true">作</span></h2><p>Mostly tools for groups I'm part of.</p></div>
+  <div class="a-head rv"><h2><span class="ed">Selected work</span><span class="q">Work</span><span class="q zh" aria-hidden="true">作</span></h2><p>Mostly tools for groups I'm part of.</p></div>
   <article class="a-proj rv">
     <a class="a-proj-img" href="https://qbausc.org/course-dependency-graph/"><img class="by-day" loading="lazy" src="assets/img/work-course-map.webp" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows"><img class="by-night" loading="lazy" src="assets/img/work-course-map-night.webp" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows"></a>
     <div><p class="eyebrow">QBA</p><h3>QBIO Course Map</h3><p>An interactive prerequisite map of the Quantitative Biology major. Tick what you have taken and it shows what you can take next<span class="ed">, with AP credit, advisor waivers and when each course actually runs</span>.</p><a class="red-link" href="https://qbausc.org/course-dependency-graph/">Open the map →</a></div>
@@ -626,34 +625,23 @@ html.fishing, html.fishing * { cursor: none !important; }
 
 <section class="a-sec" id="music">
   <span class="a-glyph zh" aria-hidden="true">乐</span>
-  <div class="a-head rv"><p class="eyebrow">02 — Music</p><h2>Music<span class="q zh" aria-hidden="true">乐</span></h2></div>
-  <img class="q q-swallow ink" loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="">
+  <div class="a-head rv"><h2>Music<span class="q zh" aria-hidden="true">乐</span></h2></div>
   <p class="a-lede rv">I'm a film composer and music producer. Since 2023 I've scored short films that range from action to drama.</p>
   <article class="film rv">
+    <img class="poster" loading="lazy" width="900" height="1333" src="assets/img/poster-all-the-time.webp" alt="Poster for All the Time: a woman and a man face each other in profile at night, lit in amber">
     <div class="body">
       <p class="eyebrow">Featured score, 2025</p>
-      <p class="ttl serif">All the Time</p>
+      <p class="ttl">All the Time</p>
       <p class="by">Music by Richard Shi Zhang</p>
       <p class="sub">Written and directed by Joshua Oh</p>
       <div class="ctrl"><button type="button" class="pbtn" data-track="0" aria-pressed="false" aria-label="Play All the Time"><span class="play-ico"></span></button><span class="prog"><i data-prog-for="0"></i></span><span class="dur">Main theme<b>0:42</b></span></div>
     </div>
-    <img class="poster" loading="lazy" width="900" height="1333" src="assets/img/poster-all-the-time.webp" alt="Poster for All the Time: a woman and a man face each other in profile at night, lit in amber">
   </article>
-  <div class="a-staff rv">
-    <button type="button" class="bird" data-track="0" aria-pressed="false" aria-label="Play All the Time" style="--x:8%;--y:46"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
-    <button type="button" class="bird" data-track="1" aria-pressed="false" aria-label="Play Where the River Flows" style="--x:20%;--y:23"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
-    <button type="button" class="bird" data-track="2" aria-pressed="false" aria-label="Play Weight of the World" style="--x:32%;--y:69"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
-    <button type="button" class="bird" data-track="3" aria-pressed="false" aria-label="Play A Center" style="--x:44%;--y:0"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
-    <button type="button" class="bird" data-track="4" aria-pressed="false" aria-label="Play Fun and Games" style="--x:56%;--y:46"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
-    <button type="button" class="bird" data-track="5" aria-pressed="false" aria-label="Play Adventure Fantasy Game Theme" style="--x:68%;--y:92"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
-    <button type="button" class="bird" data-track="6" aria-pressed="false" aria-label="Play Sorcerer Smackdown" style="--x:80%;--y:23"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
-    <button type="button" class="bird" data-track="7" aria-pressed="false" aria-label="Play Networking" style="--x:92%;--y:69"><img loading="lazy" src="assets/img/swallow-perched-ink.webp" alt="" class="ink"></button>
-  </div>
   <div class="player a-player" id="player"></div>
   <p id="now-playing" class="vh" aria-live="polite"></p>
   <div class="a-music-grid">
     <div class="side rv"><p>Most of my inspiration comes from video game soundtracks like Mario Kart, Pokémon and Terraria, which is probably why I keep reaching for music that feels nostalgic and cinematic.</p>
-      <ul class="a-films"><li><span>2023</span><div><p>Called Shot</p></div></li><li><span>2024</span><div><p>Left Behind</p><p>We Were Strangers</p></div></li><li><span>2025</span><div><p>All the Time</p><p>You're Dead to Me</p><p><b class="zh" lang="zh-Hant">搜查瑠公圳</b> <em>composer's assistant to Alexander Wong</em></p></div></li><li><span>2026</span><div><p>Continue?</p><p>Our Friend Steve</p></div></li></ul><img loading="lazy" src="assets/img/performing.jpg" alt="Richard performing with a microphone at a night event in Hong Kong"></div>
+      <ul class="a-films"><li><span>2023</span><div><p>Called Shot</p></div></li><li><span>2024</span><div><p>Left Behind</p><p>We Were Strangers</p></div></li><li><span>2025</span><div><p>All the Time</p><p>You're Dead to Me</p><p><b class="zh" lang="zh-Hant">搜查瑠公圳</b> <em>composer's assistant to Alexander Wong</em></p></div></li><li><span>2026</span><div><p>Continue?</p><p>Our Friend Steve</p></div></li></ul></div>
     <ol class="tracks rv">
       <li><button type="button" data-track="0" aria-pressed="false" aria-label="Play All the Time"><span class="n">01</span><span class="t">All the Time</span><span class="note">film main theme, 2025</span><span class="play-ico"></span></button></li>
       <li><button type="button" data-track="1" aria-pressed="false" aria-label="Play Where the River Flows"><span class="n">02</span><span class="t">Where the River Flows</span><span class="note">搜查瑠公圳, cue 5m4</span><span class="play-ico"></span></button></li>
@@ -669,7 +657,7 @@ html.fishing, html.fishing * { cursor: none !important; }
 
 <section class="a-sec" id="community">
   <span class="a-glyph zh" aria-hidden="true">聚</span>
-  <div class="a-head rv"><p class="eyebrow">03 — Community</p><h2>Community<span class="q zh" aria-hidden="true">聚</span></h2></div>
+  <div class="a-head rv"><h2>Community<span class="q zh" aria-hidden="true">聚</span></h2></div>
   <div class="a-photos rv">
     <figure><img loading="lazy" src="assets/img/polaroid-1.jpg" alt="A Sundays group gathered on couches around a coffee table"><figcaption>Sundays Retreat</figcaption></figure>
     <figure><img loading="lazy" src="assets/img/polaroid-2.jpg" alt="Sundays hosts in front of a screen showing the Sundays logo"><figcaption>Sundays in LA</figcaption></figure>
@@ -683,7 +671,7 @@ html.fishing, html.fishing * { cursor: none !important; }
 
 <section class="a-sec" id="writing">
   <span class="a-glyph zh" aria-hidden="true">文</span>
-  <div class="a-head rv"><p class="eyebrow">04 — Writing</p><h2>Writing<span class="q zh" aria-hidden="true">文</span></h2><p>I write <em>timestamped</em>, mostly about semesters, study abroad and whatever I've been overthinking.</p></div>
+  <div class="a-head rv"><h2>Writing<span class="q zh" aria-hidden="true">文</span></h2><p>I write <em>timestamped</em>, mostly about semesters, study abroad and whatever I've been overthinking.</p></div>
   <a class="a-start rv" href="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days"><span class="eyebrow" style="color:var(--redtext)">Start here</span><span class="serif">I wrote 302,356 words in 570 days. This is what I learned.</span><span class="meta">Journaling, self review, and documenting your life. March 2025</span></a>
   <!-- The latest posts from the Substack feed replace these rows once the page loads (see "Writing: latest posts"); these are the fallback. -->
   <ul class="a-posts rv" id="posts" data-feed="https://richardshizhang.substack.com/feed" data-skip="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days">
@@ -697,7 +685,7 @@ html.fishing, html.fishing * { cursor: none !important; }
 
 <section class="a-sec" id="about">
   <span class="a-glyph zh" aria-hidden="true">我</span>
-  <div class="a-head rv"><p class="eyebrow">05 — About</p><h2>About<span class="q zh" aria-hidden="true">我</span></h2></div>
+  <div class="a-head rv"><h2>About<span class="q zh" aria-hidden="true">我</span></h2></div>
   <div class="a-about">
     <div class="rv"><p class="a-lede">I grew up in Cupertino keeping fish, which is how I got into biology.</p>
       <blockquote class="a-quote"><p class="zh" lang="zh">天时，地利，人和</p><p>"The right time, the right place, and people in accord." 《孟子》</p></blockquote></div>
@@ -711,7 +699,7 @@ html.fishing, html.fishing * { cursor: none !important; }
 
 <section class="a-sec" id="places">
   <span class="a-glyph zh" aria-hidden="true">地</span>
-  <div class="a-head rv"><p class="eyebrow">06 — Places</p><h2>Places<span class="q zh" aria-hidden="true">地</span></h2></div>
+  <div class="a-head rv"><h2>Places<span class="q zh" aria-hidden="true">地</span></h2></div>
   <div class="a-map">
 <svg class="map-wide" viewBox="0 0 1600 420" role="img" aria-label="Map of the Pacific. Routes run to Los Angeles from Changchun, Beijing, Taipei, Hong Kong, Cupertino, Boston and New York. Red lines run into Beijing from Henan and Sichuan. Harbin is marked, and Seoul, Kyoto and Tokyo are marked as places traveled.">
 <defs><linearGradient id="mapfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".05" stop-color="#fff" stop-opacity="1"></stop><stop offset=".95" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
@@ -784,7 +772,7 @@ html.fishing, html.fishing * { cursor: none !important; }
     <p class="eyebrow">07 — <span class="zh">你好</span></p>
     <a class="a-hello" href="https://www.linkedin.com/in/richardshizhang/" rel="me">Say hello <span>→</span></a>
     <p class="a-say"><span class="q">Say hello.</span><span class="ed">Message me on LinkedIn or Instagram.</span> I'm always up for a coffee chat.</p>
-    <div class="a-links"><button type="button" class="btn ghost" id="email" data-u="gnahzihsdrahcir" data-d="moc.liamg">Email <small>tap to show</small></button><a class="btn ghost" rel="me" href="https://www.linkedin.com/in/richardshizhang/">LinkedIn</a><a class="btn ghost" rel="me" href="https://www.instagram.com/richardshizhang/">Instagram</a><a class="btn ghost" rel="me" href="https://github.com/richardshizhang">GitHub</a><a class="btn ghost" href="https://richardshizhang.substack.com">Substack</a></div>
+    <div class="a-links"><button type="button" class="btn" id="email" data-u="gnahzihsdrahcir" data-d="moc.liamg">Email <small>tap to show</small></button><a class="btn" rel="me" href="https://www.linkedin.com/in/richardshizhang/">LinkedIn</a><a class="btn" rel="me" href="https://www.instagram.com/richardshizhang/">Instagram</a><a class="btn" rel="me" href="https://github.com/richardshizhang">GitHub</a><a class="btn" href="https://richardshizhang.substack.com">Substack</a></div>
     <p class="times"><span>Los Angeles <b data-tz="America/Los_Angeles"></b></span><span>Hong Kong <b data-tz="Asia/Hong_Kong"></b></span><span>Beijing <b data-tz="Asia/Shanghai"></b></span></p>
   </div>
   <div class="a-pond" aria-hidden="true">
@@ -806,22 +794,12 @@ html.fishing, html.fishing * { cursor: none !important; }
 </footer>
 <button type="button" class="koi-call" id="koi-release" hidden><i></i><span></span></button>
 <div class="player dock" id="dock" role="region" aria-label="Music player"></div>
-<div class="sky" aria-hidden="true">
-<img class="fly inkdark" src="assets/img/swallow-flying.webp" alt="" style="width: 110px; offset-path: path('M -160 560 C 300 520, 600 300, 900 260 S 1500 200, 2600 60'); animation-duration: 46s; animation-delay: -1s">
-<img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 56px; offset-path: path('M 2600 170 C 1600 250, 1000 110, 500 190 S -100 290, -240 250'); animation-duration: 39s; animation-delay: -24s">
-<img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 82px; offset-path: path('M 2600 900 C 1600 1000, 1100 1200, 700 1150 S 200 1000, -240 1100'); animation-duration: 58s; animation-delay: -27s">
-<img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 66px; offset-path: path('M 2600 940 C 1600 1040, 1100 1240, 700 1190 S 200 1040, -240 1140'); animation-duration: 58s; animation-delay: -26.4s">
-<img class="fly inkdark" src="assets/img/swallow-flying.webp" alt="" style="width: 92px; offset-path: path('M -160 2100 C 400 2000, 800 1700, 1200 1650 S 1900 1500, 2600 1400'); animation-duration: 71s; animation-delay: -52s">
-<img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 100px; offset-path: path('M 2600 2300 C 1800 2500, 1200 2800, 700 2700 S 100 2500, -240 2600'); animation-duration: 84s; animation-delay: -70s">
-<img class="fly inkdark" src="assets/img/swallow-flying.webp" alt="" style="width: 88px; offset-path: path('M -160 5400 C 400 5250, 900 5000, 1300 4950 S 1900 4800, 2600 4650'); animation-duration: 64s; animation-delay: -30s">
-<img class="fly inkdark back" src="assets/img/swallow-flying.webp" alt="" style="width: 96px; offset-path: path('M 2600 8100 C 1800 8300, 1200 8600, 700 8500 S 100 8300, -240 8400'); animation-duration: 76s; animation-delay: -12s">
-</div>
 </div>
 <canvas id="koi" width="600" height="600" aria-hidden="true"></canvas>
 
 <script>
-// ---------- Music: the swallows on the staff and the track list share one player ----------
-// Keep in the same order as the swallows and track rows in the Music section.
+// ---------- Music: the featured score and the track list share one player ----------
+// Keep in the same order as the track rows in the Music section.
 var TRACKS = [
   { title: "All the Time", note: "Main theme", src: "assets/music/01-all-the-time.m4a", dur: 42.36,
     peaks: [66,59,64,55,52,51,53,95,71,61,86,98,75,63,97,46,29,38,38,36,49,70,62,56,67,69,49,41,56,56,66,77,78,66,68,80,73,63,53,54,56,56,55,56,76,67,38,32,30,33,57,47,66,45,39,79,79,60,43,50,38,36,50,64,67,52,62,74,57,46,45,50,75,75,80,74,91,69,77,61,59,59,48,43,68,65,58,54,51,56,56,99,86,88,75,61,57,52,79,63,50,37,31,30,30,82,64,51,37,33,31,28,30,43,47,48,48,51,55,55,35,43,46,33,45,36,31,42,40,32,30,29,29,40,44,54,58,57,63,48,42,46,49,30,5,4,2,2,2,1,1,1,1,1,0,0,0,0,0,0] },
@@ -842,7 +820,7 @@ var TRACKS = [
 ];
 
 // ---------- Music player ----------
-// One Audio for the whole page. The swallows, the track rows, the card under the staff and the dock
+// One Audio for the whole page. The featured score, the track rows, the card under it and the dock
 // all start, pause and seek the same piece, and all redraw from the same state.
 (function () {
   var site = document.getElementById("site");
@@ -857,7 +835,7 @@ var TRACKS = [
   var pending = null;   // a seek made before the file's metadata arrived
   var failed = false;   // the loaded file couldn't be played
   var dismissed = false; // the dock was closed; playing anything brings it back
-  var cardSeen = true;  // at least half of the card under the staff is on screen
+  var cardSeen = true;  // at least half of the card under the featured score is on screen
   var colors = {};
   var raf = 0;
 
@@ -1048,7 +1026,7 @@ var TRACKS = [
 
   function say(text) { nowPlaying.textContent = text; }
 
-  // ---- the two players: the card under the staff and the dock ----
+  // ---- the two players: the card under the featured score and the dock ----
   function build(root, docked) {
     root.innerHTML =
       '<button type="button" class="pl-toggle">' + ICON_PLAY + ICON_PAUSE + '</button>' +
@@ -1696,7 +1674,7 @@ function loaderKoi(cv) {
     var TINT_AT = 200, TINT_MS = 1000, PART_AT = 1250, PART_MS = 2000, FADE_MS = 1000;
     var span = TINT_MS + (PART_AT - TINT_AT - TINT_MS) + FADE_MS;
     // One animation for the paper, so the tint and the fade into the page don't fight: cream, the page's paper, gone.
-    A(loader, [{ backgroundColor: "#F3EFE6", easing: "ease-in-out" },
+    A(loader, [{ backgroundColor: "#F6F1E7", easing: "ease-in-out" },
                { backgroundColor: PAPER, offset: TINT_MS / span },
                { backgroundColor: PAPER, offset: (PART_AT - TINT_AT) / span, easing: "ease-in-out" },
                { backgroundColor: "rgba(0,0,0,0)" }], TINT_AT, span, "linear");
@@ -1838,7 +1816,7 @@ function loaderKoi(cv) {
     var a = document.createElement("a");
     a.href = "mailto:" + addr;
     a.textContent = addr;
-    a.className = "btn ghost";
+    a.className = "btn";
     b.replaceWith(a);
     a.focus();
   });

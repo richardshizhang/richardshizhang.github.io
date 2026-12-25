@@ -1,0 +1,2096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive, 2026-12-25 | Richard Shi Zhang 张时</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Richard Shi Zhang (张时) studies quantitative biology at USC, scores short films, hosts Sundays in LA and builds tools for the QBIO student club.">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;900&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B5332A%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2240%22%20font-weight%3D%22900%22%20font-family%3D%22serif%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F6F1E7%22%3E%E6%97%B6%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>
+// Here in the head so the preloader and the time-of-day palette are right on first paint.
+document.documentElement.classList.add("js");
+
+// Sky follows the hour in the city on the hero clock: Los Angeles until someone flips it,
+// then window.sceneZone holds the city's time zone. Until then, ?time=day|dusk|night forces one.
+function timeAt(h) {
+  if (h >= 7 && h < 17) return "day";
+  if ((h >= 5 && h < 7) || (h >= 17 && h < 20)) return "dusk";
+  return "night";
+}
+// The hour in a time zone, with the minutes as a fraction: 22.6 is 10:36 PM.
+function hourIn(tz) {
+  var d = new Date();
+  try {
+    var p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(d);
+    var h = 0, m = 0;
+    p.forEach(function (x) { if (x.type === "hour") h = Number(x.value) % 24; if (x.type === "minute") m = Number(x.value); });
+    return h + m / 60;
+  } catch (e) {
+    return d.getHours() + d.getMinutes() / 60;
+  }
+}
+function sceneTime() {
+  if (!window.sceneZone) {
+    var forced = (location.search.match(/[?&]time=(day|dusk|night)\b/) || [])[1];
+    if (forced) return forced;
+  }
+  return timeAt(hourIn(window.sceneZone || "America/Los_Angeles"));
+}
+function setSceneTime(site) {
+  var t = sceneTime();
+  site.classList.toggle("dusk", t === "dusk");
+  site.classList.toggle("night", t === "night");
+}
+</script>
+<!-- Cookie-free visit counts: https://richardshizhang.goatcounter.com -->
+<script data-goatcounter="https://richardshizhang.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html { background: #F3EFE6; }
+html:has(.site.dusk) { background: #EFE4D8; }
+html:has(.site.night) { background: #141618; color-scheme: dark; }
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.zh{font-family:'Noto Serif SC',serif}
+
+/* Palette. Day is the default; .dusk and .night swap the tokens on .site.
+   --paper page, --card raised surfaces, --pond footer water, --wash hills and --mist clouds on the loading screen,
+   --ink text, --ink2 and --ink3 quieter text, --line hairlines, --red seal and fills, --redtext red for text. */
+.site{--mist:#FFFFFF;--wash:#3A3B3A;--pond:#E2DFD5;--paper:#F3EFE6;--card:#F8F5EE;--ink:#1B1B1A;--ink2:#55534E;--ink3:#6C6860;--line:rgba(27,27,26,.14);--red:#B5332A;--redtext:#A32A22;--cream:#F6F1E7;--glass:rgba(243,239,230,.72);
+  position:relative;background:var(--paper);color:var(--ink);min-height:100vh}
+.site.dusk{--mist:#FFF7EE;--wash:#4A3F4A;--pond:#DDD0C6;--paper:#EFE4D8;--card:#F5ECE2;--ink:#201C1E;--ink2:#5A5053;--ink3:#685D60;--line:rgba(32,28,30,.18);--glass:rgba(239,228,216,.72)}
+.site.night{--mist:#8E8C86;--wash:#C9C6BC;--pond:#0D0F10;--paper:#141618;--card:#1B1E20;--ink:#ECE8DE;--ink2:#ABA79D;--ink3:#8F8C83;--line:rgba(236,232,222,.14);--redtext:#E67A6E;--glass:rgba(20,22,24,.72)}
+.night .ink{filter:invert(.88)}
+.site{transition:background-color .6s,color .6s}
+.red-link{color:var(--redtext);text-decoration:none;font-weight:500}
+.red-link:hover{text-decoration:underline;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line);background:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--cream)}
+.btn.ghost:hover{background:var(--card)}
+.play-ico{width:10px;height:10px;flex:none;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+[aria-pressed=true] .play-ico{clip-path:none;width:9px;background:linear-gradient(90deg,currentColor 0 35%,transparent 35% 65%,currentColor 65%)}
+:focus-visible{outline:2px solid var(--redtext,#A32A22);outline-offset:3px;border-radius:4px}
+
+/* Scroll reveal: CSS scroll-driven animation where supported; elsewhere everything just shows. */
+@keyframes reveal{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .rv{animation:reveal both cubic-bezier(.2,.7,.2,1);animation-timeline:view();animation-range:entry 0% entry 30%}
+}}
+
+/* ---------- Pond, map and loading screen ---------- */
+@keyframes bankA{0%{transform:translateX(-160px)}50%{transform:translateX(140px)}100%{transform:translateX(-160px)}}
+@keyframes bankB{0%{transform:translateX(150px)}50%{transform:translateX(-170px)}100%{transform:translateX(150px)}}
+@keyframes wisp{0%{transform:translateX(-520px);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateX(520px);opacity:0}}
+@keyframes wispR{0%{transform:translateX(520px);opacity:0}18%{opacity:1}82%{opacity:1}100%{transform:translateX(-520px);opacity:0}}
+.bankA{animation:bankA 26s ease-in-out infinite}
+.bankB{animation:bankB 34s ease-in-out infinite}
+.wisp{animation:wisp linear infinite}
+.wispR{animation:wispR linear infinite}
+.swim{position:absolute;left:0;top:0;offset-rotate:auto;offset-distance:40%;animation-name:along,dive;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite}
+.swim.rise{animation-name:along,rise}
+.swim img{display:block;height:auto}
+.swim img.back{transform:scaleY(-1)}
+.route{stroke-dasharray:3 8;animation:flow 6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-110}}
+@keyframes along{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes dive{0%,30%{opacity:1;filter:blur(0);transform:scale(1)}42%,56%{opacity:.1;filter:blur(6px);transform:scale(.8)}68%,100%{opacity:1;filter:blur(0);transform:scale(1)}}
+@keyframes rise{0%{opacity:0;filter:blur(7px);transform:scale(.78)}22%,72%{opacity:1;filter:blur(0);transform:scale(1)}100%{opacity:0;filter:blur(7px);transform:scale(.78)}}
+.loader { position: fixed; inset: 0; z-index: 100; transition: opacity .5s ease, visibility .5s; }
+.loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+html.loading { overflow: hidden; }
+.loader a { color: #A32A22; }
+.loader a:hover { color: #1B1B1A; }
+@media (prefers-reduced-motion: reduce) { .loader { transition: none; } }
+.map-asia,.map-list{display:none}
+@media (prefers-reduced-motion:reduce){.route,.bankA,.bankB{animation:none}.wisp,.wispR{animation:none}.swim,.swim.rise{animation:none}}
+
+/* ---------- Swallows that fly over the page ---------- */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.fly{position:absolute;left:0;top:0;height:auto;offset-rotate:auto;offset-distance:100%;animation:pass linear infinite}
+.fly.back{transform:scaleY(-1)}
+.night .inkdark{filter:invert(1) hue-rotate(180deg)}
+@keyframes pass{0%{offset-distance:0%}14%{offset-distance:100%}100%{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.sky{display:none}}
+
+/* ---------- Page layout, in page order (a- is for the Editorial design) ---------- */
+.site{--pad:clamp(20px,5.5vw,88px);font-size:17px;line-height:1.6}
+.site .serif{font-family:'Instrument Serif',serif;font-weight:400}
+.a-top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:12px var(--pad);
+  background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+.a-brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;min-height:44px}
+#seal{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--red);border-radius:8px 11px 7px 12px}
+#seal svg{width:70%;height:70%;display:block}
+.q{display:none}
+.a-top nav{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:15px}
+.a-top nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;gap:6px}
+.a-top nav a i{font:normal 11px 'JetBrains Mono',monospace;color:var(--redtext)}
+.a-top nav a:hover{color:var(--redtext)}
+.site section,.site footer{scroll-margin-top:72px}
+.a-hero{position:relative;padding:clamp(32px,4vw,56px) var(--pad) 72px;overflow:hidden}
+.site .eyebrow .sp{margin-left:1.6em;white-space:nowrap}
+.site .eyebrow{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0}
+.a-hero h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(58px,min(8.6vw,15vh),140px);line-height:.88;letter-spacing:-.025em;margin:14px 0 24px}
+.a-hero h1 .zh{font-size:.3em;font-weight:600;color:var(--redtext);letter-spacing:0;vertical-align:.35em;margin-left:.15em}
+.a-hero-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,50vw - 230px,900px);gap:40px 64px;align-items:end}
+.a-bio{font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin:0;max-width:38ch;color:var(--ink)}
+.a-bio a{text-decoration:underline;text-decoration-color:var(--redtext);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.a-bio a:hover{color:var(--redtext)}
+/* as tall as the text beside it, taller only when the window has room; the img is out of flow so it never sets the row height. The swallows pass behind it. */
+.a-portrait{position:relative;z-index:6;align-self:stretch;margin:0;min-height:min(50vh,600px)}
+.a-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;border-radius:18px}
+.a-avatar{display:none}
+.a-cta .clock{margin-left:8px}
+.a-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.a-index .it{padding:18px 24px 4px 0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.a-index .it+.it{padding-left:24px;border-left:1px solid var(--line)}
+.a-index a{display:grid;gap:4px;text-decoration:none}
+.a-index .n{font:12px 'JetBrains Mono',monospace;color:var(--redtext)}
+.a-index .k{font-family:'Instrument Serif',serif;font-size:30px;line-height:1.05;transition:color .2s}
+.a-index .d{font-size:14px;line-height:1.45;color:var(--ink2)}
+.a-index a:hover .k{color:var(--redtext)}
+.a-mini{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;transition:border-color .2s}
+.a-mini:hover,.a-mini[aria-pressed=true]{border-color:var(--redtext);color:var(--redtext)}
+.a-mini .dur{font:12px 'JetBrains Mono',monospace;color:var(--ink3)}
+.clock{border:0;background:none;padding:0;cursor:pointer;text-align:left;font:13px/1.4 'JetBrains Mono',monospace;color:var(--ink2);min-height:32px;white-space:nowrap}
+.cc-time{margin-left:.45em}
+.clock .cc-code{color:var(--redtext);letter-spacing:.06em}
+.clock .cc-time{color:var(--ink)}
+/* Same type as the loading screen's clock, which glides onto this one. */
+.site .clock{font:15px/1.55 'Instrument Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:44px}
+.site .clock .cc-zh{font-size:.95em}
+.a-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px}
+/* clip, not hidden: a hidden box counts as a scroller, and the .rv fade-ins would follow it instead of the page. */
+.a-sec{position:relative;padding:96px var(--pad);border-top:1px solid var(--line);overflow:clip}
+.a-head{position:relative;display:grid;gap:10px;margin-bottom:56px;max-width:46rem}
+.a-head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,6.4vw,92px);line-height:.95;letter-spacing:-.02em;margin:0}
+.a-head p{margin:6px 0 0;color:var(--ink2);font-size:18px}
+.a-glyph{position:absolute;right:calc(var(--pad) - .08em);top:40px;font-size:clamp(160px,24vw,340px);line-height:1;color:var(--red);opacity:.07;pointer-events:none;font-weight:900}
+/* sized to finish above what follows the heading: the photos, the map, the writing card */
+#community .a-glyph,#places .a-glyph{top:32px;font-size:clamp(140px,112px + 6.1vw,200px)}
+#writing .a-glyph{font-size:clamp(160px,24vw,285px)}
+.a-proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;align-items:center;padding:28px 0}
+.a-proj+.a-proj{border-top:1px solid var(--line)}
+.a-proj:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.a-proj:nth-of-type(even) .a-proj-img{order:2}
+.a-proj-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.a-proj-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .2s ease-out}
+/* on the image, not the row: rows touch, so leaving one would shrink it while the next one grew */
+.a-proj-img:hover img{transform:scale(1.03);transition:transform .6s .12s cubic-bezier(.2,.7,.2,1)}
+/* the QBA maps have a dark screenshot for night; being lazy, the hidden one never downloads */
+.site:not(.night) .by-night,.site.night .by-day{display:none}
+.a-proj h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1;margin:12px 0 14px;letter-spacing:-.01em}
+.a-proj p{margin:0 0 18px;color:var(--ink2)}
+.a-lede{font-family:'Instrument Serif',serif;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.01em;margin:0;max-width:24ch}
+.a-player{margin:0 0 64px}
+.a-staff{position:relative;height:150px;margin:56px calc(var(--pad) * -1);background:repeating-linear-gradient(to bottom,transparent 0 22px,var(--line) 22px 23px);background-size:100% 115px;background-repeat:no-repeat;background-position:0 20px}
+.a-staff .bird{position:absolute;bottom:calc(var(--y) * 1px + 22px);left:var(--x);width:48px;height:48px;border:0;background:none;padding:0;cursor:pointer;transform:translateX(-50%);transition:transform .3s}
+.a-staff .bird img{width:46px}
+.a-staff .bird:hover,.a-staff .bird[aria-pressed=true]{transform:translateX(-50%) translateY(-8px) rotate(-6deg)}
+.a-staff .bird[aria-pressed=true] img{filter:drop-shadow(0 0 0 var(--red)) sepia(1) saturate(6) hue-rotate(-20deg)}
+.night .a-staff .bird[aria-pressed=true] img{filter:invert(.88) sepia(1) saturate(6) hue-rotate(-20deg)}
+.a-music-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 72px;align-items:start}
+.a-music-grid img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%;max-width:380px}
+.a-music-grid .side p{color:var(--ink2);margin:0 0 28px;max-width:36ch}
+.a-films{list-style:none;margin:0 0 32px;padding:0;font-size:15px}
+.a-films li{display:grid;grid-template-columns:52px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--line)}
+.a-films p{margin:0 0 2px !important;max-width:none !important;color:var(--ink) !important}
+.a-films li:last-child{border-bottom:1px solid var(--line)}
+.a-films span{font:12px/1.9 'JetBrains Mono',monospace;color:var(--ink3)}
+.a-films b{font-weight:400;white-space:nowrap}
+.a-films em{color:var(--ink3);font-style:normal;font-size:13px}
+.tracks{list-style:none;margin:0;padding:0;counter-reset:t}
+.tracks li{border-top:1px solid var(--line)}
+.tracks li:last-child{border-bottom:1px solid var(--line)}
+.tracks button{display:grid;grid-template-columns:32px minmax(0,1fr) auto 18px;gap:14px;align-items:center;width:100%;padding:16px 4px;border:0;background:none;text-align:left;cursor:pointer;min-height:56px}
+.tracks .n{font:12px 'JetBrains Mono',monospace;color:var(--ink3)}
+.tracks .t{font-size:19px}
+.tracks .note{font:12px 'JetBrains Mono',monospace;color:var(--ink3);text-align:right}
+.tracks button:hover .t,.tracks button[aria-pressed=true] .t{color:var(--redtext)}
+.tracks button[aria-pressed=true] .play-ico{color:var(--redtext)}
+.a-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.a-photos figure{margin:0}
+.a-photos img{aspect-ratio:4/5;object-fit:cover;border-radius:16px;width:100%}
+.a-photos figcaption{font:12px 'JetBrains Mono',monospace;color:var(--ink3);margin-top:10px}
+.a-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;color:var(--ink2)}
+.a-cols p{margin:0}
+.a-start{display:block;text-decoration:none;padding:36px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:24px;transition:border-color .2s}
+.a-start:hover{border-color:var(--redtext)}
+.a-start .serif{display:block;font-size:clamp(30px,3.6vw,50px);line-height:1.05;margin:14px 0 12px;letter-spacing:-.01em}
+.a-start .meta{color:var(--ink2)}
+.a-posts{list-style:none;margin:0;padding:0}
+.a-posts a{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s}
+.a-posts .t{font-size:clamp(19px,2vw,24px)}
+.a-posts .d{font:13px 'JetBrains Mono',monospace;color:var(--ink3)}
+.a-posts .ar{color:var(--redtext);opacity:0;transition:opacity .2s,transform .25s;transform:translateX(-6px)}
+.a-posts a:hover{padding-left:10px}
+.a-posts a:hover .ar{opacity:1;transform:none}
+.a-about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px 72px}
+.a-about .side p{color:var(--ink2);margin:0 0 18px}
+.a-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.a-pair figure{margin:0}
+.a-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.a-pair figcaption{font:12px/1.5 'JetBrains Mono',monospace;color:var(--ink3);margin-top:10px}
+.a-quote{margin:32px 0;padding:0}
+.a-quote .zh{font-size:34px;color:var(--redtext);letter-spacing:.06em;margin:0}
+.a-quote p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.a-map{margin:0 calc(var(--pad) * -1)}
+.a-map svg{display:block;width:100%;height:auto}
+.a-map .map-asia{display:none}
+.a-key{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:14px;color:var(--ink2)}
+.a-key span{display:inline-flex;align-items:center;gap:8px}
+.a-foot{position:relative;padding:112px 0 0;border-top:1px solid var(--line);overflow:hidden;background:var(--pond)}
+.a-foot .in{padding:0 var(--pad)}
+.a-pond{position:relative;height:300px;margin-top:48px}
+.a-pond>svg{position:absolute;inset:0;width:100%;height:100%}
+.a-end{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin:0;padding:0 var(--pad) 28px;font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+.a-end a{margin:-10px 0;padding:10px 0;text-underline-offset:3px}
+.a-end a:hover{color:var(--redtext)}
+.a-hello{display:inline-block;font-family:'Instrument Serif',serif;font-size:clamp(64px,11vw,176px);line-height:.95;letter-spacing:-.025em;text-decoration:none;margin:20px 0 32px}
+.a-hello span{display:inline-block;color:var(--redtext);transition:transform .3s}
+.a-hello:hover span{transform:translateX(16px)}
+.a-say{color:var(--ink2);max-width:38ch;margin:0 0 20px}
+.a-links{display:flex;flex-wrap:wrap;gap:8px}
+.a-links small{font-size:13px;font-weight:400;color:var(--ink2)}
+.a-foot .times{display:flex;flex-wrap:wrap;gap:4px 32px;margin:48px 0 0;font:13px/1.8 'JetBrains Mono',monospace;color:var(--ink2)}
+.a-foot .times b{color:var(--ink);font-weight:500}
+@media (max-width:820px){
+  .a-top nav a i{display:none}
+  .a-top{position:relative}
+  .a-top nav{gap:0 12px;font-size:14px}
+  .site section,.site footer{scroll-margin-top:0}
+  .map-wide{display:none !important}
+  .a-map .map-asia{display:block}
+  .map-list{display:block;margin:24px 0 0;padding:0;list-style:none}
+  .map-list b{font-weight:400}
+  .map-list li:not(.q){display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+  .a-foot{padding-top:80px}
+  .a-pond{height:240px}
+  .a-hero-row,.a-proj,.a-music-grid,.a-about,.a-cols{grid-template-columns:1fr}
+  .a-portrait{display:none}
+  .a-avatar{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 25%;margin-bottom:20px}
+  .a-cta .clock{margin-left:0;flex-basis:100%}
+  .a-index{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+  .a-index .it:nth-child(3){padding-left:0;border-left:0}
+  .a-index .it:nth-child(n+3){border-top:1px solid var(--line)}
+  .a-proj:nth-of-type(even){grid-template-columns:1fr}
+  .a-proj:nth-of-type(even) .a-proj-img{order:0}
+  .a-photos{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1);padding-right:var(--pad)}
+  .a-photos figure{scroll-snap-align:start}
+  .a-sec{padding:72px var(--pad)}
+  .a-staff .bird img{width:34px}
+  .a-pair{grid-template-columns:minmax(0,1fr)}
+  .tracks button{grid-template-columns:32px minmax(0,1fr) 18px;gap:2px 14px}
+  .tracks .note{grid-column:2;grid-row:2;text-align:left}
+  .tracks .play-ico{grid-column:3;grid-row:1}
+}
+
+@media (max-width:520px){
+  .a-index{grid-template-columns:minmax(0,1fr)}
+  .a-index .it,.a-index .it+.it{padding:16px 0 4px;border-left:0}
+  .a-index .it+.it{border-top:1px solid var(--line)}
+  .a-index .k{font-size:26px}
+}
+html:not(.js) .cityclock{display:none}
+.cc-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Featured score ---------- */
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer;flex:none}
+.prog{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red)}
+.film{border-radius:20px;margin-top:48px;position:relative;isolation:isolate;overflow:hidden;background:#0D0A08;color:#F3EFE6;padding:clamp(24px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}
+.film::before{content:"";position:absolute;inset:-60px;z-index:-2;background:url(/archive/2026-12-25/img/poster-all-the-time.webp) 50% 42%/cover;filter:blur(44px) saturate(1.15)}
+.film::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,10,8,.82),rgba(13,10,8,.5))}
+.film .poster{display:block;width:clamp(230px,25vw,340px);height:auto;border-radius:8px;box-shadow:0 24px 60px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.site .film .eyebrow{color:rgba(243,239,230,.72)}
+.film .ttl{font-size:clamp(52px,7vw,108px);line-height:.92;letter-spacing:-.02em;margin:12px 0 12px;color:#F9C478}
+.film .by{margin:0 0 2px;font-size:clamp(18px,1.6vw,22px);font-weight:500;color:#F3EFE6}
+.film .sub{margin:0 0 26px;color:rgba(243,239,230,.75)}
+.film .ctrl{display:flex;align-items:center;gap:14px;max-width:440px}
+.film .pbtn{background:#F9C478;color:#0D0A08;width:52px;height:52px}
+.film .prog{background:rgba(243,239,230,.24)}
+.film .prog i{background:#F9C478}
+.film .dur b{font-weight:400;margin-left:10px}
+.film .dur{white-space:nowrap;font:12px 'JetBrains Mono',monospace;color:rgba(243,239,230,.75)}
+@media (max-width:640px){
+  .film{grid-template-columns:minmax(0,1fr);padding:22px}
+  .film .poster{order:-1;width:min(100%,260px)}
+  .film::after{background:linear-gradient(180deg,rgba(13,10,8,.5),rgba(13,10,8,.82))}
+}
+
+/* ---------- Music player ----------
+   The card under the staff shows the piece as an ink stroke: thick where it's loud, red as far as you've listened.
+   When the card scrolls out of view while a piece is loaded, the same controls dock in the corner
+   (a bar along the bottom on phones). The script builds both from the same markup. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.player { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "toggle title" "wave wave" "times times"; align-items: center; gap: 12px 14px; padding: 16px 18px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+.player:empty { display: none; }
+.pl-toggle { grid-area: toggle; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--redtext); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pl-toggle:hover { border-color: var(--redtext); }
+.player.sing .pl-toggle { background: var(--red); border-color: var(--red); color: #F6F1E7; }
+.pl-pause, .player.sing .pl-play { display: none; }
+.player.sing .pl-pause { display: block; }
+.pl-title { grid-area: title; margin: 0; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.pl-name, .pl-note { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pl-name { font-weight: 500; }
+.site a.pl-name:hover { color: var(--redtext); }
+.pl-note { font-size: 13px; color: var(--ink2); }
+.pl-note:empty { display: none; }
+.pl-wave { grid-area: wave; position: relative; height: 64px; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 4px; }
+.pl-wave:focus-visible { outline: 2px solid var(--redtext); outline-offset: 4px; }
+.pl-wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pl-tip { position: absolute; bottom: 100%; margin-bottom: 4px; transform: translateX(-50%); padding: 1px 6px; border-radius: 4px; background: var(--ink); color: var(--paper); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.pl-tip[hidden] { display: none; }
+.pl-times { grid-area: times; margin: 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.pl-at { color: var(--ink); }
+.pl-close { grid-area: close; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pl-close:hover { color: var(--redtext); }
+.dock { position: fixed; right: 20px; bottom: 20px; z-index: 8; width: min(380px, calc(100vw - 40px)); box-sizing: border-box; grid-template-columns: 40px minmax(0, 1fr) auto 44px; grid-template-areas: "toggle title times close" "wave wave wave wave"; gap: 8px 10px; padding: 10px 6px 12px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.16); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+.dock.on { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
+.dock .pl-toggle { width: 40px; height: 40px; }
+.dock .pl-wave { height: 36px; margin-right: 6px; }
+.dock .pl-times { display: block; }
+.dock .pl-dur::before { content: " / "; }
+html.dock-on footer { padding-bottom: 132px; }
+@media (max-width: 820px) {
+  .player { padding: 14px 14px 10px; }
+  .dock { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock, .dock.on { transition: none; transform: none; }
+}
+
+/* ---------- The koi cursor ----------
+   Only for a mouse. The script at the bottom adds html.fishing while the koi is standing in for the arrow. */
+#koi, .koi-ring { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+#koi { width: 300px; height: 300px; margin: -150px 0 0 -150px; visibility: hidden; }
+html.fishing #koi, #koi.out { visibility: visible; }
+html.fishing, html.fishing * { cursor: none !important; }
+/* The button that lets it go and calls it back: a small round koi in the page's left margin, which opens to its words when you point at it or tab to it. */
+.koi-call { position: fixed; left: max(8px, calc(var(--pad) / 2 - 20px)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 7; box-sizing: border-box; display: flex; align-items: center; min-height: 40px; padding: 0 6px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--ink2); font: 13px/1.4 'Instrument Sans', system-ui, sans-serif; letter-spacing: .02em; cursor: pointer; }
+.koi-call[hidden] { display: none; }
+.koi-call i { flex: none; width: 30px; height: 9px; margin: 0 -2px; background: url(/archive/2026-12-25/img/koi-cursor.webp) 0 0 / 36px 9px no-repeat; transform: rotate(-32deg); transition: opacity .3s, filter .3s; } /* the drawing without the loose fin beside it */
+.koi-call.gone i { opacity: .4; filter: grayscale(1); }
+.koi-call span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .25s ease, opacity .2s, margin .25s ease; }
+.koi-call .zh { max-width: none; opacity: 1; }
+.koi-call:hover > span, .koi-call:focus-visible > span { max-width: 170px; margin: 0 8px; opacity: 1; }
+.koi-call:hover { color: var(--redtext); }
+.koi-call:focus-visible { outline: 2px solid var(--redtext); outline-offset: 3px; }
+@media (max-width: 820px) { /* the margin is thinner than the button here, and the music player takes the whole bottom edge */
+  .site:has(.koi-call:not([hidden])) .a-end { padding-bottom: 76px; }
+  html.dock-on .koi-call { bottom: calc(132px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .koi-call i, .koi-call span { transition: none; } }
+@media print { #koi, .koi-ring, .koi-call { display: none; } }
+
+/* ---------- Phones: the Quiet layout ----------
+   Same markup, restyled as one narrow column of text. .q parts show only here and .ed parts only on bigger screens.
+   The second condition is a phone held sideways. */
+@media (max-width:640px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
+  .site{--pad:24px;line-height:1.7}
+  .site .ed,.a-top nav,.a-avatar,.a-portrait,.a-index,.a-cta .btn,.a-glyph,.a-head .eyebrow,.a-head p,.a-proj-img,
+  .film,.a-staff,#player,.a-films,.a-music-grid img,.a-map,.a-key,.a-foot .eyebrow,.a-hello,.a-pond>svg{display:none !important}
+  .site .q{display:inline}
+  .a-top,.a-hero,.a-sec,.a-foot .in,.a-pond,.a-end{max-width:688px;margin-left:auto;margin-right:auto}
+
+  .a-top{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:48px var(--pad) 0}
+  .a-brand{font-weight:600;letter-spacing:-.01em}
+  .a-brand .zh{font-weight:400;color:var(--redtext)}
+  #seal{width:32px;height:32px}
+  .site .a-hero{padding:0 var(--pad);overflow:visible}
+  .a-hero-row{display:block}
+  .a-hero-row>div{display:flex;flex-direction:column}
+  .a-hero .eyebrow,.a-hero h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .a-cta{order:-1;margin:0 0 28px;justify-content:flex-end}
+  .site .a-cta .clock{flex:none}
+  .a-bio{font-size:20px;line-height:1.55;letter-spacing:-.01em;max-width:none;color:var(--ink2)}
+  .a-bio a{text-decoration-color:var(--ink3)}
+  .site .q-nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:20px;font-size:15px}
+  .q-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none}
+
+  .site .a-sec{padding:88px var(--pad) 0;border:0}
+  .site section,.site footer{scroll-margin-top:0}
+  .site .a-sec{scroll-margin-top:-48px}
+  .a-head{display:block;margin:0 0 20px;max-width:none}
+  .a-head h2{display:flex;align-items:center;gap:10px;font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+  .a-head h2 .zh{font-size:14px;letter-spacing:0;color:var(--redtext)}
+  .a-head h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .a-lede{font:inherit;letter-spacing:0;max-width:none;margin:0 0 16px;color:var(--ink2)}
+
+  /* Work: the whole row is the link. */
+  .site .a-proj,.site .a-proj:nth-of-type(even){position:relative;display:block;padding:16px 0;border:0;border-bottom:1px solid var(--line)}
+  .a-proj>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+  .a-proj h3{grid-area:1/1;margin:0;font:500 17px/1.5 'Instrument Sans',system-ui,sans-serif;letter-spacing:0}
+  .a-proj .eyebrow{grid-area:1/2;margin:0;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink3)}
+  .a-proj h3::after,.a-start .serif::after,.a-posts .t::after{content:" ↗";color:var(--ink3)}
+  .a-proj p:not(.eyebrow){grid-column:1/-1;margin:0;font-size:15px;line-height:1.55}
+  .a-proj .red-link{position:absolute;inset:0;overflow:hidden;color:transparent}
+
+  .site .q-swallow{display:block;width:40px;margin:0 0 18px auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1.2s}
+  html:has(.dock.sing) .q-swallow{transform:translate(160px,-60px) rotate(-12deg);opacity:0}
+  .a-music-grid{display:block}
+  .a-music-grid .side p{margin:0 0 20px;max-width:none}
+  .tracks button{grid-template-columns:28px minmax(0,1fr) 18px;gap:0 14px;padding:12px 2px;min-height:52px}
+  .tracks .t{font-size:16px;line-height:1.5}
+  .tracks .note{grid-column:2;grid-row:2;text-align:left;line-height:1.5}
+  .tracks .play-ico{grid-column:3;grid-row:1}
+
+  #community{display:flex;flex-direction:column}
+  #community .a-cols{display:contents}
+  #community .a-photos{order:2}
+  #community .a-cols p:first-child{order:3}
+  .a-photos,.a-pair{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;gap:12px;margin:20px 0 18px;padding:0 0 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+  .a-photos figure,.a-pair figure{scroll-snap-align:start}
+  .a-photos img,.a-pair img{aspect-ratio:4/3;border-radius:12px}
+  .a-photos figcaption,.a-pair figcaption{margin-top:8px;line-height:1.5}
+
+  .a-start{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;margin:0;padding:16px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+  .site .a-start .serif{grid-area:1/1;margin:0;font:500 17px/1.5 'Instrument Sans',system-ui,sans-serif;letter-spacing:0}
+  .site .a-start .eyebrow{grid-area:1/2;font-weight:400;letter-spacing:0;text-transform:none}
+  .a-start .meta{grid-column:1/-1;font-size:15px;line-height:1.55}
+  .a-posts a{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:16px 0}
+  .a-posts a:hover{padding-left:0}
+  .a-posts .t{font-size:17px;font-weight:500;line-height:1.5}
+  .a-posts .d{font-size:12px}
+  .a-posts .ar{display:none}
+
+  .a-about{display:block}
+  .a-about .side p{margin:0 0 16px}
+  .a-quote{margin:28px 0;padding-left:18px;border-left:2px solid var(--red)}
+  .a-quote .zh{font-size:24px;color:var(--ink)}
+  .a-quote p{font-size:14px;margin-top:4px}
+  .map-list{display:block;margin:0;padding:0;list-style:none}
+  .site .map-list li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border:0;border-bottom:1px solid var(--line);font-size:15px}
+  .map-list b{font-weight:400}
+  .map-list .zh{color:var(--redtext);margin-right:8px}
+  .map-list li>span{font:13px/1.9 'JetBrains Mono',monospace;color:var(--ink3);text-align:right}
+
+  .site .a-foot{margin-top:104px;padding:0;border:0;background:none}
+  .a-foot .in::before{content:"";display:block;height:1px;margin-bottom:28px;background:var(--line)}
+  .a-say{font-size:22px;line-height:1.5;letter-spacing:-.01em;color:var(--ink);margin:0 0 10px}
+  .a-links{gap:0 16px}
+  .a-links .btn{border:0;border-radius:0;padding:0;font-weight:400;text-decoration:underline;text-decoration-color:var(--ink3);text-underline-offset:4px}
+  .a-links .btn:hover{transform:none;background:none}
+  .a-foot .times{margin-top:18px;gap:0 18px;font-size:12px}
+  /* The pond: two koi that cross the column, whatever its width. The big pond's paths are sized for a computer. */
+  .a-pond{height:120px;margin-top:40px;overflow:hidden}
+  .a-pond .swim{display:none}
+  .a-pond .swim:nth-of-type(2),.a-pond .swim:nth-of-type(4){display:block;offset-path:none !important;top:24px;animation:cross 26s linear infinite !important;animation-delay:-8s !important}
+  .a-pond .swim:nth-of-type(4){top:62px;animation-duration:34s !important;animation-delay:-24s !important}
+  .a-pond .swim img{width:96px !important;transform:none}
+  .a-pond .swim:nth-of-type(4) img{width:70px !important}
+  .a-end{padding-top:12px}
+}
+@keyframes cross{from{left:-110px}to{left:100%}}
+@media (prefers-reduced-motion:reduce){
+  .q-swallow{transition:none !important}
+  .a-pond .swim{animation:none !important;left:30%}
+  .a-pond .swim:nth-of-type(4){left:62%}
+}
+</style>
+</head>
+<body>
+<!-- Loading screen: first visit only (localStorage "loader-seen"), or any time with ?loader=1. It waits in a template,
+     so returning visitors don't get it at all. -->
+<template id="loader-tpl">
+<div class="loader" id="loader" role="status" aria-label="Loading" style="overflow: hidden; min-height: 100vh; box-sizing: border-box; background: #F3EFE6; color: #1B1B1A; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 24px">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs><filter id="ld-haze" filterUnits="userSpaceOnUse" x="-600" y="-400" width="2800" height="1800"><feGaussianBlur stdDeviation="34"></feGaussianBlur></filter></defs>
+<ellipse class="wisp" cx="720" cy="430" rx="460" ry="26" filter="url(#ld-haze)" fill="#FFFFFF" opacity=".8" style="animation-duration: 44s; animation-delay: -10s"></ellipse>
+<ellipse class="wispR" cx="720" cy="560" rx="520" ry="22" filter="url(#ld-haze)" fill="#FFFFFF" opacity=".8" style="animation-duration: 52s; animation-delay: -31s"></ellipse>
+<ellipse class="wisp" cx="720" cy="300" rx="380" ry="18" filter="url(#ld-haze)" fill="#FFFFFF" opacity=".8" style="animation-duration: 60s; animation-delay: -45s"></ellipse>
+</svg>
+<svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 300px">
+<defs>
+<linearGradient id="ld-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3B3A" stop-opacity=".22"></stop><stop offset="1" stop-color="#3A3B3A" stop-opacity="0"></stop></linearGradient>
+<filter id="ld-fogl" filterUnits="userSpaceOnUse" x="-600" y="-400" width="2800" height="1800"><feGaussianBlur stdDeviation="26"></feGaussianBlur></filter>
+</defs>
+<path d="M0 260 C 120 210, 220 190, 300 170 C 360 156, 400 176, 460 196 C 520 214, 600 236, 700 260 Z" fill="url(#ld-hill)"></path>
+<path d="M820 270 C 920 220, 1000 170, 1080 150 C 1130 140, 1160 160, 1200 176 C 1260 196, 1340 226, 1440 240 L1440 270 Z" fill="url(#ld-hill)"></path>
+<ellipse class="bankA" cx="420" cy="214" rx="520" ry="40" filter="url(#ld-fogl)" fill="#FFFFFF" opacity=".9"></ellipse>
+<ellipse class="bankB" cx="1080" cy="226" rx="520" ry="38" filter="url(#ld-fogl)" fill="#FFFFFF" opacity=".88"></ellipse>
+<ellipse class="wisp" cx="560" cy="190" rx="380" ry="22" filter="url(#ld-fogl)" fill="#FFFFFF" opacity=".8" style="animation-duration: 30s"></ellipse>
+<ellipse class="wispR" cx="980" cy="240" rx="420" ry="20" filter="url(#ld-fogl)" fill="#FFFFFF" opacity=".8" style="animation-duration: 38s; animation-delay: -14s"></ellipse>
+</svg>
+<div style="position: relative; width: 168px; height: 168px">
+<svg viewBox="0 0 1024 1024" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="none" stroke="#B5332A" stroke-width="5" opacity=".42">
+<rect x="4" y="4" width="1016" height="1016"></rect>
+<path d="M512 4 V1020 M4 512 H1020 M4 4 L1020 1020 M1020 4 L4 1020" stroke-dasharray="18 22" stroke-width="3"></path>
+</g>
+</svg>
+<svg viewBox="0 0 1024 1024" role="img" aria-label="时" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs>
+<filter id="ld-inkedge" x="-5%" y="-15%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="16"></feDisplacementMap></filter>
+<clipPath id="ld-shi0"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path></clipPath><clipPath id="ld-shi1"><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path></clipPath><clipPath id="ld-shi2"><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path></clipPath><clipPath id="ld-shi3"><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path></clipPath><clipPath id="ld-shi4"><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path></clipPath><clipPath id="ld-shi5"><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path></clipPath><clipPath id="ld-shi6"><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></clipPath>
+</defs>
+<g transform="translate(0 900) scale(1 -1)">
+<g fill="#1B1B1A" opacity=".05"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g>
+<g filter="url(#ld-inkedge)" id="loader-strokes">
+<path d="M141 689 L170 652 L178 600 L180 464 L163 228 L168 160" pathLength="1" clip-path="url(#ld-shi0)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M204 667 L221 662 L318 689 L357 664 L360 338 L355 225 L348 201 L352 155" pathLength="1" clip-path="url(#ld-shi1)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M204 427 L216 441 L235 449 L297 451" pathLength="1" clip-path="url(#ld-shi2)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M196 194 L212 211 L303 222" pathLength="1" clip-path="url(#ld-shi3)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M419 524 L475 515 L835 576 L888 577 L916 569" pathLength="1" clip-path="url(#ld-shi4)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M681 805 L710 787 L730 762 L723 587 L731 104 L730 40 L724 6 L706 22 L640 66 L578 91" pathLength="1" clip-path="url(#ld-shi5)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+<path d="M464 392 L552 324 L571 286" pathLength="1" clip-path="url(#ld-shi6)" fill="none" stroke="#1B1B1A" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"></path>
+</g>
+</g>
+</svg>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 0">
+<canvas id="loader-fish" aria-hidden="true" style="width: min(1000px, 100vw); height: 212px; display: block; margin: -116px 0 -23px; pointer-events: none; color: #1B1B1A"></canvas>
+</div>
+<p style="position: relative; margin: 0; font-size: 17px; font-weight: 500">Richard Shi Zhang</p>
+<div id="loader-clock" aria-hidden="true" style="position: relative; margin-top: -16px; font-size: 15px; line-height: 1.55; color: #55534E; font-variant-numeric: tabular-nums; white-space: nowrap"><span><span class="cc-code" style="color: #A32A22; letter-spacing: .06em">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh" style="font-size: .95em">洛杉矶</span> <span class="cc-time" style="color: #1B1B1A"></span></span></div>
+<p style="position: relative; margin: 0; font-size: 13px; letter-spacing: .14em; color: #55534E"><span class="zh">稍候</span>&#160;&#160;LOADING</p>
+<a href="#top" id="loader-enter" style="position: relative; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Enter →</a>
+</div>
+</template>
+<script>
+(function () {
+  var show = /[?&]loader=1\b/.test(location.search);
+  try { if (!localStorage.getItem("loader-seen")) show = true; } catch (e) {}
+  if (!show) return;
+  document.body.insertBefore(document.getElementById("loader-tpl").content.cloneNode(true), document.body.firstChild);
+  // The hero's city clock, shown on the board too. leave() copies the hero clock's text in again and flies this up onto it.
+  var h = hourIn("America/Los_Angeles"), hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  document.querySelector("#loader-clock .cc-time").textContent = ((hh + 11) % 12 + 1) + ":" + (mm < 10 ? "0" : "") + mm + " " + (hh < 12 ? "AM" : "PM");
+})();
+</script>
+
+<!-- Added for the archive; everything else is the page as it was. -->
+<p style="margin: 0; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; background: #1B1B1A; color: #F6F1E7; font: 14px/1.6 'Instrument Sans', system-ui, sans-serif">
+<span>You're looking at the version of this site from December 25, 2026.</span>
+<span><a href="/archive/" style="color: inherit">Past versions</a> &nbsp; <a href="/" style="color: inherit">Current site</a></span>
+</p>
+<div class="site" id="site">
+<script>setSceneTime(document.getElementById("site"));</script>
+<header class="a-top">
+  <a class="a-brand" href="#top"><span id="seal" aria-hidden="true"><svg viewBox="0 0 1024 1024"><g transform="translate(0 900) scale(1 -1)" fill="#F6F1E7"><path d="M 196 672 Q 178 690 156 696 Q 146 700 134 697 Q 127 691 133 679 Q 151 601 153 597 Q 153 593 154 585 Q 166 378 135 256 Q 120 201 157 154 Q 167 141 179 153 Q 189 169 191 187 L 195 221 Q 196 243 196 275 Q 197 357 198 419 L 199 450 Q 202 618 204 632 Q 205 639 205 645 C 206 663 206 663 196 672 Z"></path><path d="M 308 198 Q 318 182 330 165 Q 346 141 353 144 Q 365 147 379 180 Q 389 208 385 326 Q 370 617 392 654 Q 402 672 394 683 Q 387 693 338 708 Q 316 717 298 707 Q 243 682 196 672 C 167 665 176 639 205 645 Q 308 666 311 666 Q 314 666 318 662 Q 331 649 332 594 Q 336 371 327 248 Q 330 229 315 227 C 300 210 300 210 308 198 Z"></path><path d="M 198 419 Q 252 432 294 440 Q 315 446 306 457 Q 294 470 270 471 Q 224 474 199 450 C 177 430 169 412 198 419 Z"></path><path d="M 191 187 Q 198 196 308 198 C 338 199 338 207 315 227 Q 311 231 304 235 Q 288 244 195 221 C 166 214 165 172 191 187 Z"></path><path d="M 749 536 Q 833 548 918 561 Q 921 564 924 567 Q 925 580 901 592 Q 859 616 772 590 Q 760 587 750 584 L 700 573 Q 699 574 697 573 Q 661 567 425 535 Q 394 532 418 512 Q 454 482 485 490 Q 579 509 700 529 L 749 536 Z"></path><path d="M 700 529 Q 701 381 702 118 Q 701 93 688 84 Q 682 80 601 93 Q 568 103 571 93 Q 572 86 594 72 Q 664 24 683 -5 Q 705 -39 721 -38 Q 736 -39 749 -4 Q 765 42 761 114 Q 746 325 749 536 L 750 584 Q 750 701 767 757 Q 783 788 728 809 Q 694 828 675 820 Q 657 813 674 791 Q 696 764 697 730 Q 698 712 700 573 L 700 529 Z"></path><path d="M 483 348 Q 513 318 543 283 Q 556 270 572 268 Q 582 268 589 281 Q 595 296 588 326 Q 582 360 482 396 Q 466 400 460 399 Q 454 395 455 382 Q 458 372 483 348 Z"></path></g></svg></span>Richard Shi Zhang<span class="q zh">张时</span></a>
+  <nav aria-label="Sections"><a href="#work"><i>01</i>Work</a><a href="#music"><i>02</i>Music</a><a href="#community"><i>03</i>Community</a><a href="#writing"><i>04</i>Writing</a><a href="#about"><i>05</i>About</a><a href="#places"><i>06</i>Places</a></nav>
+</header>
+
+<section class="a-hero" id="top">
+  <div class="a-hero-row">
+    <div>
+      <img class="a-avatar" loading="lazy" src="/archive/2026-12-25/img/about-beach.jpg" alt="Richard, smiling, on an overcast beach">
+      <p class="eyebrow">Quantitative biology at USC<span class="sp">Bay, HK &amp; LA</span></p>
+      <h1>Richard<br>Shi Zhang<span class="zh">张时</span></h1>
+      <p class="a-bio">I study quantitative biology at USC, with finance and <a href="#music">music production</a> on the side. These days I'm in Xiaojiang Chen's structural biology lab, building <a href="#work">tools for my major's student club</a>, hosting <a href="#community">Sundays in LA</a>, and keeping <a href="https://richardshizhang.substack.com">a very long journal</a>.</p>
+      <nav class="q q-nav" aria-label="Sections"><a href="#work">Work</a><a href="#music">Music</a><a href="#community">Community</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#places">Places</a><a href="#hello">Say hello</a></nav>
+      <div class="a-cta"><a class="btn red" href="#work">See the work ↓</a><a class="btn ghost" href="#hello">Say hello</a><button type="button" class="clock cityclock" id="cityclock"><span aria-hidden="true"><span class="cc-code">LAX</span>/<span class="cc-city">Los Angeles</span> <span class="cc-zh zh">洛杉矶</span> <span class="cc-time"></span></span></button><span class="cc-said" id="cityclock-said" aria-live="polite"></span></div>
+    </div>
+    <figure class="a-portrait"><img loading="lazy" src="/archive/2026-12-25/img/about-beach.jpg" alt="Richard, smiling, on an overcast beach"></figure>
+  </div>
+  <!-- A table of contents, magazine style: every side of the site, and a track to play, before any scrolling. -->
+  <nav class="a-index" aria-label="On this page">
+    <div class="it"><a href="#work"><span class="n">01</span><span class="k">Work</span><span class="d">A course map and a faculty map for QBA, and the Sundays portal</span></a></div>
+    <div class="it"><a href="#music"><span class="n">02</span><span class="k">Music</span><span class="d">Scores for short films since 2023</span></a>
+      <button type="button" class="a-mini" data-track="0" aria-pressed="false" aria-label="Play All the Time, main theme"><span class="play-ico"></span>All the Time <span class="dur">0:42</span></button></div>
+    <div class="it"><a href="#community"><span class="n">03</span><span class="k">Community</span><span class="d">Sundays in LA, a weekly coworking session across USC and UCLA</span></a></div>
+    <div class="it"><a href="#writing"><span class="n">04</span><span class="k">Writing</span><span class="d">302,356 words in 570 days, on timestamped</span></a></div>
+  </nav>
+</section>
+
+<section class="a-sec" id="work">
+  <span class="a-glyph zh" aria-hidden="true">作</span>
+  <div class="a-head rv"><p class="eyebrow">01 — Work</p><h2><span class="ed">Selected work</span><span class="q">Work</span><span class="q zh" aria-hidden="true">作</span></h2><p>Mostly tools for groups I'm part of.</p></div>
+  <article class="a-proj rv">
+    <a class="a-proj-img" href="https://qbausc.org/course-dependency-graph/"><img class="by-day" loading="lazy" src="/archive/2026-12-25/img/work-course-map.webp" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows"><img class="by-night" loading="lazy" src="/archive/2026-12-25/img/work-course-map-night.webp" alt="The QBIO course map: courses in columns by step, linked by prerequisite arrows"></a>
+    <div><p class="eyebrow">QBA</p><h3>QBIO Course Map</h3><p>An interactive prerequisite map of the Quantitative Biology major. Tick what you have taken and it shows what you can take next<span class="ed">, with AP credit, advisor waivers and when each course actually runs</span>.</p><a class="red-link" href="https://qbausc.org/course-dependency-graph/">Open the map →</a></div>
+  </article>
+  <article class="a-proj rv">
+    <a class="a-proj-img" href="https://qbausc.org/faculty-map/"><img class="by-day" loading="lazy" src="/archive/2026-12-25/img/work-faculty-map.webp" alt="The QCB research map: faculty placed by research similarity"><img class="by-night" loading="lazy" src="/archive/2026-12-25/img/work-faculty-map-night.webp" alt="The QCB research map: faculty placed by research similarity"></a>
+    <div><p class="eyebrow">QBA</p><h3>QCB Faculty Research Map</h3><p>All 48 QCB faculty placed by what their 10,435 papers are about<span class="ed">, with lines between people who publish together</span>. Describe your interests and a dot lands near your closest labs.</p><a class="red-link" href="https://qbausc.org/faculty-map/">Open the map →</a></div>
+  </article>
+  <article class="a-proj rv">
+    <a class="a-proj-img" href="/sundays.html"><img loading="lazy" src="/archive/2026-12-25/img/work-sundays.webp" alt="The Sundays carpool board: a map with a route beside a list of riders"></a>
+    <div><p class="eyebrow">Sundays in LA</p><h3>The Sundays portal</h3><p><span class="ed">A membership portal for Sundays in LA: one-click</span><span class="q">One-click</span> RSVP, a check-in list for hosts, a "who did you meet?" page after each Sunday, and carpools that route riders to drivers.</p><a class="red-link" href="/sundays.html">More about Sundays →</a></div>
+  </article>
+</section>
+
+<section class="a-sec" id="music">
+  <span class="a-glyph zh" aria-hidden="true">乐</span>
+  <div class="a-head rv"><p class="eyebrow">02 — Music</p><h2>Music<span class="q zh" aria-hidden="true">乐</span></h2></div>
+  <img class="q q-swallow ink" loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="">
+  <p class="a-lede rv">I'm a film composer and music producer. Since 2023 I've scored short films that range from action to drama.</p>
+  <article class="film rv">
+    <div class="body">
+      <p class="eyebrow">Featured score, 2025</p>
+      <p class="ttl serif">All the Time</p>
+      <p class="by">Music by Richard Shi Zhang</p>
+      <p class="sub">Written and directed by Joshua Oh</p>
+      <div class="ctrl"><button type="button" class="pbtn" data-track="0" aria-pressed="false" aria-label="Play All the Time"><span class="play-ico"></span></button><span class="prog"><i data-prog-for="0"></i></span><span class="dur">Main theme<b>0:42</b></span></div>
+    </div>
+    <img class="poster" loading="lazy" width="900" height="1333" src="/archive/2026-12-25/img/poster-all-the-time.webp" alt="Poster for All the Time: a woman and a man face each other in profile at night, lit in amber">
+  </article>
+  <div class="a-staff rv">
+    <button type="button" class="bird" data-track="0" aria-pressed="false" aria-label="Play All the Time" style="--x:8%;--y:46"><img loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="1" aria-pressed="false" aria-label="Play Where the River Flows" style="--x:20%;--y:23"><img loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="2" aria-pressed="false" aria-label="Play Weight of the World" style="--x:32%;--y:69"><img loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="3" aria-pressed="false" aria-label="Play A Center" style="--x:44%;--y:0"><img loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="4" aria-pressed="false" aria-label="Play Fun and Games" style="--x:56%;--y:46"><img loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="5" aria-pressed="false" aria-label="Play Adventure Fantasy Game Theme" style="--x:68%;--y:92"><img loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="6" aria-pressed="false" aria-label="Play Sorcerer Smackdown" style="--x:80%;--y:23"><img loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+    <button type="button" class="bird" data-track="7" aria-pressed="false" aria-label="Play Networking" style="--x:92%;--y:69"><img loading="lazy" src="/archive/2026-12-25/img/swallow-perched-ink.webp" alt="" class="ink"></button>
+  </div>
+  <div class="player a-player" id="player"></div>
+  <p id="now-playing" class="vh" aria-live="polite"></p>
+  <div class="a-music-grid">
+    <div class="side rv"><p>Most of my inspiration comes from video game soundtracks like Mario Kart, Pokémon and Terraria, which is probably why I keep reaching for music that feels nostalgic and cinematic.</p>
+      <ul class="a-films"><li><span>2023</span><div><p>Called Shot</p></div></li><li><span>2024</span><div><p>Left Behind</p><p>We Were Strangers</p></div></li><li><span>2025</span><div><p>All the Time</p><p>You're Dead to Me</p><p><b class="zh" lang="zh-Hant">搜查瑠公圳</b> <em>composer's assistant to Alexander Wong</em></p></div></li><li><span>2026</span><div><p>Continue?</p><p>Our Friend Steve</p></div></li></ul><img loading="lazy" src="/archive/2026-12-25/img/performing.jpg" alt="Richard performing with a microphone at a night event in Hong Kong"></div>
+    <ol class="tracks rv">
+      <li><button type="button" data-track="0" aria-pressed="false" aria-label="Play All the Time"><span class="n">01</span><span class="t">All the Time</span><span class="note">film main theme, 2025</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="1" aria-pressed="false" aria-label="Play Where the River Flows"><span class="n">02</span><span class="t">Where the River Flows</span><span class="note">搜查瑠公圳, cue 5m4</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="2" aria-pressed="false" aria-label="Play Weight of the World"><span class="n">03</span><span class="t">Weight of the World</span><span class="note">featuring Sinchana Nama</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="3" aria-pressed="false" aria-label="Play A Center"><span class="n">04</span><span class="t">A Center</span><span class="note">based on the Ha Jin poem</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="4" aria-pressed="false" aria-label="Play Fun and Games"><span class="n">05</span><span class="t">Fun and Games</span><span class="note">Harker Orchestra senior piece</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="5" aria-pressed="false" aria-label="Play Adventure Fantasy Game Theme"><span class="n">06</span><span class="t">Adventure Fantasy Game Theme</span><span class="note">with the forest day and night loop</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="6" aria-pressed="false" aria-label="Play Sorcerer Smackdown"><span class="n">07</span><span class="t">Sorcerer Smackdown</span><span class="note">character select</span><span class="play-ico"></span></button></li>
+      <li><button type="button" data-track="7" aria-pressed="false" aria-label="Play Networking"><span class="n">08</span><span class="t">Networking</span><span class="note">a joke song</span><span class="play-ico"></span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="a-sec" id="community">
+  <span class="a-glyph zh" aria-hidden="true">聚</span>
+  <div class="a-head rv"><p class="eyebrow">03 — Community</p><h2>Community<span class="q zh" aria-hidden="true">聚</span></h2></div>
+  <div class="a-photos rv">
+    <figure><img loading="lazy" src="/archive/2026-12-25/img/polaroid-1.jpg" alt="A Sundays group gathered on couches around a coffee table"><figcaption>Sundays Retreat</figcaption></figure>
+    <figure><img loading="lazy" src="/archive/2026-12-25/img/polaroid-2.jpg" alt="Sundays hosts in front of a screen showing the Sundays logo"><figcaption>Sundays in LA</figcaption></figure>
+    <figure><img loading="lazy" src="/archive/2026-12-25/img/polaroid-3.jpg" alt="A long table of friends at a farewell dinner in Hong Kong"><figcaption>Bringing strangers together in Hong Kong</figcaption></figure>
+  </div>
+  <div class="a-cols rv">
+    <p>Bringing people together is one of my favorite things, and I love seeing the joy on people's faces when they make a real connection with someone new. When I studied abroad in Hong Kong, I hosted all the people I met for a dinner with an intentional seating arrangement, knowing their connections would last much longer than my time in the city.</p>
+    <p>I<span class="ed"> also</span> host Sundays in LA, a weekly coworking session that bridges creatives and entrepreneurs across USC and UCLA. People bring whatever they're working on and share it with the group at the end.<br><br><a class="red-link" href="/sundays.html">More about Sundays →</a></p>
+  </div>
+</section>
+
+<section class="a-sec" id="writing">
+  <span class="a-glyph zh" aria-hidden="true">文</span>
+  <div class="a-head rv"><p class="eyebrow">04 — Writing</p><h2>Writing<span class="q zh" aria-hidden="true">文</span></h2><p>I write <em>timestamped</em>, mostly about semesters, study abroad and whatever I've been overthinking.</p></div>
+  <a class="a-start rv" href="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days"><span class="eyebrow" style="color:var(--redtext)">Start here</span><span class="serif">I wrote 302,356 words in 570 days. This is what I learned.</span><span class="meta">Journaling, self review, and documenting your life. March 2025</span></a>
+  <!-- The latest posts from the Substack feed replace these rows once the page loads (see "Writing: latest posts"); these are the fallback. -->
+  <ul class="a-posts rv" id="posts" data-feed="https://richardshizhang.substack.com/feed" data-skip="https://richardshizhang.substack.com/p/i-wrote-302356-words-in-570-days">
+    <li><a href="https://richardshizhang.substack.com/p/hk-study-abroad-iii-weeks-3-6"><span class="t">HK Study Abroad III: Weeks 3-6</span><span class="d">Nov 2026</span><span class="ar" aria-hidden="true">→</span></a></li>
+    <li><a href="https://richardshizhang.substack.com/p/hk-ii-change-of-scenery"><span class="t">HK II: Change of Scenery</span><span class="d">Jan 2026</span><span class="ar" aria-hidden="true">→</span></a></li>
+    <li><a href="https://richardshizhang.substack.com/p/hk-i-why-i-chose-to-study-abroad"><span class="t">HK I: Why I Chose to Study Abroad in Hong Kong</span><span class="d">Jan 2026</span><span class="ar" aria-hidden="true">→</span></a></li>
+    <li><a href="https://richardshizhang.substack.com/p/solo-traveling-east-asia"><span class="t">Solo Traveling East Asia</span><span class="d">Sep 2025</span><span class="ar" aria-hidden="true">→</span></a></li>
+  </ul>
+  <p style="margin-top:24px"><a class="red-link" href="https://richardshizhang.substack.com">All posts on Substack →</a></p>
+</section>
+
+<section class="a-sec" id="about">
+  <span class="a-glyph zh" aria-hidden="true">我</span>
+  <div class="a-head rv"><p class="eyebrow">05 — About</p><h2>About<span class="q zh" aria-hidden="true">我</span></h2></div>
+  <div class="a-about">
+    <div class="rv"><p class="a-lede">I grew up in Cupertino keeping fish, which is how I got into biology.</p>
+      <blockquote class="a-quote"><p class="zh" lang="zh">天时，地利，人和</p><p>"The right time, the right place, and people in accord." 《孟子》</p></blockquote></div>
+    <div class="side rv"><p>My dorm in Hong Kong looked out over Tolo Harbour. My family is from Beijing and Changchun.</p><p>I spent spring 2026 on exchange at CUHK, living in S.H. Ho College, a residential college where everyone eats dinner together three nights a week.</p><p><a class="red-link" href="https://richardshizhang.substack.com">Read the Hong Kong series on timestamped →</a></p><p>The fish at the bottom are for the paludarium on my desk and the pond at CUHK.</p></div>
+  </div>
+  <div class="a-pair rv">
+    <figure><img loading="lazy" decoding="async" src="/archive/2026-12-25/img/about-sendoff.jpg" alt="Richard and three friends smiling at the airport, one holding instant photos"><figcaption>The send-off when I left Hong Kong.</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" src="/archive/2026-12-25/img/about-paludarium.jpg" alt="Richard's paludarium: plants on rocks above the water, with fog rolling across the surface"><figcaption>My paludarium, with the fogger on.</figcaption></figure>
+  </div>
+</section>
+
+<section class="a-sec" id="places">
+  <span class="a-glyph zh" aria-hidden="true">地</span>
+  <div class="a-head rv"><p class="eyebrow">06 — Places</p><h2>Places<span class="q zh" aria-hidden="true">地</span></h2></div>
+  <div class="a-map">
+<svg class="map-wide" viewBox="0 0 1600 420" role="img" aria-label="Map of the Pacific. Routes run to Los Angeles from Changchun, Beijing, Taipei, Hong Kong, Cupertino, Boston and New York. Red lines run into Beijing from Henan and Sichuan. Harbin is marked, and Seoul, Kyoto and Tokyo are marked as places traveled.">
+<defs><linearGradient id="mapfade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".05" stop-color="#fff" stop-opacity="1"></stop><stop offset=".95" stop-color="#fff" stop-opacity="1"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+<mask id="mapmask"><rect width="1600" height="420" fill="url(#mapfade)"></rect></mask></defs>
+<g id="mapall">
+<g mask="url(#mapmask)"><path d="M1599.7 93.2 L1595.4 91.5 L1588.0 86.9 L1600.0 88.2 L1599.7 93.2 Z M784.9 37.8 L791.2 41.3 L776.5 42.5 L784.9 37.8 Z M1485.7 386.9 L1493.2 391.8 L1485.2 393.7 L1476.0 388.2 L1485.7 386.9 Z M1566.4 386.2 L1578.8 388.6 L1576.0 391.2 L1566.1 391.0 L1566.4 386.2 Z M866.2 10.7 L879.1 13.6 L873.2 14.3 L875.3 15.8 L864.9 21.2 L866.3 19.2 L862.7 17.7 L861.9 19.8 L858.9 15.9 L863.7 12.9 L867.2 16.2 L866.2 10.7 Z M1050.4 34.5 L1044.3 36.6 L1043.7 34.2 L1048.3 29.0 L1050.4 34.5 Z M1031.3 25.6 L1041.0 33.6 L1038.3 32.5 L1037.3 33.6 L1042.6 36.2 L1042.2 40.8 L1028.8 30.7 L1032.4 29.4 L1028.2 28.6 L1031.3 25.6 Z M1014.6 14.0 L1021.2 21.8 L1020.8 26.5 L1014.5 16.7 L1011.6 19.0 L1014.6 14.0 Z M1018.8 6.2 L1024.3 8.2 L1027.7 13.1 L1023.8 9.2 L1027.0 15.7 L1022.1 18.7 L1018.8 6.2 Z M1005.5 9.8 L1018.5 9.4 L1015.4 11.7 L1018.7 14.5 L1013.6 12.7 L1010.8 14.8 L1005.5 9.8 Z M1033.6 47.6 L1041.1 48.1 L1038.7 51.0 L1045.1 46.3 L1042.3 54.7 L1036.4 54.3 L1039.0 54.0 L1033.6 47.6 Z M1045.2 56.2 L1042.7 58.4 L1046.8 60.1 L1048.7 65.3 L1038.0 55.9 L1045.2 56.2 Z M1593.7 119.6 L1595.7 118.8 L1600.0 121.0 L1595.4 122.0 L1588.7 117.4 L1592.0 113.8 L1593.7 119.6 Z M174.5 386.1 L184.6 388.1 L188.0 386.6 L189.3 402.2 L187.0 408.3 L182.6 410.7 L182.2 419.6 L170.0 419.6 L167.9 407.6 L172.7 409.0 L174.5 386.1 Z M353.1 43.7 L358.2 57.6 L357.1 67.3 L369.4 98.8 L364.0 93.0 L356.4 93.5 L352.0 107.4 L360.2 120.5 L359.0 123.7 L357.8 118.6 L352.1 117.3 L348.1 124.8 L346.1 119.7 L348.9 104.8 L346.4 97.7 L349.1 74.2 L344.7 64.1 L346.3 53.5 L353.0 50.8 L350.2 45.0 L353.1 43.7 Z M363.2 142.0 L370.1 143.6 L374.7 139.9 L372.8 146.2 L374.5 149.7 L378.4 148.9 L363.4 153.7 L357.5 162.1 L346.3 156.6 L339.3 158.8 L335.2 156.8 L334.0 159.3 L340.6 164.0 L331.6 167.1 L330.2 156.6 L334.8 153.0 L334.5 149.7 L342.4 149.9 L345.5 138.4 L344.8 129.7 L347.0 128.6 L363.2 142.0 Z M341.6 168.3 L347.3 186.6 L343.2 196.4 L339.1 198.8 L339.4 208.7 L335.9 217.1 L338.4 221.9 L334.2 227.1 L330.1 229.7 L332.1 223.3 L330.0 222.6 L328.7 227.4 L325.2 226.2 L321.9 232.5 L321.0 227.7 L316.7 232.7 L307.6 232.8 L309.3 231.0 L306.0 231.4 L305.5 228.4 L303.3 231.9 L305.9 235.3 L296.5 243.3 L291.9 238.3 L294.3 232.5 L288.8 231.1 L269.2 235.3 L267.9 239.9 L257.9 238.6 L258.6 234.6 L274.1 224.0 L298.2 223.1 L305.8 206.1 L309.7 204.8 L306.3 208.7 L309.1 212.1 L317.7 207.7 L329.7 191.8 L331.8 184.8 L329.2 181.9 L334.1 169.7 L340.4 172.8 L341.4 169.7 L337.8 169.2 L338.9 166.8 L341.6 168.3 Z M286.8 236.3 L288.8 240.1 L284.3 245.6 L279.9 243.0 L273.7 250.3 L270.7 248.7 L270.0 243.8 L266.9 244.7 L274.2 237.5 L286.8 236.3 Z M256.3 239.1 L264.2 242.2 L262.9 245.3 L265.8 245.5 L266.7 249.0 L261.3 263.1 L256.0 266.8 L256.8 260.3 L255.3 265.3 L251.7 263.1 L254.9 249.5 L252.4 246.2 L253.3 250.8 L248.6 252.0 L247.9 247.3 L250.4 249.3 L247.1 245.7 L256.3 239.1 Z M184.5 328.6 L176.5 353.5 L171.6 346.0 L170.8 337.0 L178.1 323.9 L182.6 321.6 L185.1 323.7 L184.5 328.6 Z M94.2 370.6 L97.1 375.2 L89.1 387.0 L85.0 388.9 L78.4 385.8 L78.1 378.5 L82.9 373.0 L94.2 370.6 Z M1436.3 343.6 L1464.1 344.4 L1509.9 370.3 L1481.1 373.3 L1486.0 368.0 L1485.0 365.7 L1477.8 364.6 L1472.9 356.7 L1447.7 350.8 L1445.8 349.1 L1448.8 348.1 L1447.8 346.4 L1440.5 346.2 L1430.1 353.4 L1423.1 354.2 L1436.3 343.6 Z M1072.0 78.7 L1095.1 82.8 L1112.6 101.0 L1098.0 97.6 L1100.2 95.1 L1100.5 93.3 L1095.0 96.0 L1091.4 91.5 L1086.7 91.6 L1089.8 88.9 L1075.8 84.6 L1075.5 81.6 L1079.1 80.3 L1072.0 78.7 Z M1516.6 373.3 L1535.7 372.7 L1543.8 375.0 L1545.5 378.6 L1549.6 378.8 L1546.5 380.3 L1556.7 385.8 L1554.0 388.9 L1549.3 386.8 L1535.1 388.3 L1531.8 394.4 L1526.8 388.8 L1512.0 390.6 L1507.4 387.2 L1509.3 384.6 L1524.2 385.5 L1520.7 380.7 L1521.6 377.2 L1516.0 375.1 L1516.6 373.3 Z M851.5 381.8 L848.1 374.3 L849.8 369.2 L858.1 376.4 L851.5 381.8 Z M1480.8 328.1 L1478.4 331.0 L1475.3 327.8 L1477.1 322.4 L1480.8 328.1 Z M1343.5 0.2 L1347.2 2.7 L1346.8 6.7 L1348.5 2.5 L1356.1 2.6 L1362.2 16.0 L1359.2 19.8 L1377.0 16.9 L1416.8 32.4 L1420.5 34.8 L1419.3 37.4 L1431.0 35.1 L1443.3 37.5 L1444.1 56.9 L1449.7 62.6 L1447.9 64.6 L1457.3 69.1 L1459.0 72.6 L1455.7 75.1 L1461.8 73.6 L1467.9 78.5 L1465.1 73.0 L1468.3 70.3 L1471.5 74.4 L1472.9 71.5 L1470.9 68.9 L1475.2 64.3 L1469.9 51.0 L1470.7 47.7 L1465.0 41.3 L1480.6 35.4 L1490.5 25.2 L1488.4 12.8 L1475.0 3.8 L1476.4 0.0 L1555.8 1.7 L1557.1 7.4 L1551.2 10.5 L1556.3 9.0 L1559.4 4.9 L1559.1 8.2 L1561.6 5.7 L1562.2 9.6 L1572.8 2.0 L1575.7 5.4 L1575.4 1.7 L1578.0 0.0 L1600.0 1.5 L1595.7 6.4 L1600.0 5.4 L1597.9 9.4 L1600.0 8.7 L1600.0 83.0 L1571.8 83.8 L1564.7 92.0 L1557.3 93.5 L1546.1 103.0 L1535.2 100.5 L1545.3 104.0 L1537.7 113.1 L1519.3 122.0 L1515.3 126.5 L1508.6 128.4 L1511.3 130.2 L1505.4 133.5 L1514.7 129.4 L1517.9 123.9 L1526.4 118.7 L1539.2 114.1 L1553.0 101.4 L1579.6 92.8 L1587.3 94.4 L1589.9 99.6 L1581.7 104.7 L1576.3 103.1 L1570.1 104.7 L1586.2 107.5 L1581.3 113.5 L1585.2 113.8 L1587.5 121.7 L1600.0 126.1 L1600.0 136.1 L1589.6 137.8 L1581.1 147.3 L1575.5 145.5 L1575.6 137.7 L1588.3 130.3 L1590.8 133.3 L1597.0 130.0 L1584.9 130.1 L1589.4 125.5 L1586.8 124.5 L1576.7 131.4 L1575.5 129.5 L1572.2 132.6 L1566.7 131.9 L1567.8 135.1 L1559.1 139.4 L1556.0 138.2 L1555.3 140.6 L1553.4 137.6 L1549.7 143.2 L1542.0 145.3 L1536.7 154.2 L1538.5 156.2 L1535.0 158.9 L1540.0 164.4 L1543.4 163.8 L1542.6 161.4 L1543.6 162.5 L1543.8 165.2 L1534.0 167.0 L1532.2 164.1 L1531.1 168.0 L1519.8 168.9 L1511.2 174.0 L1512.1 171.1 L1511.4 169.3 L1509.0 176.1 L1511.3 177.4 L1510.5 183.2 L1510.6 181.2 L1503.6 191.3 L1498.8 186.0 L1502.4 181.3 L1499.3 183.3 L1498.4 186.2 L1502.7 196.2 L1495.5 208.3 L1497.7 200.7 L1492.2 193.5 L1496.0 185.8 L1490.3 188.1 L1491.8 196.7 L1489.5 195.1 L1492.2 199.4 L1486.9 196.0 L1485.0 196.4 L1486.7 192.8 L1486.6 191.8 L1484.3 196.5 L1492.8 201.3 L1491.0 203.3 L1487.4 199.3 L1486.0 198.7 L1490.5 203.4 L1492.5 204.3 L1491.3 207.2 L1488.8 205.0 L1492.7 209.3 L1491.7 209.9 L1489.9 207.7 L1484.8 206.6 L1491.0 210.8 L1495.0 210.6 L1498.7 221.0 L1495.4 213.0 L1496.4 218.2 L1489.0 217.1 L1489.1 219.7 L1494.4 219.6 L1494.3 222.3 L1496.9 220.8 L1493.5 225.5 L1486.5 223.8 L1490.8 226.3 L1487.1 228.6 L1491.4 230.3 L1483.5 231.4 L1479.4 239.0 L1479.2 236.8 L1478.7 239.2 L1472.0 241.0 L1463.1 251.1 L1457.5 252.6 L1457.9 254.7 L1456.1 253.2 L1457.0 255.4 L1450.8 265.8 L1452.5 278.5 L1462.2 307.0 L1459.7 321.0 L1453.7 322.9 L1455.0 321.7 L1448.8 314.8 L1446.4 305.5 L1444.1 306.4 L1440.7 300.4 L1443.2 297.2 L1439.6 297.1 L1441.2 287.1 L1432.8 277.2 L1427.8 275.9 L1419.6 279.6 L1417.3 273.8 L1410.5 272.7 L1412.1 271.8 L1397.9 274.3 L1399.7 273.7 L1397.9 269.9 L1396.9 273.0 L1385.1 274.9 L1380.0 272.9 L1379.5 275.9 L1386.7 276.1 L1384.1 280.2 L1389.8 284.1 L1386.9 286.2 L1380.5 280.9 L1380.1 285.1 L1371.4 283.3 L1371.7 280.7 L1366.5 278.1 L1363.5 280.8 L1350.9 279.1 L1350.8 276.7 L1350.4 279.5 L1343.4 282.4 L1345.2 280.8 L1342.8 278.9 L1339.2 286.4 L1331.4 290.9 L1333.2 289.6 L1328.2 288.8 L1329.9 291.2 L1324.0 294.2 L1321.7 302.0 L1319.0 300.8 L1324.1 314.4 L1318.3 346.9 L1322.7 357.0 L1321.9 359.7 L1319.2 352.6 L1323.7 365.0 L1334.0 383.1 L1345.8 389.4 L1362.1 384.5 L1369.4 386.6 L1371.5 385.0 L1370.2 382.5 L1375.8 378.1 L1379.0 362.3 L1405.0 356.4 L1407.6 362.3 L1400.5 375.3 L1402.6 375.9 L1399.2 388.4 L1397.7 383.0 L1395.2 387.5 L1397.3 388.8 L1395.4 404.0 L1390.8 411.1 L1396.9 412.9 L1422.4 410.1 L1437.0 419.6 L1360.2 419.6 L1350.2 409.5 L1346.5 407.3 L1349.5 409.8 L1342.2 406.0 L1343.0 408.0 L1329.2 413.3 L1294.2 398.6 L1285.5 391.3 L1273.2 387.8 L1256.7 372.1 L1255.2 368.2 L1258.5 366.4 L1256.5 364.2 L1258.9 357.7 L1254.2 346.8 L1238.3 329.2 L1240.3 329.1 L1236.8 327.9 L1234.1 323.4 L1235.9 323.6 L1228.1 319.6 L1229.2 317.2 L1225.2 317.3 L1226.1 309.6 L1202.7 285.9 L1195.5 270.3 L1195.6 265.3 L1180.3 258.4 L1183.4 276.3 L1197.0 291.6 L1205.2 308.2 L1207.5 307.9 L1214.9 330.5 L1217.2 332.8 L1218.1 330.5 L1224.9 338.7 L1220.2 344.3 L1217.3 337.5 L1203.5 325.7 L1201.0 312.6 L1194.7 305.6 L1191.1 307.8 L1179.9 298.1 L1187.3 298.7 L1185.7 296.2 L1187.5 291.5 L1174.4 278.8 L1159.9 245.1 L1151.5 238.2 L1134.2 232.9 L1134.1 227.7 L1124.2 216.2 L1124.8 211.2 L1119.2 204.6 L1119.6 202.2 L1122.7 205.2 L1120.7 200.2 L1127.1 199.7 L1115.2 200.4 L1109.5 191.6 L1108.4 183.3 L1104.2 177.6 L1106.5 167.3 L1102.7 154.3 L1105.9 146.0 L1107.2 121.9 L1113.4 122.5 L1106.5 121.3 L1108.0 117.7 L1106.2 115.7 L1108.3 114.8 L1105.9 114.9 L1101.3 101.3 L1116.9 103.6 L1117.9 106.0 L1114.7 109.2 L1114.0 111.0 L1118.9 105.7 L1118.6 111.6 L1114.9 113.1 L1118.2 113.0 L1121.3 104.8 L1117.9 100.6 L1118.8 97.6 L1113.6 93.9 L1113.3 92.9 L1115.6 92.6 L1116.1 91.5 L1112.9 92.1 L1113.6 88.9 L1110.9 91.6 L1107.5 90.3 L1107.1 88.3 L1108.5 89.8 L1110.4 88.9 L1108.1 88.3 L1108.8 85.0 L1108.0 84.2 L1105.9 87.8 L1101.4 86.2 L1098.5 81.8 L1100.1 79.7 L1100.1 77.5 L1098.5 80.9 L1090.1 81.1 L1087.3 80.2 L1091.7 79.1 L1086.8 79.3 L1086.7 75.7 L1082.4 77.5 L1077.1 74.8 L1079.4 70.5 L1085.3 69.6 L1080.1 69.5 L1077.4 71.7 L1076.0 69.9 L1076.4 64.9 L1079.3 63.4 L1085.1 66.2 L1081.3 62.4 L1083.2 59.9 L1082.8 58.7 L1076.1 64.4 L1073.9 68.8 L1071.9 65.2 L1075.2 61.5 L1072.6 63.3 L1074.3 58.1 L1071.8 58.9 L1065.3 52.1 L1067.8 50.5 L1067.4 51.9 L1075.3 54.6 L1069.3 51.9 L1070.4 49.0 L1067.0 49.2 L1062.1 54.8 L1055.9 50.3 L1061.6 45.5 L1055.1 43.7 L1062.1 33.7 L1060.2 32.8 L1058.2 37.6 L1058.7 34.7 L1057.8 31.5 L1058.4 29.7 L1057.4 31.9 L1058.3 35.3 L1054.3 40.5 L1050.1 36.6 L1052.5 35.1 L1050.2 27.8 L1041.5 32.7 L1046.0 26.6 L1030.6 17.4 L1029.1 12.9 L1033.4 13.7 L1030.0 11.1 L1032.8 10.7 L1026.0 8.8 L1027.3 4.6 L1024.6 7.3 L1020.9 5.9 L1016.7 0.0 L1343.5 0.2 Z M1015.5 0.9 L1017.5 7.2 L1010.9 5.7 L1009.8 1.7 L1011.5 1.0 L1009.3 0.0 L1015.5 0.9 Z M1002.4 0.3 L1009.6 5.9 L1004.5 7.0 L992.8 0.0 L1002.4 0.3 Z M869.3 0.4 L862.7 8.0 L829.0 24.5 L828.2 28.0 L806.6 34.4 L803.9 32.2 L799.4 36.8 L794.9 35.8 L789.2 39.7 L789.7 37.0 L802.4 29.5 L813.8 30.5 L811.8 28.5 L813.7 25.6 L836.7 14.2 L835.5 9.1 L838.8 7.7 L836.2 5.5 L841.2 0.0 L869.3 0.4 Z M840.7 0.1 L830.8 3.7 L828.3 1.4 L828.9 0.0 L840.7 0.1 Z M827.7 0.0 L824.6 5.7 L813.8 0.0 L827.7 0.0 Z M810.9 0.4 L805.2 3.2 L798.8 3.4 L801.7 0.0 L810.9 0.4 Z M516.9 0.1 L508.8 8.8 L512.3 12.2 L514.4 10.0 L519.0 11.5 L515.2 16.7 L519.9 26.4 L515.9 28.0 L514.2 26.4 L517.5 23.6 L514.5 23.9 L509.8 27.8 L506.9 33.4 L509.9 40.5 L493.5 45.9 L491.7 49.7 L493.1 56.0 L480.6 56.9 L480.8 63.1 L477.6 68.6 L466.6 76.6 L457.0 34.8 L460.5 22.0 L468.5 14.6 L467.0 11.9 L479.0 9.4 L490.9 0.0 L516.9 0.1 Z M347.7 0.0 L312.7 27.3 L292.8 39.1 L297.8 42.1 L305.4 41.8 L305.5 49.8 L308.3 49.4 L308.2 45.9 L312.5 45.0 L309.8 46.7 L313.8 48.2 L309.1 52.0 L319.4 48.1 L317.2 52.2 L318.8 52.1 L320.8 44.6 L329.7 45.2 L342.4 54.4 L338.1 56.4 L343.3 65.0 L335.5 78.2 L336.4 85.0 L332.2 100.9 L294.8 144.6 L276.0 155.5 L269.1 153.7 L269.2 149.6 L265.0 150.1 L248.5 164.8 L248.2 173.0 L230.9 183.3 L229.5 188.7 L237.0 193.7 L245.8 209.2 L247.0 219.8 L244.2 227.1 L232.0 229.3 L228.9 234.0 L228.3 231.2 L222.5 235.4 L220.5 227.4 L224.3 220.5 L222.1 212.7 L219.5 212.0 L226.1 210.4 L223.3 202.3 L216.3 200.4 L213.0 202.9 L210.0 200.9 L211.8 199.5 L207.6 199.0 L214.6 193.7 L211.5 192.6 L213.0 185.7 L207.2 184.8 L204.8 181.1 L179.1 193.3 L184.4 187.0 L179.9 185.5 L188.0 176.4 L184.5 171.9 L179.2 172.6 L161.4 189.0 L152.5 188.9 L150.8 196.2 L161.1 199.8 L162.5 207.9 L167.8 208.3 L175.8 201.8 L191.2 205.9 L188.6 211.4 L176.2 213.3 L174.9 218.1 L171.2 217.4 L172.0 219.5 L163.0 230.3 L171.9 235.8 L176.6 251.1 L184.7 259.2 L173.9 256.4 L170.0 258.1 L175.5 257.6 L184.9 267.8 L171.3 274.2 L179.9 273.6 L186.5 277.8 L181.9 281.4 L185.6 281.4 L185.2 284.8 L181.4 284.8 L182.7 292.8 L175.7 295.5 L170.4 308.3 L166.4 307.2 L168.7 311.5 L162.7 313.5 L166.6 314.6 L166.6 320.5 L163.1 319.9 L163.9 322.0 L158.8 327.8 L152.3 329.2 L154.0 331.4 L148.4 337.7 L144.7 337.1 L141.2 343.8 L126.5 345.6 L123.4 350.0 L117.3 342.3 L117.6 350.7 L92.2 359.1 L90.1 362.9 L93.0 366.9 L91.7 369.1 L88.4 369.1 L86.2 363.1 L88.3 357.8 L85.0 355.7 L81.5 358.1 L77.5 353.8 L66.0 362.8 L62.1 362.3 L53.5 381.7 L60.6 391.5 L59.6 393.4 L74.9 409.2 L80.3 419.6 L0.0 419.6 L0.0 0.0 L347.7 0.0 Z" filter="url(#brush)" stroke-width="1.1" stroke-linejoin="round" style="fill: var(--wash); fill-opacity: .12; stroke: var(--ink); stroke-opacity: .55"></path></g>
+<g fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--ink); opacity: .7">
+<path class="route" d="M212.7 144.7 L222.5 137.5 L232.5 130.4 L242.8 123.4 L253.4 116.5 L264.2 109.8 L275.4 103.3 L286.8 96.9 L298.6 90.7 L310.6 84.7 L323.0 78.8 L335.7 73.1 L348.8 67.7 L362.1 62.5 L375.8 57.5 L389.8 52.7 L404.2 48.2 L418.9 43.9 L433.8 39.9 L449.1 36.1 L464.7 32.7 L480.6 29.5 L496.7 26.7 L513.0 24.1 L529.6 21.9 L546.4 20.0 L563.3 18.5 L580.4 17.2 L597.5 16.3 L614.7 15.8 L632.0 15.6 L649.3 15.7 L666.5 16.2 L683.7 17.0 L700.8 18.2 L717.7 19.7 L734.5 21.6 L751.1 23.7 L767.5 26.2 L783.7 29.0 L799.6 32.1 L815.2 35.5 L830.6 39.2 L845.6 43.2 L860.3 47.4 L874.7 51.9 L888.8 56.6 L902.6 61.6 L916.0 66.8 L929.1 72.2 L941.8 77.8 L954.3 83.6 L966.4 89.6 L978.2 95.8 L989.7 102.1 L1000.9 108.7 L1011.8 115.3 L1022.5 122.2 L1032.8 129.1 L1042.9 136.2 L1052.7 143.5 L1062.3 150.8 L1071.6 158.2 L1080.7 165.8 L1089.6 173.5 L1098.3 181.2 L1106.7 189.1 L1115.0 197.0 L1123.1 205.1 L1130.9 213.2 L1138.7 221.3 L1146.2 229.6 L1153.6 237.9"></path>
+<path class="route" d="M140.7 182.1 L149.8 173.3 L159.1 164.7 L168.7 156.1 L178.5 147.7 L188.7 139.3 L199.2 131.2 L209.9 123.1 L221.1 115.3 L232.5 107.5 L244.3 100.0 L256.5 92.6 L269.1 85.4 L282.1 78.5 L295.4 71.7 L309.2 65.2 L323.4 58.9 L338.1 52.9 L353.1 47.1 L368.6 41.7 L384.6 36.5 L400.9 31.6 L417.7 27.1 L434.9 22.9 L452.4 19.0 L470.4 15.5 L488.6 12.4 L507.2 9.7 L526.1 7.4 L545.2 5.5 L564.5 4.1 L583.9 3.0 L603.5 2.4 L623.0 2.2 L642.6 2.4 L662.1 3.1 L681.6 4.2 L700.8 5.7 L719.9 7.7 L738.7 10.0 L757.3 12.8 L775.5 16.0 L793.4 19.5 L810.9 23.4 L828.1 27.6 L844.8 32.2 L861.1 37.1 L877.0 42.3 L892.4 47.8 L907.4 53.6 L922.0 59.7 L936.2 66.0 L949.9 72.6 L963.2 79.3 L976.1 86.3 L988.6 93.5 L1000.8 100.9 L1012.5 108.5 L1024.0 116.2 L1035.0 124.1 L1045.8 132.2 L1056.2 140.4 L1066.3 148.7 L1076.2 157.2 L1085.7 165.8 L1095.0 174.4 L1104.0 183.2 L1112.8 192.1 L1121.4 201.1 L1129.8 210.2 L1137.9 219.4 L1145.9 228.6 L1153.6 237.9"></path>
+<path class="route" d="M182.3 323.9 L191.2 315.0 L200.2 306.1 L209.3 297.4 L218.6 288.7 L228.1 280.1 L237.7 271.6 L247.5 263.2 L257.5 255.0 L267.7 246.8 L278.1 238.8 L288.7 230.9 L299.5 223.1 L310.5 215.5 L321.8 208.1 L333.2 200.8 L345.0 193.6 L356.9 186.6 L369.1 179.9 L381.6 173.3 L394.3 166.9 L407.3 160.7 L420.6 154.7 L434.1 149.0 L447.9 143.5 L462.0 138.2 L476.3 133.2 L490.8 128.5 L505.7 124.1 L520.7 119.9 L536.0 116.0 L551.6 112.4 L567.3 109.2 L583.2 106.2 L599.3 103.6 L615.6 101.3 L632.0 99.4 L648.6 97.8 L665.2 96.5 L681.9 95.6 L698.7 95.1 L715.5 94.9 L732.3 95.0 L749.1 95.5 L765.8 96.4 L782.4 97.6 L799.0 99.2 L815.4 101.1 L831.7 103.3 L847.8 105.9 L863.8 108.8 L879.6 112.1 L895.1 115.6 L910.4 119.4 L925.5 123.6 L940.4 128.0 L955.0 132.7 L969.3 137.7 L983.4 142.9 L997.2 148.4 L1010.8 154.1 L1024.1 160.0 L1037.1 166.2 L1049.8 172.5 L1062.3 179.1 L1074.6 185.9 L1086.6 192.8 L1098.3 199.9 L1109.8 207.2 L1121.1 214.7 L1132.2 222.3 L1143.0 230.0 L1153.6 237.9"></path>
+<path class="route" d="M122.6 349.8 L131.3 339.6 L140.1 329.5 L149.1 319.5 L158.3 309.6 L167.6 299.8 L177.1 290.0 L186.7 280.4 L196.6 270.8 L206.7 261.4 L217.0 252.1 L227.5 242.9 L238.2 233.8 L249.2 224.9 L260.5 216.2 L272.0 207.6 L283.8 199.1 L295.8 190.8 L308.2 182.8 L320.9 174.9 L333.9 167.2 L347.2 159.8 L360.8 152.5 L374.8 145.5 L389.1 138.8 L403.8 132.4 L418.8 126.2 L434.1 120.3 L449.8 114.7 L465.9 109.4 L482.2 104.5 L498.9 99.9 L515.9 95.7 L533.2 91.9 L550.7 88.4 L568.5 85.3 L586.5 82.6 L604.8 80.4 L623.1 78.5 L641.7 77.1 L660.3 76.1 L679.0 75.6 L697.7 75.4 L716.4 75.8 L735.1 76.5 L753.7 77.7 L772.1 79.3 L790.4 81.3 L808.6 83.8 L826.5 86.6 L844.2 89.9 L861.6 93.5 L878.8 97.6 L895.6 102.0 L912.1 106.7 L928.4 111.8 L944.2 117.2 L959.8 122.9 L975.0 128.9 L989.8 135.2 L1004.3 141.8 L1018.5 148.7 L1032.3 155.8 L1045.8 163.1 L1059.0 170.6 L1071.8 178.4 L1084.4 186.4 L1096.6 194.5 L1108.5 202.9 L1120.2 211.4 L1131.6 220.1 L1142.7 228.9 L1153.6 237.9"></path>
+<path class="route" d="M1123.0 206.7 L1124.3 206.1 L1125.5 205.7 L1126.8 205.4 L1128.1 205.3 L1129.4 205.3 L1130.6 205.5 L1131.9 205.9 L1133.2 206.5 L1134.5 207.2 L1135.8 208.1 L1137.0 209.1 L1138.3 210.3 L1139.6 211.7 L1140.9 213.2 L1142.1 215.0 L1143.4 216.8 L1144.7 218.9 L1146.0 221.1 L1147.2 223.5 L1148.5 226.0 L1149.8 228.8 L1151.1 231.6 L1152.3 234.7 L1153.6 237.9"></path>
+<path class="route" d="M1534.9 158.7 L1529.2 158.4 L1523.5 158.2 L1517.8 158.0 L1512.1 157.9 L1506.4 157.8 L1500.7 157.7 L1495.0 157.7 L1489.3 157.7 L1483.6 157.8 L1477.9 157.9 L1472.2 158.1 L1466.5 158.3 L1460.8 158.5 L1455.1 158.8 L1449.4 159.1 L1443.7 159.5 L1438.1 159.9 L1432.4 160.3 L1426.8 160.8 L1421.1 161.3 L1415.5 161.9 L1409.9 162.5 L1404.3 163.1 L1398.7 163.8 L1393.1 164.5 L1387.5 165.3 L1382.0 166.1 L1376.4 166.9 L1370.9 167.8 L1365.4 168.7 L1359.9 169.7 L1354.4 170.6 L1349.0 171.7 L1343.5 172.7 L1338.1 173.8 L1332.7 175.0 L1327.3 176.2 L1321.9 177.4 L1316.6 178.6 L1311.3 179.9 L1306.0 181.2 L1300.7 182.6 L1295.4 184.0 L1290.2 185.4 L1285.0 186.9 L1279.8 188.4 L1274.6 189.9 L1269.5 191.5 L1264.4 193.0 L1259.3 194.7 L1254.2 196.3 L1249.2 198.0 L1244.2 199.7 L1239.2 201.5 L1234.2 203.3 L1229.2 205.1 L1224.3 206.9 L1219.4 208.8 L1214.6 210.7 L1209.7 212.6 L1204.9 214.6 L1200.1 216.6 L1195.4 218.6 L1190.6 220.6 L1185.9 222.7 L1181.2 224.8 L1176.5 226.9 L1171.9 229.1 L1167.3 231.2 L1162.7 233.4 L1158.2 235.7 L1153.6 237.9"></path>
+<path class="route" d="M1511.1 174.4 L1505.9 174.1 L1500.6 173.9 L1495.4 173.7 L1490.2 173.5 L1484.9 173.3 L1479.7 173.2 L1474.4 173.1 L1469.2 173.1 L1463.9 173.1 L1458.7 173.1 L1453.4 173.2 L1448.2 173.3 L1442.9 173.4 L1437.7 173.6 L1432.4 173.8 L1427.2 174.0 L1421.9 174.3 L1416.7 174.6 L1411.5 174.9 L1406.3 175.3 L1401.1 175.7 L1395.9 176.2 L1390.7 176.6 L1385.5 177.1 L1380.3 177.7 L1375.1 178.3 L1370.0 178.9 L1364.8 179.5 L1359.7 180.2 L1354.5 180.9 L1349.4 181.7 L1344.3 182.4 L1339.2 183.2 L1334.1 184.1 L1329.1 185.0 L1324.0 185.9 L1319.0 186.8 L1313.9 187.8 L1308.9 188.8 L1303.9 189.8 L1298.9 190.9 L1294.0 192.0 L1289.0 193.1 L1284.1 194.2 L1279.2 195.4 L1274.3 196.6 L1269.4 197.9 L1264.5 199.2 L1259.7 200.5 L1254.9 201.8 L1250.1 203.2 L1245.3 204.6 L1240.5 206.0 L1235.7 207.4 L1231.0 208.9 L1226.3 210.4 L1221.6 211.9 L1216.9 213.5 L1212.3 215.1 L1207.6 216.7 L1203.0 218.3 L1198.4 220.0 L1193.9 221.6 L1189.3 223.4 L1184.8 225.1 L1180.3 226.8 L1175.8 228.6 L1171.3 230.4 L1166.8 232.3 L1162.4 234.1 L1158.0 236.0 L1153.6 237.9"></path>
+</g>
+<g fill="none" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--red); opacity: .8">
+<path class="route" d="M118.4 231.2 L119.3 227.0 L120.2 222.9 L121.2 219.0 L122.1 215.3 L123.0 211.8 L124.0 208.5 L124.9 205.3 L125.8 202.4 L126.7 199.7 L127.7 197.2 L128.6 194.8 L129.5 192.7 L130.5 190.7 L131.4 189.0 L132.3 187.4 L133.3 186.0 L134.2 184.9 L135.1 183.9 L136.0 183.1 L137.0 182.5 L137.9 182.1 L138.8 181.9 L139.8 181.9 L140.7 182.1"></path>
+<path class="route" d="M41.0 270.1 L45.1 261.7 L49.3 253.6 L53.4 246.0 L57.6 238.8 L61.7 232.0 L65.9 225.6 L70.1 219.7 L74.2 214.1 L78.4 209.0 L82.5 204.3 L86.7 200.0 L90.8 196.1 L95.0 192.7 L99.1 189.6 L103.3 187.0 L107.4 184.8 L111.6 183.0 L115.8 181.6 L119.9 180.7 L124.1 180.1 L128.2 180.0 L132.4 180.3 L136.5 181.0 L140.7 182.1"></path>
+</g>
+<rect x="218.8" y="121.8" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="208.2" y="140.2" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="136.2" y="177.6" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="177.8" y="319.4" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="118.1" y="345.3" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="1118.5" y="202.2" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<circle cx="1153.6" cy="237.9" r="10" fill="none" stroke-width="1.4" style="stroke: var(--red)"></circle>
+<rect x="1149.1" y="233.4" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="1530.4" y="154.2" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="1506.6" y="169.9" width="9" height="9" rx="1.5" style="fill: var(--red)"></rect>
+<rect x="114.9" y="227.7" width="7" height="7" rx="1.2" style="fill: var(--red); opacity: .85"></rect>
+<rect x="37.5" y="266.6" width="7" height="7" rx="1.2" style="fill: var(--red); opacity: .85"></rect>
+<circle cx="226.1" cy="204.3" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle>
+<circle cx="297.1" cy="228.8" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle>
+<circle cx="328.8" cy="222.3" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle>
+<text x="234.3" y="124.3" text-anchor="start" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">哈尔滨</tspan><tspan dx="6">Harbin</tspan></text>
+<text x="234.3" y="141.3" text-anchor="start" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">parents' college</text>
+<text x="223.7" y="168.7" text-anchor="start" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">长春</tspan><tspan dx="6">Changchun</tspan></text>
+<text x="223.7" y="185.7" text-anchor="start" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">family</text>
+<text x="129.7" y="187.1" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">北京</tspan><tspan dx="6">Beijing</tspan></text>
+<text x="129.7" y="204.1" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">family</text>
+<text x="108.4" y="237.2" text-anchor="end" style="fill: var(--ink); font-size: 15px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">河南</tspan><tspan dx="6">Henan</tspan></text>
+<text x="108.4" y="254.2" text-anchor="end" style="fill: var(--redtext); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">mom's family</text>
+<text x="50.0" y="292.1" text-anchor="start" style="fill: var(--ink); font-size: 15px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">四川</tspan><tspan dx="6">Sichuan</tspan></text>
+<text x="50.0" y="309.1" text-anchor="start" style="fill: var(--redtext); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">mom's family</text>
+<text x="235.1" y="220.3" text-anchor="start" style="fill: var(--ink); font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">首尔</tspan><tspan dx="6">Seoul</tspan></text>
+<text x="297.1" y="250.8" text-anchor="middle" style="fill: var(--ink); font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">京都</tspan><tspan dx="6">Kyoto</tspan></text>
+<text x="337.8" y="227.3" text-anchor="start" style="fill: var(--ink); font-size: 14px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">东京</tspan><tspan dx="6">Tokyo</tspan></text>
+<text x="193.3" y="320.9" text-anchor="start" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">台北</tspan><tspan dx="6">Taipei</tspan></text>
+<text x="193.3" y="337.9" text-anchor="start" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">film scoring</text>
+<text x="133.6" y="371.8" text-anchor="start" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">香港</tspan><tspan dx="6">Hong Kong</tspan></text>
+<text x="133.6" y="388.8" text-anchor="start" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">studied abroad</text>
+<text x="1110.0" y="205.7" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">库比蒂诺</tspan><tspan dx="6">Cupertino</tspan></text>
+<text x="1110.0" y="222.7" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">grew up</text>
+<text x="1141.6" y="259.9" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">洛杉矶</tspan><tspan dx="6">Los Angeles</tspan></text>
+<text x="1141.6" y="276.9" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">here now</text>
+<text x="1542.9" y="128.7" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">波士顿</tspan><tspan dx="6">Boston</tspan></text>
+<text x="1542.9" y="145.7" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">neuroscience program</text>
+<text x="1519.1" y="200.4" text-anchor="end" style="fill: var(--ink); font-size: 17px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 6px"><tspan class="zh" style="font-weight: 600">纽约</tspan><tspan dx="6">New York</tspan></text>
+<text x="1519.1" y="217.4" text-anchor="end" style="fill: var(--ink2); font-size: 13px; paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; stroke-width: 5px">film scoring program</text>
+</g>
+</svg>
+<svg class="map-asia" viewBox="0 95 372 285" role="img" aria-label="Map of East Asia: Harbin, Changchun, Beijing, Henan, Sichuan, Seoul, Kyoto, Tokyo, Taipei and Hong Kong"><use href="#mapall"></use></svg>
+  </div>
+  <ul class="map-list"><li><b><span class="q zh">洛杉矶</span>Los Angeles</b> <span>here now</span></li><li><b><span class="q zh">库比蒂诺</span>Cupertino</b> <span>grew up</span></li><li class="q"><b><span class="q zh">香港</span>Hong Kong</b> <span>studied abroad</span></li><li class="q"><b><span class="q zh">北京</span>Beijing</b> <span>family</span></li><li class="q"><b><span class="q zh">长春</span>Changchun</b> <span>family</span></li><li class="q"><b><span class="q zh">哈尔滨</span>Harbin</b> <span>parents' college</span></li><li class="q"><b><span class="q zh">台北</span>Taipei</b> <span>film scoring</span></li><li><b><span class="q zh">纽约</span>New York</b> <span>film scoring program</span></li><li><b><span class="q zh">波士顿</span>Boston</b> <span>neuroscience program</span></li></ul>
+  <div class="a-key"><span><svg width="28" height="8" aria-hidden="true"><path d="M1 4 H27" stroke-width="1.6" stroke-dasharray="3 5" style="stroke: var(--ink)"></path></svg>Routes to LA</span><span><svg width="28" height="8" aria-hidden="true"><path d="M1 4 H27" stroke-width="1.8" stroke-dasharray="3 5" style="stroke: var(--red)"></path></svg>My mom's family, from Henan and Sichuan to Beijing</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke-width="1.4" style="stroke: var(--ink)"></circle></svg>Places I've traveled</span></div>
+</section>
+
+<footer class="a-foot" id="hello">
+  <div class="in">
+    <p class="eyebrow">07 — <span class="zh">你好</span></p>
+    <a class="a-hello" href="https://www.linkedin.com/in/richardshizhang/" rel="me">Say hello <span>→</span></a>
+    <p class="a-say"><span class="q">Say hello.</span><span class="ed">Message me on LinkedIn or Instagram.</span> I'm always up for a coffee chat.</p>
+    <div class="a-links"><button type="button" class="btn ghost" id="email" data-u="gnahzihsdrahcir" data-d="moc.liamg">Email <small>tap to show</small></button><a class="btn ghost" rel="me" href="https://www.linkedin.com/in/richardshizhang/">LinkedIn</a><a class="btn ghost" rel="me" href="https://www.instagram.com/richardshizhang/">Instagram</a><a class="btn ghost" rel="me" href="https://github.com/richardshizhang">GitHub</a><a class="btn ghost" href="https://richardshizhang.substack.com">Substack</a></div>
+    <p class="times"><span>Los Angeles <b data-tz="America/Los_Angeles"></b></span><span>Hong Kong <b data-tz="Asia/Hong_Kong"></b></span><span>Beijing <b data-tz="Asia/Shanghai"></b></span></p>
+  </div>
+  <div class="a-pond" aria-hidden="true">
+<svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="none" stroke-width="1" style="stroke: var(--ink); opacity: .14">
+<circle cx="300" cy="120" r="26"></circle><circle cx="300" cy="120" r="52"></circle><circle cx="300" cy="120" r="84"></circle>
+<circle cx="1080" cy="190" r="20"></circle><circle cx="1080" cy="190" r="44"></circle>
+<circle cx="760" cy="70" r="14"></circle><circle cx="760" cy="70" r="34"></circle>
+</g>
+</svg>
+<div class="swim" style="offset-path: path('M -260 110 C 160 30, 420 210, 720 130 S 1220 40, 1500 150 S 1800 200, 2600 140'); animation-duration: 60s; animation-delay: -9s"><img loading="lazy" decoding="async" src="/archive/2026-12-25/img/koi-1.webp" alt="" style="width: 210px"></div>
+<div class="swim" style="offset-path: path('M 2600 170 C 1800 240, 1500 250, 1300 200 S 900 120, 700 190 S 240 250, -300 120'); animation-duration: 78s; animation-delay: -44s"><img loading="lazy" decoding="async" class="back" src="/archive/2026-12-25/img/koi-2.webp" alt="" style="width: 232px"></div>
+<div class="swim rise" style="offset-path: path('M 360 250 C 560 200, 760 120, 980 150 S 1240 230, 1360 180'); animation-duration: 30s; animation-delay: -6s"><img loading="lazy" decoding="async" src="/archive/2026-12-25/img/koi-3.webp" alt="" style="width: 132px"></div>
+<div class="swim" style="offset-path: path('M -260 230 C 300 270, 700 180, 1000 230 S 1600 280, 2600 200'); animation-duration: 70s; animation-delay: -58s"><img loading="lazy" decoding="async" src="/archive/2026-12-25/img/koi-4.webp" alt="" style="width: 180px"></div>
+<div class="swim" style="offset-path: path('M 2600 60 C 2000 30, 1500 120, 1100 80 S 500 30, -300 90'); animation-duration: 92s; animation-delay: -20s"><img loading="lazy" decoding="async" class="back" src="/archive/2026-12-25/img/koi-5.webp" alt="" style="width: 196px"></div>
+<div class="swim rise" style="offset-path: path('M 1500 40 C 1300 90, 1100 160, 900 120 S 640 60, 520 110'); animation-duration: 36s; animation-delay: -22s"><img loading="lazy" decoding="async" class="back" src="/archive/2026-12-25/img/koi-6.webp" alt="" style="width: 150px"></div>
+  </div>
+  <p class="a-end"><span>After the pond at CUHK</span><a href="/map/">Site map</a><a href="/archive/">Past versions</a><span>Updated fall 2026</span></p>
+</footer>
+<button type="button" class="koi-call" id="koi-release" hidden><i></i><span></span></button>
+<div class="player dock" id="dock" role="region" aria-label="Music player"></div>
+<div class="sky" aria-hidden="true">
+<img class="fly inkdark" src="/archive/2026-12-25/img/swallow-flying.webp" alt="" style="width: 110px; offset-path: path('M -160 560 C 300 520, 600 300, 900 260 S 1500 200, 2600 60'); animation-duration: 46s; animation-delay: -1s">
+<img class="fly inkdark back" src="/archive/2026-12-25/img/swallow-flying.webp" alt="" style="width: 56px; offset-path: path('M 2600 170 C 1600 250, 1000 110, 500 190 S -100 290, -240 250'); animation-duration: 39s; animation-delay: -24s">
+<img class="fly inkdark back" src="/archive/2026-12-25/img/swallow-flying.webp" alt="" style="width: 82px; offset-path: path('M 2600 900 C 1600 1000, 1100 1200, 700 1150 S 200 1000, -240 1100'); animation-duration: 58s; animation-delay: -27s">
+<img class="fly inkdark back" src="/archive/2026-12-25/img/swallow-flying.webp" alt="" style="width: 66px; offset-path: path('M 2600 940 C 1600 1040, 1100 1240, 700 1190 S 200 1040, -240 1140'); animation-duration: 58s; animation-delay: -26.4s">
+<img class="fly inkdark" src="/archive/2026-12-25/img/swallow-flying.webp" alt="" style="width: 92px; offset-path: path('M -160 2100 C 400 2000, 800 1700, 1200 1650 S 1900 1500, 2600 1400'); animation-duration: 71s; animation-delay: -52s">
+<img class="fly inkdark back" src="/archive/2026-12-25/img/swallow-flying.webp" alt="" style="width: 100px; offset-path: path('M 2600 2300 C 1800 2500, 1200 2800, 700 2700 S 100 2500, -240 2600'); animation-duration: 84s; animation-delay: -70s">
+<img class="fly inkdark" src="/archive/2026-12-25/img/swallow-flying.webp" alt="" style="width: 88px; offset-path: path('M -160 5400 C 400 5250, 900 5000, 1300 4950 S 1900 4800, 2600 4650'); animation-duration: 64s; animation-delay: -30s">
+<img class="fly inkdark back" src="/archive/2026-12-25/img/swallow-flying.webp" alt="" style="width: 96px; offset-path: path('M 2600 8100 C 1800 8300, 1200 8600, 700 8500 S 100 8300, -240 8400'); animation-duration: 76s; animation-delay: -12s">
+</div>
+</div>
+<canvas id="koi" width="600" height="600" aria-hidden="true"></canvas>
+
+<script>
+// ---------- Music: the swallows on the staff and the track list share one player ----------
+// Keep in the same order as the swallows and track rows in the Music section.
+var TRACKS = [
+  { title: "All the Time", note: "Main theme", src: "/assets/music/01-all-the-time.m4a", dur: 42.36,
+    peaks: [66,59,64,55,52,51,53,95,71,61,86,98,75,63,97,46,29,38,38,36,49,70,62,56,67,69,49,41,56,56,66,77,78,66,68,80,73,63,53,54,56,56,55,56,76,67,38,32,30,33,57,47,66,45,39,79,79,60,43,50,38,36,50,64,67,52,62,74,57,46,45,50,75,75,80,74,91,69,77,61,59,59,48,43,68,65,58,54,51,56,56,99,86,88,75,61,57,52,79,63,50,37,31,30,30,82,64,51,37,33,31,28,30,43,47,48,48,51,55,55,35,43,46,33,45,36,31,42,40,32,30,29,29,40,44,54,58,57,63,48,42,46,49,30,5,4,2,2,2,1,1,1,1,1,0,0,0,0,0,0] },
+  { title: "Where the River Flows", note: "Cue 5m4", src: "/assets/music/02-where-the-river-flows.m4a", dur: 84.01,
+    peaks: [0,2,3,3,8,18,8,16,15,24,31,30,21,28,26,39,30,37,41,44,49,52,55,56,61,85,49,57,67,48,68,64,45,42,27,44,37,36,46,48,44,44,55,64,43,42,42,46,54,50,75,58,59,54,44,36,40,39,33,27,44,21,48,47,36,29,43,66,80,50,50,64,49,49,63,76,77,80,84,66,71,56,46,43,49,54,42,28,48,49,58,40,58,62,60,48,52,61,60,50,40,67,80,70,56,56,61,37,61,39,46,39,53,77,99,60,83,47,58,66,52,62,72,56,59,61,65,42,43,54,58,65,54,46,45,42,41,27,26,15,10,9,5,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+  { title: "Weight of the World", note: "featuring Sinchana Nama", src: "/assets/music/03-weight-of-the-world.m4a", dur: 148.37,
+    peaks: [21,14,3,6,29,23,13,8,12,49,58,37,22,53,60,55,43,37,39,30,43,75,76,72,65,56,79,78,77,60,70,63,53,74,68,73,82,77,67,56,75,76,79,73,63,70,67,69,64,69,67,74,63,62,59,39,63,85,73,60,71,71,67,71,73,56,71,68,62,47,62,62,54,54,54,78,84,73,64,55,83,82,86,50,56,69,68,57,50,71,72,92,50,35,83,82,62,73,70,72,82,80,60,77,78,61,78,67,73,68,71,76,77,81,74,82,75,65,80,85,88,72,83,77,66,76,68,71,72,79,75,86,92,66,85,85,99,83,54,75,81,82,41,62,77,86,88,27,92,77,94,47,13,11,10,5,1,0,0,0] },
+  { title: "A Center", note: "Based on the Ha Jin poem", src: "/assets/music/04-a-center.m4a", dur: 99.24,
+    peaks: [0,0,0,0,21,28,20,43,36,24,42,45,45,40,49,26,22,24,23,24,28,34,36,34,26,28,25,23,40,38,29,41,37,41,44,30,32,41,57,34,53,53,34,21,25,24,25,28,26,21,27,26,28,26,27,27,33,32,33,24,18,18,25,14,11,25,52,76,51,42,39,61,55,58,65,28,34,30,26,21,15,46,33,33,28,60,70,46,9,80,78,95,68,39,49,99,80,68,72,31,77,67,47,43,37,33,76,43,42,47,12,42,43,56,58,48,50,57,66,83,71,46,72,47,48,49,27,29,47,53,35,16,53,65,58,51,79,78,33,54,52,37,52,23,29,42,50,35,32,34,12,26,35,48,50,50,44,37,20,2] },
+  { title: "Fun and Games", note: "Harker Orchestra Senior Piece", src: "/assets/music/05-fun-and-games.m4a", dur: 281.17,
+    peaks: [43,48,55,57,25,12,27,38,71,44,42,54,82,85,97,81,71,75,90,69,75,97,92,77,32,30,28,27,29,36,32,29,33,31,24,25,38,41,47,71,64,63,60,56,57,50,70,78,78,72,76,69,67,70,59,68,64,59,45,52,46,48,47,51,36,45,45,52,57,51,57,86,88,76,80,84,85,79,43,39,38,29,36,34,47,58,51,33,42,58,65,81,99,92,90,98,85,91,69,63,32,30,55,33,32,46,44,46,26,37,44,43,43,41,32,27,26,33,30,37,40,45,49,49,55,56,48,47,32,49,39,35,34,36,31,32,29,32,35,36,25,19,51,57,79,77,68,68,68,69,56,47,72,92,92,88,89,83,58,1] },
+  { title: "Adventure Fantasy Game Theme", note: "With the forest day and night loop", src: "/assets/music/06-adventure-fantasy-game-theme.m4a", dur: 160.59,
+    peaks: [58,61,63,65,44,37,37,36,58,60,62,66,56,37,37,38,67,68,73,72,48,47,47,51,57,58,58,53,34,40,31,57,74,75,91,93,81,74,76,83,95,77,92,91,99,95,91,92,82,83,70,57,49,43,7,1,22,18,23,25,23,25,20,25,34,27,30,29,37,28,30,27,25,21,22,28,32,36,26,28,32,27,27,36,28,27,30,23,29,36,24,25,25,26,30,34,27,30,23,26,34,47,40,32,28,27,45,57,41,38,53,38,39,58,46,43,62,54,34,61,61,31,53,56,29,60,53,45,65,59,52,49,58,44,33,54,45,23,57,50,38,57,59,32,60,68,35,49,45,32,50,52,46,49,62,46,33,7,2,0] },
+  { title: "Sorcerer Smackdown", note: "Character select", src: "/assets/music/07-sorcerer-smackdown.m4a", dur: 68.59,
+    peaks: [70,67,73,61,71,64,72,59,69,63,73,63,70,61,71,60,81,70,89,87,83,86,82,63,73,69,58,61,54,61,80,73,82,75,81,70,74,63,73,59,73,68,75,66,77,66,80,66,76,71,80,69,76,71,74,68,74,68,75,64,71,67,75,63,75,69,76,66,70,64,76,62,76,69,78,64,72,61,75,68,75,68,76,64,72,67,78,63,78,73,83,76,78,73,81,68,64,61,41,30,34,19,38,31,41,42,40,35,31,20,33,31,40,42,38,32,33,40,35,40,40,39,36,34,42,49,52,48,41,56,38,40,42,39,56,39,47,40,39,34,37,16,51,20,72,60,60,62,60,56,57,55,57,66,88,77,96,99,97,77] },
+  { title: "Networking", note: "A joke song", src: "/assets/music/08-networking.m4a", dur: 218.41,
+    peaks: [49,53,71,33,51,42,60,52,56,40,53,39,62,66,72,54,59,55,57,64,52,53,75,73,45,71,58,71,50,70,73,47,70,70,64,85,83,75,93,80,86,70,50,57,74,64,76,62,49,62,81,66,67,64,63,90,75,82,62,80,54,82,84,76,84,69,63,77,68,51,65,65,39,75,75,48,31,22,52,45,19,26,38,47,70,51,71,51,33,58,42,62,40,49,31,41,26,35,26,41,20,60,52,44,39,38,22,23,74,85,92,78,64,54,99,83,90,80,79,64,83,80,64,74,61,94,90,99,77,86,73,68,66,72,86,75,54,76,70,54,63,74,50,65,75,54,50,72,62,58,70,66,47,70,60,49,52,25,11,0] }
+];
+
+// ---------- Music player ----------
+// One Audio for the whole page. The swallows, the track rows, the card under the staff and the dock
+// all start, pause and seek the same piece, and all redraw from the same state.
+(function () {
+  var site = document.getElementById("site");
+  var nowPlaying = document.getElementById("now-playing");
+  var buttons = document.querySelectorAll("[data-track]");
+  var bars = document.querySelectorAll("[data-prog-for]");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var audio = null;
+  var current = 0;      // the piece the players show; the first one is cued before anything plays
+  var loaded = null;    // the piece whose file is in the Audio
+  var startAt = 0;      // where the cued piece will start, if it was seeked before it was loaded
+  var pending = null;   // a seek made before the file's metadata arrived
+  var failed = false;   // the loaded file couldn't be played
+  var dismissed = false; // the dock was closed; playing anything brings it back
+  var cardSeen = true;  // at least half of the card under the staff is on screen
+  var colors = {};
+  var raf = 0;
+
+  // Sound that starts, stops or jumps at full level clicks. So it fades in when it starts, fades out
+  // before it pauses, and dips out and back in around a skip or a change of piece.
+  var FADE_IN = 0.08, FADE_OUT = 0.15, DIP = 0.04; // seconds
+  var actx = null, gain = null, stepper = 0;
+  var fading = 0;       // the timer that settles things once the sound has faded out
+  var want = false;     // whether the sound should come back after that
+  var swap = false;     // the file changes to the loaded piece after that
+
+  var ICON_PLAY = '<svg class="pl-play" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.6 L10.4 6 L3.2 10.4 Z" fill="currentColor"/></svg>';
+  var ICON_PAUSE = '<svg class="pl-pause" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6" fill="currentColor"/></svg>';
+  var ICON_CLOSE = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5 L11.5 11.5 M11.5 2.5 L2.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  // While the sound is fading out, the controls already show what comes next.
+  function isPlaying() { return !!(audio && loaded !== null && !failed && (fading ? want : !audio.paused)); }
+
+  // Where the shown piece is, in seconds, and how long it is.
+  function position() {
+    var t = TRACKS[current], live = audio && loaded === current;
+    var dur = live && isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (t.dur || 0);
+    var at = live ? (pending != null ? pending : audio.currentTime) : startAt;
+    return { dur: dur, at: clamp(at || 0, 0, dur) };
+  }
+
+  function makeAudio() {
+    audio = new Audio();
+    audio.preload = "auto";
+    ["play", "pause", "ended", "seeked", "durationchange"].forEach(function (type) {
+      audio.addEventListener(type, render);
+    });
+    audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("loadedmetadata", function () {
+      if (pending != null) { var t = pending; pending = null; audio.currentTime = t; }
+      render();
+    });
+    audio.addEventListener("ended", function () { say("Finished " + TRACKS[loaded].title + "."); });
+    audio.addEventListener("error", function () {
+      if (!audio.getAttribute("src")) return;
+      failed = true;
+      say("Couldn't play " + TRACKS[loaded].title + ".");
+      render();
+    });
+    // Bring the sound up once it's actually coming out: when playback starts or resumes after
+    // buffering, or when a skip lands with enough of the file to carry on.
+    audio.addEventListener("playing", function () { if (!fading) level(1, FADE_IN); });
+    audio.addEventListener("seeked", function () { if (!fading && !audio.paused && audio.readyState >= 3) level(1, FADE_IN); });
+    audio.addEventListener("waiting", function () { if (!fading) level(0, 0); });
+    route();
+  }
+
+  // Play through a Web Audio gain, so fades are smooth to the sample and work on iPhones,
+  // which ignore audio.volume. Without Web Audio, audio.volume is stepped instead.
+  function route() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      // so the iPhone's silent switch doesn't mute the music, as it would other web audio
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      var ctx = new AC(), g = ctx.createGain();
+      g.connect(ctx.destination);
+      ctx.createMediaElementSource(audio).connect(g);
+      actx = ctx;
+      gain = g;
+    } catch (_) {}
+  }
+
+  // Ramp the level to v (0 to 1) over secs, starting from wherever it is now. A Web Audio ramp
+  // starts at the previous scheduled point, so each one is pinned to the level it has reached.
+  var ramp = { a: 1, b: 1, t0: 0, t1: 0 };
+  function level(v, secs) {
+    if (gain) {
+      var g = gain.gain, now = actx.currentTime, r = ramp;
+      var from = now >= r.t1 ? r.b : r.a + (r.b - r.a) * Math.max(0, now - r.t0) / (r.t1 - r.t0);
+      g.cancelScheduledValues(now);
+      g.setValueAtTime(secs ? from : v, now);
+      if (secs) g.linearRampToValueAtTime(v, now + secs);
+      ramp = { a: secs ? from : v, b: v, t0: now, t1: now + secs };
+      return;
+    }
+    clearInterval(stepper);
+    var from = audio.volume, t0 = performance.now();
+    if (!secs) { audio.volume = v; return; }
+    stepper = setInterval(function () {
+      var f = Math.min(1, (performance.now() - t0) / (secs * 1000));
+      audio.volume = from + (v - from) * f;
+      if (f === 1) clearInterval(stepper);
+    }, 4);
+  }
+
+  function fadeOut(secs) {
+    level(0, secs);
+    fading = setTimeout(settle, secs * 1000 + 20);
+  }
+
+  // The sound has faded out: change the file or apply the skip, then pause or carry on.
+  function settle() {
+    fading = 0;
+    if (swap) {
+      swap = false;
+      if (!(pending > 0)) pending = null; // where the new piece starts; applied when its metadata arrives
+      audio.src = TRACKS[loaded].src;
+      if (want) start();
+    } else {
+      if (pending != null) { var t = pending; pending = null; audio.currentTime = t; }
+      if (!want) audio.pause(); // otherwise it comes back up when the skip lands
+    }
+    render();
+  }
+
+  // Start the file from silence; the "playing" event fades it in.
+  function start() {
+    level(0, 0);
+    var src = audio.src, p = audio.play();
+    if (p && p.catch) p.catch(function (err) {
+      // A newer track or a pause cancels this play; anything else means it couldn't start.
+      if (err && err.name === "AbortError") return;
+      if (audio.src === src) audio.pause();
+      render();
+    });
+  }
+
+  function play() {
+    want = true;
+    if (actx && actx.state !== "running") actx.resume();
+    if (fading) {
+      // Only a pause was fading out: turn round. A skip or a change of piece carries on and comes back.
+      if (!swap && pending == null) { clearTimeout(fading); fading = 0; level(1, FADE_IN); }
+    } else if (audio.paused) start();
+    render();
+  }
+
+  // Fade out, then pause. The controls show it paused straight away.
+  function stop() {
+    want = false;
+    if (!fading && audio && !audio.paused) fadeOut(FADE_OUT);
+    render();
+  }
+
+  function load(i, at) {
+    if (!audio) makeAudio();
+    current = i;
+    loaded = i;
+    startAt = 0;
+    failed = false;
+    pending = at > 0 ? at : 0;
+    want = true;
+    if (actx && actx.state !== "running") actx.resume();
+    swap = true;
+    if (!fading) { if (audio.paused) settle(); else fadeOut(FADE_OUT); }
+    var t = TRACKS[i];
+    say("Now playing " + t.title + (t.note ? ", " + t.note.charAt(0).toLowerCase() + t.note.slice(1) : "") + ".");
+    players.forEach(function (p) { p.reveal = still.matches ? 0 : performance.now(); p.path = null; });
+    render();
+  }
+
+  function toggle(i) {
+    dismissed = false;
+    if (loaded === i && !failed) {
+      if (isPlaying()) stop(); else play();
+      return;
+    }
+    load(i, i === current ? startAt : 0);
+  }
+
+  // Seek the shown piece. A click or drag also starts it; the keyboard only moves the playhead.
+  function seek(at, andPlay) {
+    var pos = position();
+    at = clamp(at, 0, pos.dur);
+    if (loaded !== current || failed) {
+      if (andPlay) { dismissed = false; load(current, at); }
+      else { startAt = at; paint(); }
+      return;
+    }
+    // Before the metadata arrives, or while the sound is fading out, the skip waits.
+    if (audio.readyState < 1 || fading) pending = at;
+    else if (!audio.paused) { pending = at; want = true; fadeOut(DIP); }
+    else audio.currentTime = at;
+    if (andPlay && !isPlaying()) { dismissed = false; play(); }
+    render();
+  }
+
+  function say(text) { nowPlaying.textContent = text; }
+
+  // ---- the two players: the card under the staff and the dock ----
+  function build(root, docked) {
+    root.innerHTML =
+      '<button type="button" class="pl-toggle">' + ICON_PLAY + ICON_PAUSE + '</button>' +
+      '<p class="pl-title">' + (docked ? '<a class="pl-name" href="#music"></a>' : '<span class="pl-name"></span>') +
+        '<span class="pl-note"></span></p>' +
+      '<div class="pl-wave" role="slider" tabindex="0" aria-valuemin="0"><canvas></canvas><span class="pl-tip" hidden></span></div>' +
+      '<p class="pl-times" aria-hidden="true"><span class="pl-at"></span><span class="pl-dur"></span></p>' +
+      (docked ? '<button type="button" class="pl-close" aria-label="Pause and close the player">' + ICON_CLOSE + '</button>' : "");
+    function $(sel) { return root.querySelector(sel); }
+    var p = {
+      root: root, docked: docked, toggle: $(".pl-toggle"), name: $(".pl-name"), note: $(".pl-note"),
+      wave: $(".pl-wave"), canvas: $("canvas"), tip: $(".pl-tip"), at: $(".pl-at"), dur: $(".pl-dur"),
+      w: 0, h: 0, dpr: 1, path: null, pathKey: "", drag: null, hover: null, reveal: 0, shown: !docked, text: {}
+    };
+    p.ctx = p.canvas.getContext("2d");
+    p.toggle.addEventListener("click", function () { toggle(current); });
+
+    function fraction(e) {
+      var r = p.wave.getBoundingClientRect();
+      return r.width ? clamp((e.clientX - r.left) / r.width, 0, 1) : 0;
+    }
+    p.wave.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      p.drag = fraction(e);
+      try { p.wave.setPointerCapture(e.pointerId); } catch (_) {}
+      paint();
+    });
+    p.wave.addEventListener("pointermove", function (e) {
+      var f = fraction(e);
+      if (p.drag != null) p.drag = f;
+      p.hover = e.pointerType === "mouse" ? f : null;
+      paint();
+    });
+    p.wave.addEventListener("pointerup", function () {
+      if (p.drag == null) return;
+      var f = p.drag;
+      p.drag = null;
+      seek(f * position().dur, true);
+    });
+    p.wave.addEventListener("pointercancel", function () { p.drag = null; p.hover = null; paint(); });
+    p.wave.addEventListener("pointerleave", function () { if (p.drag == null) { p.hover = null; paint(); } });
+    p.wave.addEventListener("keydown", function (e) {
+      var pos = position(), steps = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -30, PageUp: 30 };
+      var to = e.key in steps ? pos.at + steps[e.key] : e.key === "Home" ? 0 : e.key === "End" ? pos.dur : null;
+      if (to == null) return;
+      e.preventDefault();
+      seek(to, false);
+    });
+
+    if (docked) {
+      $(".pl-close").addEventListener("click", function () {
+        stop();
+        dismissed = true;
+        render();
+        players[0].toggle.focus({ preventScroll: true });
+      });
+    }
+
+    new ResizeObserver(function () {
+      var r = p.wave.getBoundingClientRect();
+      p.dpr = window.devicePixelRatio || 1;
+      p.w = r.width;
+      p.h = r.height;
+      p.canvas.width = Math.round(r.width * p.dpr);
+      p.canvas.height = Math.round(r.height * p.dpr);
+      p.path = null;
+      paint();
+    }).observe(p.wave);
+    return p;
+  }
+
+  // The waveform as one brush stroke: thick where the piece is loud, thin where it's quiet,
+  // tapered at both ends, with a little unevenness so it reads as ink rather than a chart.
+  function strokePath(p) {
+    var peaks = TRACKS[current].peaks, key = current + ":" + p.w + "x" + p.h;
+    if (p.path && p.pathKey === key) return p.path;
+    var path = new Path2D(), w = p.w, mid = p.h / 2;
+    if (peaks && peaks.length > 1) {
+      var thin = 1.2, thick = p.h / 2 - 1, n = peaks.length, top = [], bottom = [];
+      for (var x = 0; x <= w; x += 2) {
+        var u = (x / w) * (n - 1), k = Math.floor(u), f = u - k;
+        var level = (peaks[k] * (1 - f) + (peaks[Math.min(k + 1, n - 1)] || 0) * f) / 99;
+        var taper = Math.min(1, x / 10, (w - x) / 10);
+        var half = (thin + (thick - thin) * level) * Math.max(taper, 0.15);
+        top.push([x, mid - half * (1 + 0.05 * Math.sin(x * 0.37 + current))]);
+        bottom.push([x, mid + half * (1 + 0.05 * Math.sin(x * 0.23 + 2 * current))]);
+      }
+      path.moveTo(top[0][0], top[0][1]);
+      top.forEach(function (pt) { path.lineTo(pt[0], pt[1]); });
+      for (var j = bottom.length - 1; j >= 0; j--) path.lineTo(bottom[j][0], bottom[j][1]);
+      path.closePath();
+    } else {
+      // No peaks for this piece: a plain bar.
+      var r = 2;
+      path.moveTo(r, mid - r);
+      path.lineTo(w - r, mid - r);
+      path.arc(w - r, mid, r, -Math.PI / 2, Math.PI / 2);
+      path.lineTo(r, mid + r);
+      path.arc(r, mid, r, Math.PI / 2, Math.PI * 1.5);
+      path.closePath();
+    }
+    p.path = path;
+    p.pathKey = key;
+    return path;
+  }
+
+  function draw(p, pos, now) {
+    var ctx = p.ctx, w = p.w, h = p.h;
+    if (!w || !h) return;
+    var frac = p.drag != null ? p.drag : pos.dur ? pos.at / pos.dur : 0, x = frac * w;
+    var path = strokePath(p);
+    var reveal = p.reveal ? Math.min(1, (now - p.reveal) / 450) : 1;
+    if (reveal >= 1) p.reveal = 0;
+    ctx.setTransform(p.dpr, 0, 0, p.dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w * (1 - Math.pow(1 - reveal, 3)), h);
+    ctx.clip();
+    ctx.globalAlpha = 0.24;
+    ctx.fillStyle = colors.ink;
+    ctx.fill(path);
+    ctx.restore();
+    if (x > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, x, h);
+      ctx.clip();
+      ctx.fillStyle = colors.red;
+      ctx.fill(path);
+      ctx.restore();
+    }
+    ctx.fillStyle = colors.ink;
+    if (p.hover != null && p.drag == null) {
+      ctx.globalAlpha = 0.45;
+      ctx.fillRect(Math.round(p.hover * w) - 0.5, 0, 1, h);
+      ctx.globalAlpha = 1;
+    }
+    if (loaded === current || frac > 0) ctx.fillRect(clamp(x - 1, 0, w - 2), 0, 2, h);
+  }
+
+  function setText(p, key, el, text) { if (p.text[key] !== text) { el.textContent = text; p.text[key] = text; } }
+  function setAttr(p, key, value) { if (p.text[key] !== value) { p.wave.setAttribute(key, value); p.text[key] = value; } }
+
+  // Redraw the moving parts: times, slider values, waveform.
+  function paint() {
+    var pos = position(), now = performance.now();
+    players.forEach(function (p) {
+      var at = p.drag != null ? p.drag * pos.dur : pos.at;
+      setText(p, "at", p.at, fmt(at));
+      setText(p, "dur", p.dur, fmt(pos.dur));
+      setAttr(p, "aria-valuemax", String(Math.round(pos.dur)));
+      setAttr(p, "aria-valuenow", String(Math.floor(at)));
+      setAttr(p, "aria-valuetext", fmt(at) + " of " + fmt(pos.dur));
+      if (p.hover != null) {
+        p.tip.hidden = false;
+        p.tip.textContent = fmt(p.hover * pos.dur);
+        p.tip.style.left = clamp(p.hover * p.w, 18, p.w - 18) + "px";
+      } else p.tip.hidden = true;
+      if (p.shown) draw(p, pos, now);
+    });
+    // The thin bar on the featured score.
+    bars.forEach(function (b) {
+      b.style.width = (Number(b.dataset.progFor) === current && pos.dur ? pos.at / pos.dur * 100 : 0) + "%";
+    });
+    loop();
+  }
+
+  function loop() {
+    if (raf) return;
+    var busy = players.some(function (p) { return p.shown && (p.reveal || p.drag != null || isPlaying()); }) || (bars.length > 0 && isPlaying());
+    if (busy) raf = requestAnimationFrame(function () { raf = 0; paint(); });
+  }
+
+  // Redraw everything that depends on which piece is loaded and whether it's playing.
+  function render() {
+    var on = isPlaying(), t = TRACKS[current];
+    buttons.forEach(function (b) {
+      var i = Number(b.dataset.track), sing = on && i === loaded;
+      b.classList.toggle("sing", sing);
+      b.setAttribute("aria-pressed", sing ? "true" : "false");
+      b.setAttribute("aria-label", (sing ? "Pause " : "Play ") + TRACKS[i].title);
+    });
+    players.forEach(function (p) {
+      p.root.classList.toggle("sing", on);
+      p.toggle.setAttribute("aria-label", (on ? "Pause " : "Play ") + t.title);
+      p.name.textContent = t.title;
+      p.note.textContent = failed && loaded === current ? "Couldn't load this piece." : (t.note || "");
+      setAttr(p, "aria-label", "Position in " + t.title);
+    });
+    var dock = players[1], show = loaded !== null && !cardSeen && !dismissed;
+    if (dock.shown !== show) {
+      dock.shown = show;
+      dock.root.classList.toggle("on", show);
+      document.documentElement.classList.toggle("dock-on", show);
+    }
+    paint();
+  }
+
+  var players = [build(document.getElementById("player"), false), build(document.getElementById("dock"), true)];
+
+  function readColors() {
+    var cs = getComputedStyle(site);
+    colors.ink = cs.getPropertyValue("--ink").trim() || "#1B1B1A";
+    colors.red = cs.getPropertyValue("--redtext").trim() || "#A32A22";
+  }
+  readColors();
+  new MutationObserver(function () { readColors(); paint(); }).observe(site, { attributes: true, attributeFilter: ["class"] });
+
+  new IntersectionObserver(function (entries) {
+    var e = entries[entries.length - 1];
+    players[0].shown = e.isIntersecting;
+    cardSeen = e.intersectionRatio >= 0.5;
+    render();
+  }, { threshold: [0, 0.5, 1] }).observe(players[0].root);
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { toggle(Number(b.dataset.track)); });
+  });
+  render();
+})();
+
+// ---------- City clock in the hero ----------
+// Hovering with a mouse, tapping, or Enter/Space flips it, departure-board style, to the next place,
+// and the sky repaints for that city's hour. One full lap brings it back to Los Angeles.
+(function () {
+  var site = document.getElementById("site");
+  var btn = document.getElementById("cityclock"), said = document.getElementById("cityclock-said");
+  if (!btn) return;
+  var CITIES = [
+    { code: "LAX", city: "Los Angeles", zh: "洛杉矶", tz: "America/Los_Angeles" },
+    { code: "SJC", city: "Cupertino", zh: "库比蒂诺", tz: "America/Los_Angeles" },
+    { code: "JFK", city: "New York", zh: "纽约", tz: "America/New_York" },
+    { code: "HKG", city: "Hong Kong", zh: "香港", tz: "Asia/Hong_Kong" },
+    { code: "PEK", city: "Beijing", zh: "北京", tz: "Asia/Shanghai" },
+    { code: "CGQ", city: "Changchun", zh: "长春", tz: "Asia/Shanghai" }
+  ];
+  var KEYS = ["code", "city", "zh", "time"];
+  var FLIP_MS = 600, STEP_MS = 45;
+  // While a letter is still flipping it shows another of the same kind: capital, small letter, digit or character.
+  var POOLS = [
+    [/[A-Z]/, "ABCDEFGHIJKLMNOPQRSTUVWXYZ"],
+    [/[a-z]/, "abcdefghijklmnopqrstuvwxyz"],
+    [/[0-9]/, "0123456789"],
+    [/[一-鿿]/, "时日月年天地人和山水风云雨春夏秋冬东南西北作乐社文我"]
+  ];
+  var el = {};
+  KEYS.forEach(function (k) { el[k] = btn.querySelector(".cc-" + k); });
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var at = 0, flipping = false, timer = 0;
+
+  function timeIn(tz) {
+    var h = hourIn(tz), hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+    return ((hh + 11) % 12 + 1) + ":" + (mm < 10 ? "0" : "") + mm + " " + (hh < 12 ? "AM" : "PM");
+  }
+  function words(c) { return { code: c.code, city: c.city, zh: c.zh, time: timeIn(c.tz) }; }
+  function paint(w) { KEYS.forEach(function (k) { el[k].textContent = w[k]; }); }
+  function spoken(c) { return c.city + ", " + timeIn(c.tz); }
+  function label() { btn.setAttribute("aria-label", spoken(CITIES[at]) + ". Show the next city's time"); }
+
+  // Letters before `landed` are final; the rest show a stand-in that changes every STEP_MS.
+  function scramble(s, landed, step) {
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i), pool = null;
+      for (var j = 0; j < POOLS.length; j++) if (POOLS[j][0].test(ch)) pool = POOLS[j][1];
+      if (!pool || i < landed) { out += ch; continue; }
+      var r = (Math.imul(i + 1, 2654435761) ^ Math.imul(step + 1, 40503)) >>> 0;
+      out += pool.charAt(r % pool.length);
+    }
+    return out;
+  }
+
+  function flip() {
+    if (flipping) return;
+    at = (at + 1) % CITIES.length;
+    var c = CITIES[at], to = words(c);
+    window.sceneZone = c.tz;
+    setSceneTime(site);
+    label();
+    said.textContent = spoken(c);
+    if (still.matches) { paint(to); return; }
+    flipping = true;
+    var start = performance.now(), total = 0, done = false;
+    KEYS.forEach(function (k) { total += to[k].length; });
+    function finish() {
+      if (done) return;
+      done = true; flipping = false;
+      paint(words(CITIES[at]));
+    }
+    // Nothing lands for the first quarter, then the letters settle from left to right.
+    function frame(now) {
+      if (done) return;
+      var p = Math.min(1, (now - start) / FLIP_MS);
+      var landed = Math.floor(total * Math.max(0, (p - 0.25) / 0.75)), step = Math.floor((now - start) / STEP_MS), off = 0, w = {};
+      KEYS.forEach(function (k) { w[k] = scramble(to[k], landed - off, step); off += to[k].length; });
+      paint(w);
+      if (p < 1) requestAnimationFrame(frame);
+      else finish();
+    }
+    // If frames stall (a background tab, a hidden pane), the letters still land on time.
+    setTimeout(finish, FLIP_MS + 150);
+    frame(start);
+  }
+
+  // The hover flip is for mice only, so a tap flips once (by its click) rather than twice.
+  // A click that lands while the hover flip is still running is ignored by flip() itself.
+  btn.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") flip(); });
+  btn.addEventListener("click", flip);
+
+  // Keep the time current, on the minute.
+  function tick() {
+    clearTimeout(timer);
+    if (!flipping) paint(words(CITIES[at]));
+    label();
+    setSceneTime(site);
+    timer = setTimeout(tick, 60000 - Date.now() % 60000 + 50);
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+  tick();
+})();
+
+// ---------- Footer clocks ----------
+(function () {
+  function tick() {
+    document.querySelectorAll("[data-tz]").forEach(function (el) {
+      el.textContent = new Intl.DateTimeFormat("en-US", { timeZone: el.dataset.tz, hour: "numeric", minute: "2-digit" }).format(new Date());
+    });
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+
+// ---------- The koi's drawing, for the loading screen and the cursor: koi-1.webp straightened along its spine so that it can bend, facing right, with
+// one side fin beside it. g: the canvas to draw on. LEN: the koi's length in px. A spine is a list of points from its nose to its tail. ----------
+function koiFish(g, LEN, onready, onlost) {
+  var bench = document.createElement("canvas");
+  function mid(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  // the size of the drawing, its middle line, where its nose is, how long it is, and the size of the fin beside it
+  var ART = { w: 240, h: 72, mid: 36, nose: 233, long: 228, fin: 48, ready: false, lost: false, img: new Image() };
+  ART.img.onload = function () { ART.fill = g.createPattern(ART.img, "no-repeat"); ART.ready = !!ART.fill; if (onready) onready(); };
+  ART.img.onerror = function () { ART.lost = true; if (onlost) onlost(); };
+  // its outline: how far along it is from the nose, and half its width there, as shares of its length
+  var HULL = [[0, .011], [.012, .028], [.03, .059], [.06, .081], [.1, .094], [.16, .105], [.22, .107], [.3, .103], [.38, .097], [.46, .087], [.54, .075], [.62, .059], [.68, .041], [.72, .024], [.75, .015]];
+
+  // A smooth curve through the spine's joints: where it is, and which way it's heading, u of the way from nose to tail.
+  function along(spine, u) {
+    var last = spine.length - 1, f = mid(u, 0, 1) * last, j = Math.min(last - 1, Math.floor(f)), t = f - j;
+    var b = spine[j], c = spine[j + 1], a = spine[j - 1] || { x: 2 * b.x - c.x, y: 2 * b.y - c.y }, d = spine[j + 2] || { x: 2 * c.x - b.x, y: 2 * c.y - b.y };
+    function at(k) { return .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t); }
+    function to(k) { return c[k] - a[k] + 2 * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t + 3 * (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t; }
+    var dx = to("x"), dy = to("y"), m = Math.hypot(dx, dy) || 1;
+    return { x: at("x"), y: at("y"), dx: dx / m, dy: dy / m };
+  }
+  // Side fins: folded back at speed, paddling at rest, and the one on the inside of a turn held out.
+  function finSweep(side, o) { return mid(.95 * o.speed - side * o.bank * 1.1 + (1 - o.speed) * .2 * Math.sin(o.phase * .55 + (side > 0 ? 0 : 1.1)), -.35, 1); }
+  // o: phase, speed (0 to 1), bank (which way it's turning), squash (shorter along its length), shade (its shadow in the air: [alpha, x, y, colour]),
+  // smooth (every slice bent by itself: for the loading screen, where the koi is bigger and swims slowly enough to see slices snap)
+  function drawKoi(spine, o) {
+    var k = LEN / ART.long, hip = along(spine, .155);
+    function off(p, out, back) { return [p.x - p.dy * out * LEN + p.dx * back * LEN, p.y + p.dx * out * LEN + p.dy * back * LEN]; }
+    if (o.shade) {
+      var path = new Path2D(), ribs = HULL.map(function (h) { var p = along(spine, h[0]); p.w = h[1]; return p; }), pts = [], end = along(spine, 1), fork = along(spine, .93);
+      ribs.forEach(function (p) { pts.push(off(p, p.w, 0)); });
+      pts.push(off(end, .08, 0), off(fork, 0, 0), off(end, -.08, 0));
+      ribs.reverse().forEach(function (p) { pts.push(off(p, -p.w, 0)); });
+      pts.forEach(function (p, i) { path[i ? "lineTo" : "moveTo"](p[0], p[1]); });
+      path.closePath();
+      [1, -1].forEach(function (s) {
+        var a = finSweep(s, o) + .5, c = off(hip, s * (.0965 + .09 * Math.cos(a)), .09 * Math.sin(a)), r = Math.atan2(hip.dy, hip.dx) + s * (Math.PI / 2 - a);
+        path.moveTo(c[0] + Math.cos(r) * .097 * LEN, c[1] + Math.sin(r) * .097 * LEN);
+        path.ellipse(c[0], c[1], .097 * LEN, .048 * LEN, r, 0, 7);
+      });
+      g.save(); g.translate(o.shade[1], o.shade[2]); g.globalAlpha = o.shade[0]; g.fillStyle = o.shade[3]; g.fill(path); g.restore();
+    }
+    [1, -1].forEach(function (s) {
+      var p = off(hip, s * .0965, 0);
+      g.save();
+      g.transform(-hip.dx * k, -hip.dy * k, -hip.dy * s * k, hip.dx * s * k, p[0], p[1]);
+      g.rotate(finSweep(s, o));
+      g.scale(1, -1);
+      g.drawImage(ART.img, ART.w, 12, ART.fin, ART.fin, -36, -42, ART.fin, ART.fin);
+      g.restore();
+    });
+    // The body is cut across into slices, each turned to lie along the spine. Neighbours that point the same way are drawn as one, so there are few joins.
+    var N = o.smooth ? 48 : 24, step = ART.w / N, cuts = [], sq = o.squash || 1;
+    for (var i = 0; i < N; i++) {
+      var m = (i + .5) * step, u = (ART.nose - m) / ART.long, q = along(spine, u), past = (u - mid(u, 0, 1)) * LEN * sq, run = cuts[cuts.length - 1];
+      q.x += q.dx * past; q.y += q.dy * past; q.m = m; q.i = i;
+      if (run && !o.smooth && Math.abs(run[0].dx * q.dy - run[0].dy * q.dx) < .06) run.push(q); else cuts.push([q]);
+    }
+    // The watercolour is a little see-through, so slices painted over each other would show as stripes. They're put together on a canvas of their own,
+    // where each one replaces what it overlaps, and the finished fish goes on the page in one piece.
+    var T = g.getTransform(), z = Math.hypot(T.a, T.b), pad = LEN * .16, xs = spine.map(function (p) { return p.x; }), ys = spine.map(function (p) { return p.y; });
+    var X = Math.floor((Math.min.apply(0, xs) - pad) * z + T.e), Y = Math.floor((Math.min.apply(0, ys) - pad) * z + T.f);
+    var W = Math.ceil((Math.max.apply(0, xs) + pad) * z + T.e) - X, H = Math.ceil((Math.max.apply(0, ys) + pad) * z + T.f) - Y, b = bench.getContext("2d");
+    if (bench.width < W) bench.width = W;
+    if (bench.height < H) bench.height = H;
+    b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = "source-over"; b.clearRect(0, 0, bench.width, bench.height);
+    cuts.forEach(function (run) {
+      var c = run[run.length >> 1], x0 = Math.max(0, run[0].i * step - 3), x1 = Math.min(ART.w, (run[run.length - 1].i + 1) * step + 3);
+      b.setTransform(-c.dx * k * z * sq, -c.dy * k * z * sq, c.dy * k * z, -c.dx * k * z, c.x * z + T.e - X, c.y * z + T.f - Y);
+      b.translate(-c.m, -ART.mid);
+      b.globalCompositeOperation = "destination-out"; b.fillStyle = "#000"; b.fillRect(x0, 0, x1 - x0, ART.h); // the same rectangle twice, so both have the same soft edge
+      b.globalCompositeOperation = "lighter"; b.fillStyle = ART.fill; b.fillRect(x0, 0, x1 - x0, ART.h);
+    });
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(bench, 0, 0, W, H, X, Y, W, H); g.restore();
+  }
+  // Swimming: each joint trails the one ahead of it and can only bend so far, so the body curves and never folds. theta: which way the body lies from the nose.
+  function trail(spine, theta) {
+    var a = theta, seg = LEN / (spine.length - 1);
+    for (var i = 1; i < spine.length; i++) {
+      if (i > 1) { var to = Math.atan2(spine[i].y - spine[i - 1].y, spine[i].x - spine[i - 1].x) - a; a += mid(Math.atan2(Math.sin(to), Math.cos(to)), -.17, .17); }
+      spine[i].x = spine[i - 1].x + Math.cos(a) * seg;
+      spine[i].y = spine[i - 1].y + Math.sin(a) * seg;
+    }
+  }
+  // The same spine with the swimming wave on it. The nose never moves.
+  function wagged(spine, phase, amp) {
+    var last = spine.length - 1;
+    return spine.map(function (p, i) {
+      var q = spine[Math.max(0, i - 1)], r = spine[Math.min(last, i + 1)], t = i / last;
+      var a = Math.atan2(r.y - q.y, r.x - q.x), off = amp * Math.pow(t, 2.4) * Math.sin(phase - t * 3);
+      return { x: p.x - Math.sin(a) * off, y: p.y + Math.cos(a) * off };
+    });
+  }
+  return { art: ART, draw: drawKoi, wagged: wagged, trail: trail, load: function () { if (!ART.img.src) ART.img.src = "/archive/2026-12-25/img/koi-cursor.webp"; } };
+}
+
+// ---------- The loading screen's koi. It swims along a bar at a steady pace, inking it in, and round a loop at the end: once, or until the page has loaded.
+// Then it swims off and sinks.
+// draw(dt, go, out): dt is the seconds since the last frame, go says the page is ready, out is the seconds since the board began to leave, or null. ----------
+function loaderKoi(cv) {
+  var g = cv.getContext("2d"), small = innerWidth < 600, LEN = small ? 72 : 110, JOINTS = 12;
+  // The canvas reaches above and below its place in the column, so the koi has room. H: its height. Y: how far down it the water is. DOWN: how far down the place itself (73 px) that is.
+  var W = 0, H = 212, Y = 162, DOWN = 46;
+  var began, koi = koiFish(g, LEN, function () { began(); }, function () { began(); });
+  var ink = "#1B1B1A", phase = 0, up = 0; // up: seconds since it appeared
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mid(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function ease(v) { v = mid(v, 0, 1); return v * v * (3 - 2 * v); }
+  function size() {
+    cv.style.height = H + "px"; cv.style.margin = DOWN - Y + "px 0 " + (73 - DOWN - H + Y) + "px";
+    W = cv.clientWidth; cv.width = W * 2; cv.height = H * 2;
+  }
+  // a dashed ring on the water, as the cursor's koi makes
+  function ring(x, y, r, age, secs) {
+    var u = age / secs, e = 1 - Math.pow(1 - u, 2.4);
+    if (u <= 0 || u >= 1) return;
+    g.save(); g.globalAlpha = .6 * (1 - u); g.strokeStyle = ink; g.lineWidth = 1.2; g.setLineDash([r * .5 * e + 3, r * .1 * e + 3]);
+    g.beginPath(); g.arc(x, y, r * e, 0, 7); g.stroke(); g.restore();
+  }
+
+  // HALF: half the bar. TURN: where its nose is when it starts the loop, a little before the end on a phone, so the loop fits. ROUND: the loop's radius.
+  // PACE: its speed along the bar in px/s, which gets it there just before the last stroke of 时.
+  var HALF = Math.min(243, innerWidth * (small ? .34 : .38)), TURN = HALF - (small ? 26 : 0), ROUND = LEN * .56, PACE = (HALF + TURN - LEN) / 3.1;
+  // x, y: its nose. head: which way it's heading, counted on round the loops (0 is right, and it turns upwards). goal: where the turn ends. inked: how far the line is.
+  var x = LEN - HALF, y = 0, head = 0, spin = 0, v = PACE * .6, amp = 5, goal = 0, off = false, sunk = 0, inked = -HALF, lapped = 0, dive = null, spine = [];
+  for (var i = 0; i < JOINTS; i++) spine.push({ x: x - i * LEN / (JOINTS - 1), y: 0 });
+  function swim(h, go, out) {
+    if (!goal && out !== null) off = true; // Enter → while it's still on the bar: it makes a dash for it, with no loop
+    if (!goal && !off && x >= TURN) goal = 2 * Math.PI;
+    if (goal && !go && goal - head < 1.3) goal += 2 * Math.PI; // still loading, so round again
+    v = lerp(v, off ? 620 : goal ? (go ? 310 : 230) : PACE, 1 - Math.exp(-h * 4));
+    spin = lerp(spin, Math.min(v / ROUND, (goal - head) * 7), 1 - Math.exp(-h * 11));
+    head += spin * h; x += Math.cos(head) * v * h; y -= Math.sin(head) * v * h;
+    amp = lerp(amp, mid(3 + v / 34, 3, 9), 1 - Math.exp(-h * 6)); phase += h * mid(5 + v / 24, 5, 19);
+    if (goal) lapped += h;
+    if (off ? out > .25 : goal && go && goal - head < .5) { sunk += h; dive = dive || [x + 60, y]; }
+    spine[0].x = x; spine[0].y = y; koi.trail(spine, Math.PI - head + .05 * Math.sin(phase));
+    var tail = spine[JOINTS - 1];
+    inked = goal && head > 1 ? lerp(inked, HALF, 1 - Math.exp(-h * 12)) : Math.max(inked, Math.min(HALF, tail.x + LEN * .1));
+  }
+  function bar(dt, go, out) {
+    for (var n = Math.ceil(dt / .008), j = 0; j < n; j++) swim(dt / n, go, out);
+    // The line: ink behind the koi, still rocking where its tail has just been, and faint ahead of it, right from its nose. It's reeled in when the koi leaves.
+    var gone = out === null ? 0 : out, tail = spine[JOINTS - 1], sway = -.78 * amp * Math.exp(-Math.max(0, Math.hypot(tail.x - inked, tail.y) - LEN * .1) / 14), start = lerp(-HALF, inked, ease(gone / .6)), d;
+    g.lineCap = g.lineJoin = "round"; g.strokeStyle = ink;
+    g.lineWidth = 1.2; g.globalAlpha = .24 * (1 - ease(gone / .35)) * mid((TURN - x) / 24, 0, 1);
+    if (!goal && HALF > x) { g.beginPath(); g.moveTo(x - 1, 0); g.lineTo(HALF, 0); g.stroke(); }
+    g.lineWidth = 2.2; g.globalAlpha = .9 * ease(up / .5);
+    if (inked - start > 1) {
+      g.beginPath();
+      for (d = 0; d < inked - start; d += 3) g.lineTo(inked - d, sway * Math.exp(-d / 38) * Math.sin(phase - 2.7 - d / 15));
+      g.lineTo(start, 0); g.stroke();
+    }
+    ring(LEN * .6 - HALF, 0, 30, up - .05, .8);
+    ring(TURN, 0, 20, lapped, .6);
+    if (dive) { ring(dive[0], dive[1], 36, sunk - .12, .7); ring(dive[0], dive[1], 19, sunk - .12, .55); }
+    // It comes up from under the water at the start of the bar, and goes back under as it swims off.
+    var rise = ease(up / .5), sink = ease(sunk / .5), z = (.8 + .2 * rise) * (1 - .22 * sink);
+    g.save(); g.translate(x, y); g.scale(z, z); g.translate(-x, -y); g.globalAlpha = rise * (1 - sink);
+    if (koi.art.ready && g.globalAlpha > .01) koi.draw(koi.wagged(spine, phase, amp), { phase: phase, speed: mid(v / 480, 0, 1), bank: mid(spin * .09, -.5, .5), smooth: true });
+    g.restore();
+  }
+
+  function draw(dt, go, out) {
+    ink = getComputedStyle(cv).color;
+    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, W, H); g.translate(W / 2, Y);
+    if (koi.art.ready) up += dt;
+    bar(dt, go, out);
+  }
+  addEventListener("resize", function () { if (cv.isConnected) size(); });
+  size();
+  return {
+    load: function (then) { began = then; koi.load(); },
+    draw: draw,
+    // One still picture, for reduced motion: at the end of the bar.
+    pose: function () {
+      up = 9; x = HALF - 1; inked = HALF - LEN * .9;
+      spine.forEach(function (p, i) { p.x = x - i * LEN / (JOINTS - 1); });
+      draw(0, true, null);
+    }
+  };
+}
+
+// ---------- Preloader: stays until 时 is fully drawn and the page has loaded (at most 6 s) ----------
+(function () {
+  var root = document.documentElement;
+  var loader = document.getElementById("loader");
+  var site = document.getElementById("site");
+  if (!loader) return;
+
+  // The strokes of 时 run on a clock, t, in seconds. It starts when the koi's drawing has loaded, and while the page is still loading it eases off at HOLD,
+  // before the last stroke; the koi swims round at the end of its bar meanwhile. The last stroke lands at 3.3 s; END gives the finished character a
+  // beat before the board leaves. MAX_MS (from the first painted frame) stops a slow image from holding the page.
+  // A tab opened in the background waits until it's shown.
+  var HOLD = 3, END = 3.8, MAX_MS = 6000, closed = false, loaded = false, shown = 0;
+  var WRITE = [[.46, .78], [.84, 1.19], [1.25, 1.43], [1.49, 1.67], [1.73, 2.15], [2.21, 2.95], [3.1, 3.3]]; // when each stroke starts and ends
+  var still = !loader.animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fish = document.getElementById("loader-fish"), strokes = [].slice.call(document.querySelectorAll("#loader-strokes path"));
+  var koi = loaderKoi(fish);
+  var t = 0, rate = 1, last = null, out = null, pace = 1; // out: seconds since the board began to leave. pace: how fast it leaves
+  root.classList.add("loading");
+  site.inert = true;
+
+  function mid(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  // Writes 时 as far as t.
+  function write() {
+    strokes.forEach(function (el, i) {
+      var w = WRITE[i], u = mid((t - w[0]) / (w[1] - w[0]), 0, 1);
+      el.style.strokeDashoffset = 1 - u; el.style.opacity = u ? 1 : 0;
+    });
+  }
+  function frame(now) {
+    if (!loader.isConnected) return;
+    var dt = Math.max(0, (now - last) / 1000), go = loaded || out !== null || now - shown > MAX_MS - 1100;
+    last = now;
+    if (out !== null) { out += dt * pace; rate = 9; }
+    else rate += ((go ? 1 : mid((HOLD - t) / .5, 0, 1)) - rate) * (1 - Math.exp(-dt * 9));
+    t = Math.min(go ? END : Math.max(t, HOLD), t + dt * rate);
+    write();
+    koi.draw(out === null ? dt : dt * pace, go, out);
+    if (t >= END && out === null) close();
+    requestAnimationFrame(frame);
+  }
+  function begin() {
+    if (still) { t = END; write(); return koi.pose(); }
+    if (last !== null) return;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  // With reduced motion nothing moves: 时 is written and the koi holds its pose, for as long as the board would have taken.
+  function settle() { if (still && loaded && performance.now() - shown >= END * 1000) close(); }
+
+  function close(fast) {
+    if (closed) return;
+    closed = true;
+    try { localStorage.setItem("loader-seen", "1"); } catch (e) {}
+    site.inert = false;
+    loader.setAttribute("aria-hidden", "true");
+    if (still) {
+      loader.classList.add("done");
+      root.classList.remove("loading");
+      setTimeout(function () { loader.remove(); }, 600);
+      return;
+    }
+    leave(fast);
+  }
+
+  // Leaving the board. The 稍候 LOADING line drops off letter by letter, the koi swims off from the end of its bar, and the grid and the name
+  // sink into the paper. Meanwhile the board takes on the page's time of day: paper, clouds, hills, 时 and clock turn
+  // to the day, dusk or night colours. Only then do the thin clouds part to the left and right and the paper
+  // dissolves into the page, while 时 flies up into the seal in the top bar and the clock glides onto the hero's
+  // clock. About 3.4 s, or 1.9 s after Enter →.
+  function leave(fast) {
+    var k = fast ? .55 : 1, anims = [];
+    function A(el, frames, at, dur, easing) {
+      anims.push(el.animate(frames, { delay: at * k, duration: dur * k, easing: easing || "ease", fill: "both" }));
+    }
+    var RISE = "cubic-bezier(.2,.7,.2,1)", FALL = "cubic-bezier(.5,0,.9,.45)";
+    var PART = "cubic-bezier(.45,0,.25,1)", GLIDE = "cubic-bezier(.5,0,.2,1)";
+    var ps = loader.querySelectorAll(":scope > p"), name = ps[0], line = ps[1];
+    var enter = document.getElementById("loader-enter");
+    var board = loader.querySelector(":scope > div");
+    var clock = document.getElementById("loader-clock"), heroClock = document.getElementById("cityclock");
+    var nav = [].slice.call(document.querySelectorAll(".a-top > *"));
+    var hero = [].slice.call(document.querySelectorAll(".a-hero-row > div > :not(.a-cta), .a-cta > .btn, .a-portrait, .a-index"));
+    var cs = getComputedStyle(site);
+    function css(n, d) { return cs.getPropertyValue(n).trim() || d; }
+    var PAPER = cs.backgroundColor, MIST = css("--mist", "#FFFFFF"), WASH = css("--wash", "#3A3B3A"), INK = css("--ink", "#1B1B1A");
+    var grid = board.children[0], glyph = board.children[1], seal = document.getElementById("seal");
+
+    // From here the koi and the strokes run on the exit's time (see frame()): 时 rushes through whatever Enter → left unwritten.
+    out = 0; pace = 1 / k;
+
+    // 1. Each letter of 稍候 LOADING falls on its own, like ink off a brush; Enter → goes with them.
+    var letters = [];
+    (function split(el) {
+      [].slice.call(el.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) return split(n);
+        var frag = document.createDocumentFragment();
+        n.textContent.split("").forEach(function (ch) {
+          if (/\s/.test(ch)) return frag.appendChild(document.createTextNode(ch));
+          var sp = document.createElement("span");
+          sp.textContent = ch;
+          sp.style.cssText = "display:inline-block;white-space:pre";
+          frag.appendChild(sp);
+          letters.push(sp);
+        });
+        el.replaceChild(frag, n);
+      });
+    })(line);
+    letters.forEach(function (sp, i) {
+      var y = 30 + Math.random() * 16, r = (Math.random() - .5) * 18;
+      A(sp, [{ transform: "none", opacity: 1 },
+             { transform: "translateY(" + y * .35 + "px) rotate(" + r * .4 + "deg)", opacity: 1, offset: .45 },
+             { transform: "translateY(" + y + "px) rotate(" + r + "deg)", opacity: 0 }], i * 30, 480, FALL);
+    });
+    A(enter, [{ transform: "none", opacity: 1 }, { transform: "translateY(26px)", opacity: 0 }], 90, 440, FALL);
+
+    // 2. The koi leaves by itself, on its canvas: it finishes its loop, swims off and sinks, and its line is reeled in. The ink there follows the page's.
+    A(fish, [{ color: "#1B1B1A" }, { color: INK }], 200, 1000, "ease-in-out");
+
+    // 3. The grid, the faint 时 under the strokes and the name sink into the paper. The written 时 stays, to fly up
+    //    to the seal in the top bar (step 6).
+    A(grid, [{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(6px)" }], 300, 700, "ease-in");
+    A(glyph.querySelector("g[opacity]"), [{ opacity: .05 }, { opacity: 0 }], 300, 700, "ease-in");
+    A(name, [{ opacity: 1 }, { opacity: 0 }], 350, 600, "ease-in");
+    loader.style.pointerEvents = "none";
+
+    // 4. The board turns to the page's time of day: the paper to --paper, the clouds to --mist, the hills to --wash
+    //    and the clock to the hero clock's colours. In daytime that's hardly a change.
+    var TINT_AT = 200, TINT_MS = 1000, PART_AT = 1250, PART_MS = 2000, FADE_MS = 1000;
+    var span = TINT_MS + (PART_AT - TINT_AT - TINT_MS) + FADE_MS;
+    // One animation for the paper, so the tint and the fade into the page don't fight: cream, the page's paper, gone.
+    A(loader, [{ backgroundColor: "#F3EFE6", easing: "ease-in-out" },
+               { backgroundColor: PAPER, offset: TINT_MS / span },
+               { backgroundColor: PAPER, offset: (PART_AT - TINT_AT) / span, easing: "ease-in-out" },
+               { backgroundColor: "rgba(0,0,0,0)" }], TINT_AT, span, "linear");
+    [].forEach.call(loader.querySelectorAll(":scope > svg ellipse"), function (el) {
+      A(el, [{ fill: "#FFFFFF" }, { fill: MIST }], TINT_AT, TINT_MS, "ease-in-out");
+    });
+    [].forEach.call(loader.querySelectorAll("#ld-hill stop"), function (el) {
+      A(el, [{ stopColor: "#3A3B3A" }, { stopColor: WASH }], TINT_AT, TINT_MS, "ease-in-out");
+    });
+    var hcs = function (sel) { return getComputedStyle(heroClock.querySelector(sel)).color; };
+    A(clock, [{ color: "#55534E" }, { color: getComputedStyle(heroClock).color }], TINT_AT, TINT_MS, "ease-in-out");
+    A(clock.querySelector(".cc-code"), [{ color: "#A32A22" }, { color: hcs(".cc-code") }], TINT_AT, TINT_MS, "ease-in-out");
+    A(clock.querySelector(".cc-time"), [{ color: "#1B1B1A" }, { color: hcs(".cc-time") }], TINT_AT, TINT_MS, "ease-in-out");
+    // 时's ink turns to the page's ink too, so it stays readable on the night paper.
+    strokes.forEach(function (el) {
+      A(el, [{ stroke: "#1B1B1A" }, { stroke: INK }], TINT_AT, TINT_MS, "ease-in-out");
+    });
+
+    // 5. Then only the thin clouds part, each to the side its middle is on (translate leaves their own drift running),
+    //    and thin out past the edges. The hills just fade where they are.
+    var vw = innerWidth;
+    [].forEach.call(loader.querySelectorAll(":scope > svg"), function (svg) {
+      [].forEach.call(svg.querySelectorAll("ellipse"), function (el) {
+        var r = el.getBoundingClientRect(), side = r.left + r.width / 2 < vw / 2 ? -1 : 1;
+        A(el, [{ translate: "0px 0px" }, { translate: side * (1100 + Math.random() * 300) + "px 0px" }],
+          PART_AT + Math.random() * 160, PART_MS, PART);
+      });
+      [].forEach.call(svg.querySelectorAll("path"), function (el) {
+        A(el, [{ opacity: 1 }, { opacity: 0 }], PART_AT, 900, "ease-in");
+      });
+      A(svg, [{ opacity: 1 }, { opacity: 0 }], PART_AT + 300, PART_MS * .8, "ease-in");
+    });
+
+    // 6. 时 flies up into the red seal in the top bar, shrinking to the seal's own 时, and the seal stamps down as it
+    //    arrives (as in the A prototype). At the same moment the clock glides onto the hero's clock.
+    var FLY_AT = PART_AT + 100, FLY_MS = 1000;
+    var g = glyph.getBoundingClientRect(), sb = seal.firstElementChild.getBoundingClientRect();
+    if (sb.width && sb.bottom > 0) {
+      var sc = sb.width / g.width;
+      var gx = sb.left + sb.width / 2 - (g.left + g.width / 2), gy = sb.top + sb.height / 2 - (g.top + g.height / 2);
+      A(glyph, [{ transform: "none" }, { transform: "translate(" + gx + "px," + gy + "px) scale(" + sc + ")" }], FLY_AT, FLY_MS, GLIDE);
+      // It lands on the seal's own 时 as the seal comes down over it.
+      A(glyph, [{ opacity: 1 }, { opacity: 0 }], FLY_AT + FLY_MS - 120, 220, "ease-in");
+      A(seal, [{ opacity: 0, transform: "scale(1.55) rotate(-6deg)" },
+               { opacity: 1, transform: "scale(.88) rotate(0)", offset: .45 },
+               { opacity: 1, transform: "none" }], FLY_AT + FLY_MS - 170, 380, "cubic-bezier(.3,0,.3,1)");
+    } else {
+      A(glyph, [{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(6px)" }], 300, 700, "ease-in");
+    }
+
+    // The clock glides up onto the hero's clock and hands over to it as it lands. If the hero clock is off the
+    //    screen (a short window), the board's copy fades and the hero clock rises with the rest.
+    [].forEach.call(heroClock.querySelectorAll("[class^=cc-]"), function (el) {
+      var twin = clock.querySelector("." + el.className.split(" ")[0]);
+      if (twin) twin.textContent = el.textContent;
+    });
+    var from = clock.firstElementChild.getBoundingClientRect(), to = heroClock.firstElementChild.getBoundingClientRect();
+    if (to.top >= 0 && to.bottom <= innerHeight && to.width) {
+      var LAND = FLY_AT + FLY_MS;
+      A(clock, [{ transform: "none" }, { transform: "translate(" + (to.left - from.left) + "px," + (to.top - from.top) + "px)" }],
+        FLY_AT, FLY_MS, GLIDE);
+      A(clock, [{ opacity: 1 }, { opacity: 0 }], LAND, 1, "step-end");
+      A(heroClock, [{ opacity: 0 }, { opacity: 1 }], LAND, 1, "step-end");
+    } else {
+      A(clock, [{ opacity: 1 }, { opacity: 0 }], PART_AT, 500, "ease-in");
+      hero.push(heroClock);
+    }
+
+    // 7. The top bar and the hero come up as the paper dissolves.
+    nav.forEach(function (el, i) {
+      A(el, [{ transform: "translateY(-6px)", opacity: 0 }, { transform: "none", opacity: 1 }], PART_AT + 250 + i * 90, 700, RISE);
+    });
+    hero.forEach(function (el, i) {
+      A(el, [{ transform: "translateY(18px)", opacity: 0 }, { transform: "none", opacity: 1 }], PART_AT + 100 + i * 90, 900, RISE);
+    });
+
+    Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
+      loader.remove();
+      anims.forEach(function (a) { a.cancel(); });
+      root.classList.remove("loading");
+    });
+  }
+
+  requestAnimationFrame(function (now) {
+    shown = now;
+    setTimeout(close, MAX_MS);
+    setTimeout(begin, 2000); // if the drawing is slow, write the character anyway
+    if (still) setTimeout(settle, END * 1000 + 50);
+    koi.load(begin);
+  });
+  if (document.readyState === "complete") loaded = true;
+  else window.addEventListener("load", function () { loaded = true; settle(); });
+  document.getElementById("loader-enter").addEventListener("click", function (e) {
+    e.preventDefault();
+    close(true);
+  });
+})();
+</script>
+<script>
+/* Writing: latest posts. Reads the Substack feed (through rss2json, since Substack's feed doesn't allow other sites to read it) and swaps in the newest four posts, skipping the "Start here" one. If the fetch fails or is slow, the rows written in the HTML stay. */
+(function () {
+  var box = document.getElementById("posts");
+  if (!box || !window.fetch) return;
+  var SHOW = 4, home = "https://richardshizhang.substack.com/";
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+  fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(box.dataset.feed), ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      clearTimeout(timer);
+      var items = (d && d.status === "ok" && d.items || []).filter(function (it) {
+        return it.link && it.link.indexOf(home) === 0 && it.link.indexOf(box.dataset.skip) !== 0;
+      }).slice(0, SHOW);
+      if (!items.length) return;
+      var tpl = box.querySelector("li"), out = document.createDocumentFragment();
+      items.forEach(function (it) {
+        var li = tpl.cloneNode(true), a = li.querySelector("a"), spans = a.querySelectorAll("span");
+        var m = /^(\d{4})-(\d{2})/.exec(it.pubDate || "");
+        a.href = it.link;
+        spans[0].textContent = it.title;
+        spans[1].textContent = m ? months[+m[2] - 1] + " " + m[1] : "";
+        out.appendChild(li);
+      });
+      box.textContent = "";
+      box.appendChild(out);
+    })
+    .catch(function () {});
+})();
+</script>
+<script>
+/* Say hello: the email address is stored reversed in two pieces and only put together when someone clicks, so scrapers reading the page don't find it. */
+(function () {
+  var b = document.getElementById("email");
+  if (!b) return;
+  b.addEventListener("click", function () {
+    var rev = function (t) { return t.split("").reverse().join(""); };
+    var addr = rev(b.dataset.u) + "@" + rev(b.dataset.d);
+    var a = document.createElement("a");
+    a.href = "mailto:" + addr;
+    a.textContent = addr;
+    a.className = "btn ghost";
+    b.replaceWith(a);
+    a.focus();
+  });
+})();
+</script>
+<script>
+/* The koi cursor: with a mouse, a koi swims after the pointer and its nose is the pointing end. A click sends it round one lap and into a jump back.
+   The arrow stays on touch screens, with reduced motion, while the loading screen is up and until the drawing has loaded. Escape or the button in the
+   bottom-left corner lets it go, and that's remembered as "koi-cursor" in localStorage. It swims off by itself, and swims back when it's called. */
+(function () {
+  var root = document.documentElement, site = document.getElementById("site");
+  var cv = document.getElementById("koi"), btn = document.getElementById("koi-release");
+  var mouse = window.matchMedia("(hover: hover) and (pointer: fine)"), still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!cv || !btn) return;
+  var g = cv.getContext("2d");
+  var HALF_PI = Math.PI / 2;
+  // LEN: its length in px. JOINTS: how many points its spine has. REST: the way it lies when the mouse stops, like an arrow cursor. BOX: the canvas's size in px.
+  var LEN = 82, JOINTS = 12, SEG = LEN / (JOINTS - 1), REST = 1.02, BOX = 300;
+  var NAP = 12000; // ms without the mouse before it stops swimming, so an open page isn't drawing for nothing
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mid(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function turn(from, to) { return Math.atan2(Math.sin(to - from), Math.cos(to - from)); } // the shortest way round
+
+  var ink = {};
+  function readInk() {
+    var cs = getComputedStyle(site);
+    ink = { line: cs.getPropertyValue("--ink").trim(), paper: cs.getPropertyValue("--paper").trim(), red: cs.getPropertyValue("--redtext").trim(), night: site.classList.contains("night") };
+  }
+
+  // ----- The drawing is koiFish(), above the loading screen's script, which draws its koi with it too -----
+  var koi = koiFish(g, LEN, comeBack, label), ART = koi.art, drawKoi = koi.draw, wagged = koi.wagged, trail = koi.trail; // no drawing: the arrow stays, and there's nothing to let go
+
+  // ----- The click: one lap and a jump -----
+  // Its nose leaves the pointer, sprints round a loop that ends a body length behind it, and leaps the rest. One lap a click, held or not.
+  // A drag, or the mouse going off fast, calls it off and the koi catches up.
+  var LOOP = 264, TURNS = 120, LEAP_S = .27, TOP = 1000; // the loop's length in px, the points it's made of, the seconds in the air, the top speed in px/s
+  var path = [[0, 0]], gap = 0;
+  for (var i = 0, a = 0, px0 = 0, py0 = 0; i < TURNS; i++) { // it turns harder at both ends, so the loop closes short of the start
+    a = 2 * Math.PI * (i + .5) / TURNS; a += .75 * Math.sin(a);
+    px0 += Math.cos(a) * LOOP / TURNS; py0 += Math.sin(a) * LOOP / TURNS; path.push([px0, py0]);
+  }
+  gap = -px0;
+  // x, y: how far its nose is from the pointer. s: how far round it is. air: how far through the leap. d: the dip after it lands.
+  function newLap() { return { on: false, down: false, again: false, quit: false, side: 1, dir: 0, s: 0, v: 0, k: 1, t: 0, x: 0, y: 0, vx: 0, vy: 0, air: 0, lift: 0, tilt: 0, d: 0, dv: 0, px: 0, py: 0, drops: [] }; }
+  var lap = newLap();
+  function lapStart(dir) { lap.on = true; lap.again = lap.quit = false; lap.side = -lap.side; lap.dir = dir; lap.s = lap.t = lap.air = 0; lap.v = 60; lap.k = 1; lap.px = x; lap.py = y; }
+  function splash(at, n, v, spread) { // drops seen from above: they fly outwards and are gone
+    for (var j = 0; j < n; j++) {
+      var q = lap.dir + (j + .3 + Math.random() * .4 - n / 2) / n * spread, w = v * (.7 + Math.random() * .6);
+      lap.drops.push({ x: at.x + Math.cos(q) * 11, y: at.y + Math.sin(q) * 11, vx: Math.cos(q) * w, vy: Math.sin(q) * w, r: .8 + Math.random(), t: 0 });
+    }
+  }
+  function lapStep(dt, pointer) {
+    var l = lap, ox = l.x, oy = l.y, i, f, said = "";
+    l.t += dt;
+    l.drops = l.drops.filter(function (w) { var k = Math.exp(-dt * 7); w.x += w.vx * dt; w.y += w.vy * dt; w.vx *= k; w.vy *= k; return (w.t += dt) < .42; });
+    for (i = 0; i < 4; i++) { l.dv += (-l.d * 420 - l.dv * 30) * dt / 4; l.d += l.dv * dt / 4; }
+    if (!l.on) { l.vx = l.vy = 0; return; }
+    if ((l.down && Math.hypot(x - l.px, y - l.py) > 24) || pointer > 380) l.quit = true;
+    if (l.quit) l.k *= Math.exp(-dt * 14);
+    if (l.air) {
+      l.air = Math.min(1, l.air + dt / LEAP_S);
+      l.s = LOOP + gap * (l.air + .6 * l.air * (1 - l.air));
+      if (l.air === 1) { l.on = false; l.dv = 10; said = "in"; }
+    } else {
+      l.v = Math.min(TOP, l.v + (600 + 5200 * l.t) * dt);
+      l.s += l.v * dt;
+      if (!l.quit && l.s >= LOOP) { l.air = .001; said = "out"; }
+      else if (l.s >= LOOP + gap || (l.quit && l.k < .03)) l.on = false;
+    }
+    if (l.on) {
+      f = Math.min(l.s, LOOP) / LOOP * TURNS; i = Math.min(TURNS - 1, Math.floor(f)); f -= i;
+      var a = lerp(path[i][0], path[i + 1][0], f) + Math.max(0, l.s - LOOP), b = lerp(path[i][1], path[i + 1][1], f) * l.side, c = Math.cos(l.dir) * l.k, n = Math.sin(l.dir) * l.k;
+      l.x = a * c - b * n; l.y = a * n + b * c;
+    } else l.x = l.y = l.air = 0;
+    l.lift = Math.sin(Math.PI * l.air); l.tilt = Math.pow(Math.sin(2 * Math.PI * l.air), 2);
+    l.vx = (l.x - ox) / dt; l.vy = (l.y - oy) / dt;
+    if (said === "out") { splash({ x: x + ox, y: y + oy }, 5, 110, 1.6); ripple(x + l.x, y + l.y, 18, 480); }
+    if (said === "in") { splash({ x: x, y: y }, 9, 150, 7); ripple(x, y, 38, 680); ripple(x, y, 20, 560); }
+    if (!l.on && l.again) lapStart(l.dir);
+  }
+
+  // ----- The trip: swimming off when it's let go, and back when it's called -----
+  // It steers itself, and the arrow stands in until its nose is at the pointer. Both ways use the side of the window further from the mouse, so there's a swim to see.
+  var trip = null; // home: coming back or going. x, y: its nose. v: its speed in px/s. t: seconds so far.
+  function farSide(out) { return { x: x < innerWidth / 2 ? innerWidth + out : -out, y: innerHeight * .35 }; }
+  function tripStart(home, from) { lap = newLap(); trip = { home: home, x: from.x, y: from.y, v: 120, t: 0, to: home ? null : farSide(400) }; cv.classList.add("out"); root.classList.remove("fishing"); }
+  function tripStep(dt) { // true once it's there
+    var l = trip, to = l.to || { x: x, y: y }, dx = to.x - l.x, dy = to.y - l.y, d = Math.hypot(dx, dy) || 1, top = Math.max(950, innerWidth * .7) + 400 * Math.max(0, l.t - 2);
+    l.t += dt;
+    l.v = Math.min(l.v + 1500 * dt, top, l.home ? 120 + d * 5 + 1.3 * Math.hypot(vx, vy) : top); // it slows down as it reaches the mouse, unless the mouse is moving too
+    if (l.home && d <= l.v * dt + 1) return true;
+    var want = Math.atan2(dy, dx) + .32 * Math.sin(l.t * 4) * mid(d / 500 - .2, 0, 1), k = Math.max(8, 3 * l.v / d), w = Math.max(5, k) * dt; // a wandering line that straightens near the end
+    theta += mid(turn(theta, want + Math.PI) * (1 - Math.exp(-dt * k)), -w, w);
+    l.x -= Math.cos(theta) * l.v * dt; l.y -= Math.sin(theta) * l.v * dt;
+    return !l.home && (l.x < -140 || l.y < -140 || l.x > innerWidth + 140 || l.y > innerHeight + 140 || l.t > 8);
+  }
+
+  // ----- Dashed rings on the water, as on the loading screen. Each stays where it was made, so it scrolls with the page. -----
+  var rings = [];
+  function ripple(cx, cy, r, ms) {
+    var c = document.createElement("canvas"), size = 2 * r + 4;
+    c.className = "koi-ring"; c.setAttribute("aria-hidden", "true");
+    c.width = c.height = size * 2; c.style.width = c.style.height = size + "px"; c.style.margin = -size / 2 + "px";
+    document.body.appendChild(c);
+    rings.push({ el: c, g: c.getContext("2d"), x: cx + scrollX, y: cy + scrollY, r: r, half: size / 2, t: 0, ms: ms });
+  }
+  function drawRings(dt) {
+    rings = rings.filter(function (r) {
+      var t = (r.t += dt * 1000) / r.ms, e = 1 - Math.pow(1 - Math.min(1, t), 2.4), c = r.g;
+      if (t >= 1) { r.el.remove(); return false; }
+      r.el.style.transform = "translate(" + (r.x - scrollX) + "px," + (r.y - scrollY) + "px)";
+      c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 2 * r.half, 2 * r.half);
+      c.globalAlpha = .6 * (1 - t); c.strokeStyle = ink.line; c.lineWidth = 1.2; c.setLineDash([r.r * .5 * e + 3, r.r * .1 * e + 3]);
+      c.beginPath(); c.arc(r.half, r.half, r.r * e, 0, 7); c.stroke();
+      return true;
+    });
+  }
+
+  // ----- The cursor -----
+  var x = 0, y = 0, px = 0, py = 0, vx = 0, vy = 0, theta = REST, was = REST, bank = 0, phase = 0, amp = 2, ring = 0, spine = null;
+  var on = false, over = false, free = false, called = false, seen = false, moved = 0, raf = 0, last = 0;
+  try { free = localStorage.getItem("koi-cursor") === "off"; } catch (e) {}
+
+  function frame(now) {
+    // the first frame's time can be a little before the click that asked for it, so that gap isn't measured
+    var dt = last ? mid((now - last) / 1000, .001, .04) : .016, idle = now - moved;
+    last = now; raf = 0; // if a frame ever fails, the next move of the mouse starts it again
+    if (trip) {
+      moved = now; idle = 0;
+      if (tripStep(dt)) {
+        if (!trip.home) return stop();
+        trip = null; cv.classList.remove("out"); root.classList.add("fishing"); // it's the cursor again
+      }
+    }
+    vx = lerp(vx, (x - px) / dt, .35); vy = lerp(vy, (y - py) / dt, .35);
+    lapStep(dt, Math.hypot(vx, vy));
+    var sx = vx + lap.vx, sy = vy + lap.vy, speed = Math.hypot(sx, sy), nx = x + lap.x, ny = y + lap.y;
+    if (trip) { speed = trip.v; nx = trip.x; ny = trip.y; }
+    else {
+      if (speed > 40) theta += turn(theta, Math.atan2(-sy, -sx)) * (1 - Math.exp(-dt * (lap.on ? 45 : mid(speed / 45, 3, 16))));
+      else if (idle > 350) theta += turn(theta, REST) * (1 - Math.exp(-dt * 2.2));
+    }
+    spine[0].x = nx; spine[0].y = ny; trail(spine, theta);
+    bank = lerp(bank, mid(-turn(was, theta) / dt * .09, -.5, .5), 1 - Math.exp(-dt * 7)); was = theta;
+    amp = idle > NAP - 1500 && !lap.on ? amp * .95 : lerp(amp, mid(2.2 + speed / 170, 2.2, 7), .12);
+    phase += dt * mid(5 + speed / 60, 5, 24);
+    ring = lerp(ring, over && !trip ? 1 : 0, .22);
+    px = x; py = y;
+
+    cv.style.transform = "translate3d(" + nx + "px," + ny + "px,0)";
+    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, BOX, BOX); g.translate(BOX / 2 - nx, BOX / 2 - ny);
+    if (lap.on) { // a dot that keeps your place while it's away
+      g.save(); g.globalAlpha = mid(Math.hypot(lap.x, lap.y) / 26, 0, 1); g.beginPath(); g.arc(x, y, 2.6, 0, 7);
+      g.fillStyle = ink.red; g.strokeStyle = ink.paper; g.lineWidth = 2.4; g.stroke(); g.fill(); g.restore();
+    }
+    if (ring > .02) { // over anything you can click
+      [[ink.paper, 3.4], [ink.red, 1.5]].forEach(function (s) {
+        g.globalAlpha = ring; g.strokeStyle = s[0]; g.lineWidth = s[1]; g.setLineDash([6, 4]); g.lineDashOffset = -now / 60;
+        g.beginPath(); g.arc(x, y, 15 * (1.5 - .5 * ring), 0, 7); g.stroke();
+      });
+      g.setLineDash([]); g.globalAlpha = 1;
+    }
+    // In the air it's nearer to you, and shorter while its nose points up or down; as it lands it goes a little under.
+    var body = wagged(spine, phase, amp * (1 - .5 * lap.lift)), look = { phase: phase, speed: mid(speed / 900, 0, 1), bank: bank };
+    var size = (1 + .3 * lap.lift) * (1 - .17 * lap.d);
+    if (lap.air) {
+      var q = 1 - .24 * lap.tilt, a = Math.atan2(ny - body[3].y, nx - body[3].x), c = Math.cos(a), n = Math.sin(a);
+      body = body.map(function (p) { var u = ((p.x - nx) * c + (p.y - ny) * n) * (q - 1); return { x: p.x + u * c, y: p.y + u * n }; });
+      look.squash = q; look.speed *= 1 - .8 * lap.lift; look.shade = [.16, 9 * lap.lift, 22 * lap.lift, ink.night ? "#000" : ink.line];
+    }
+    g.save(); g.translate(nx, ny); g.scale(size, size); g.translate(-nx, -ny); g.globalAlpha = mid(1 - .35 * lap.d, 0, 1);
+    drawKoi(body, look);
+    g.restore();
+    g.save(); g.fillStyle = ink.line;
+    lap.drops.forEach(function (w) { g.globalAlpha = .6 * Math.min(1, w.t / .05) * (1 - w.t / .42); g.beginPath(); g.arc(w.x, w.y, w.r, 0, 7); g.fill(); });
+    g.restore();
+    drawRings(dt);
+    raf = idle > NAP && !lap.on && !rings.length && !trip && Math.abs(ring - (over ? 1 : 0)) < .02 ? 0 : requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
+
+  function wants() { return ART.ready && mouse.matches && !still.matches && !free && !root.classList.contains("loading"); }
+  function start() {
+    on = true; px = x; py = y; vx = vy = bank = 0; amp = 2; theta = was = REST;
+    var at = { x: x, y: y };
+    if (called) { at = farSide(110); theta = was = Math.atan2(at.y - y, at.x - x); }
+    spine = [];
+    for (var i = 0; i < JOINTS; i++) spine.push({ x: at.x + Math.cos(theta) * SEG * i, y: at.y + Math.sin(theta) * SEG * i });
+    readInk();
+    if (called) tripStart(true, at); else root.classList.add("fishing");
+    called = false;
+    wake();
+  }
+  function stop() {
+    if (trip && trip.home) called = true; // it was still on its way, so next time it swims in again
+    on = false; trip = null; lap = newLap();
+    cancelAnimationFrame(raf); raf = 0;
+    rings.forEach(function (r) { r.el.remove(); }); rings = [];
+    cv.classList.remove("out"); root.classList.remove("fishing");
+  }
+
+  addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY; seen = true;
+    if (trip && !trip.home) return;
+    if (!wants()) { if (on) stop(); return; }
+    if (!on) start();
+    moved = performance.now();
+    wake();
+  }, { passive: true });
+  addEventListener("pointerover", function (e) {
+    var t = e.target.closest ? e.target : null;
+    over = !!(t && t.closest("a,button,[role=slider]"));
+    if (on) wake();
+  });
+  addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !on || trip) return;
+    if (!lap.on) lapStart(theta + Math.PI);
+    else if (lap.quit) lap.again = true; // it had given that lap up; otherwise it finishes the one it's on
+    lap.down = true; lap.px = x; lap.py = y; moved = performance.now();
+    ripple(x, y, 18, 420);
+    wake();
+  });
+  ["pointerup", "pointercancel"].forEach(function (k) { addEventListener(k, function () { lap.down = false; }); });
+  // the system's own cursor takes over when the mouse leaves, drags a picture or link, or goes to another window
+  function away() { if (on && !(trip && !trip.home)) stop(); }
+  document.addEventListener("mouseleave", function () { seen = false; away(); });
+  ["blur", "pagehide", "dragstart"].forEach(function (k) { addEventListener(k, away); });
+  new MutationObserver(function () { if (on) { readInk(); wake(); } }).observe(site, { attributes: true, attributeFilter: ["class"] });
+
+  // ----- Letting it go, and calling it back -----
+  function label() {
+    btn.hidden = !mouse.matches || still.matches || ART.lost;
+    btn.classList.toggle("gone", free);
+    btn.lastElementChild.innerHTML = free ? "Call the koi back" : '<span class="zh" lang="zh">放生</span> Release the koi';
+    if (!btn.hidden && !free) koi.load();
+  }
+  function setFree(v) {
+    free = v;
+    try { v ? localStorage.setItem("koi-cursor", "off") : localStorage.removeItem("koi-cursor"); } catch (e) {}
+    called = !v;
+    if (on && trip) { trip.home = !v; trip.to = v ? farSide(400) : null; trip.t = 0; called = false; } // it was still in sight, so it turns round
+    else if (v && on) { tripStart(false, { x: x + lap.x, y: y + lap.y }); wake(); }
+    label();
+    comeBack();
+  }
+  function comeBack() { if (called && seen && !on && wants()) start(); }
+  btn.addEventListener("click", function (e) {
+    if (e.detail) { x = e.clientX; y = e.clientY; seen = true; } // clicked with the mouse, so it's known where to swim to
+    setFree(!free);
+  });
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && on && !free) setFree(true); });
+  function changed() { if (on && !wants()) stop(); label(); }
+  mouse.addEventListener("change", changed); still.addEventListener("change", changed);
+  label();
+})();
+</script>
+</body>
+</html>
